@@ -1,5 +1,5 @@
-const CACHE = 'linhwinx-v6-final-destiny-calendar-20260725';
-const CORE = ['./', './index.html', './styles.css', './data.js', './face-data.js', './face-ai.js', './insights.js', './destiny-engine.js', './tarot-data.js', './tarot-engine.js', './auth.js', './app.js', './manifest.webmanifest', './assets/icon.svg'];
+const CACHE = 'linhwinx-v70-internal-qa-20260725';
+const CORE = ['./', './index.html', './styles.css', './data.js', './face-data.js', './face-ai.js', './insights.js', './destiny-engine.js', './tarot-data.js', './tarot-engine.js', './auth.js', './oracle-data.js', './oracle.js', './app.js', './manifest.webmanifest', './assets/icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

@@ -1,86 +1,90 @@
-# LinhWinx 6.0 — Bản hoàn thiện tổng hợp
+# LinhWinx 7.0 — Bản hỏi đáp nội bộ dành cho người Việt
 
-LinhWinx 6.0 là ứng dụng huyền học chạy tĩnh trên GitHub Pages hoặc trực tiếp trên máy. Toàn bộ phép tính chính và dữ liệu người dùng được xử lý trong trình duyệt.
+LinhWinx là ứng dụng xem và tự suy ngẫm dựa trên họ tên, ngày giờ nơi sinh, thần số học, Tarot, bản đồ sao và nhân tướng học. Bản 7.0 tập trung vào hai việc:
+
+1. Loại bỏ hoàn toàn chức năng dùng AI bên ngoài để trả lời câu hỏi tự do.
+2. Chuẩn hóa tiếng Việt và chỉ trả lời bằng dữ liệu, công thức và quy tắc đang có trong chương trình.
+
+Ứng dụng chạy trên GitHub Pages hoặc trực tiếp trên máy. Hồ sơ, lịch sử hỏi đáp và kết quả được lưu trên thiết bị đang sử dụng.
 
 ## Đăng nhập
 
 - Tài khoản: `Linhwinx`
 - Mật khẩu: `LinhyeuNinh`
 
-Lưu ý: GitHub Pages là website tĩnh. Màn hình đăng nhập là lớp khóa giao diện ở phía trình duyệt, không tương đương hệ thống xác thực có máy chủ và cơ sở dữ liệu.
+GitHub Pages là website tĩnh. Màn hình đăng nhập chỉ là lớp khóa giao diện ở phía trình duyệt, không tương đương hệ thống xác thực bằng máy chủ.
 
-## Nâng cấp quan trọng của 6.0
+## Hỏi LinhWinx
 
-### Hồ sơ cuộc đời và lịch quyết định 18 năm
+Mục **Hỏi LinhWinx** dùng một bộ máy tra cứu nội bộ. Câu hỏi được phân loại, sau đó đối chiếu với:
 
-Ứng dụng kết hợp:
+- Hồ sơ họ tên và ngày sinh.
+- Số Đường đời, Biểu đạt, Linh hồn, Nhân cách và các chỉ số liên quan.
+- Năm cá nhân, Tháng cá nhân, Đỉnh cao, Thử thách và Chu kỳ Giai đoạn.
+- Lịch vận trình theo năm và tháng cho tình yêu, hôn nhân, sự nghiệp, chuyển việc, khởi nghiệp, tài chính, đi xa, học tập, gia đình và nhịp sống.
+- Dữ liệu 78 lá Tarot và các kiểu trải bài.
+- Thuật ngữ bản đồ sao, quy tắc giờ sinh và nơi sinh.
+- Quy trình quét đặc điểm hình học khuôn mặt và kho diễn giải nhân tướng học.
+- Hướng dẫn sử dụng ứng dụng.
 
-- Họ tên khai sinh và các chỉ số tên.
-- Ngày sinh và chu kỳ Năm/Tháng cá nhân.
-- Ba Chu kỳ Giai đoạn.
-- Bốn Đỉnh cao và các Thử thách.
-- Cung Mặt Trời, vị trí hành tinh và các góc hợp.
-- Cung Mọc, Nhà 2/4/5/7/10 khi có giờ sinh chính xác.
+Kho câu hỏi gợi ý có **133 câu**, chia thành 19 nhóm. Bộ phân loại còn nhận nhiều cách nói thông dụng của người Việt như “bao giờ lấy chồng”, “có nên nghỉ việc”, “năm nào mở cửa hàng”, “có hợp đi làm xa nhà” hoặc “tháng nào nên giảm tải công việc”.
 
-Từ đó, ứng dụng chấm điểm từng năm cho 10 lĩnh vực:
+Nếu câu hỏi thực sự nằm ngoài phạm vi của ứng dụng, LinhWinx nói rõ giới hạn thay vì tự tạo thông tin không có căn cứ.
 
-1. Tình yêu.
-2. Hôn nhân và cam kết.
-3. Sự nghiệp.
-4. Khởi nghiệp.
-5. Chuyển việc.
-6. Tài chính.
-7. Chuyển nơi ở hoặc đi xa.
-8. Học tập.
-9. Gia đình.
-10. Nhịp sống và cân bằng.
+## Cấu trúc câu trả lời
 
-Mỗi năm có điểm 20–94, lý do, lớp dữ liệu đang tác động, mức độ sâu dữ liệu và hành động nên cân nhắc. Đây là cửa sổ biểu tượng để chuẩn bị, không phải cam kết sự kiện chắc chắn.
+Tùy nội dung, câu trả lời có thể gồm:
 
-### Ma trận 12 tháng
+- Kết luận ngắn, viết bằng tiếng Việt trực tiếp.
+- Các năm hoặc tháng thuận lợi hơn.
+- Các giai đoạn nên chuẩn bị kỹ hơn.
+- Lý do dựa trên dữ liệu nào trong hồ sơ.
+- Việc nên chuẩn bị.
+- Điều không nên làm.
+- Giới hạn của kết quả và dữ kiện thực tế cần kiểm tra.
 
-Năm được chọn có ma trận riêng cho tình cảm, công việc, khởi nghiệp, tiền bạc và gia đình. Mỗi ô kết hợp Tháng cá nhân với góc hợp hành tinh trong mô hình.
+Điểm số trong ứng dụng là điểm so sánh nội bộ giữa các giai đoạn, không phải xác suất một sự kiện chắc chắn xảy ra.
 
-### Môi trường nghề nghiệp
+## Các phần chính
 
-Báo cáo gợi ý:
-
-- Nhịp làm việc phù hợp.
-- Môi trường nên ưu tiên.
-- Tổ chức lớn, đội nhỏ hay mô hình lai.
-- Nên giữ nền tảng hiện tại hay thử môi trường rộng hơn.
-- Ba năm thuận để phát triển nghề, thử khởi nghiệp và cân nhắc đi xa.
-
-## Các module được giữ và kiểm tra lại
-
+- Hồ sơ cuộc đời và lịch vận trình nhiều năm.
 - Thần số học chuyên sâu.
-- Tarot 78 lá với phân tích câu hỏi, chín kiểu trải bài và nhật ký.
-- Nhân tướng AI: tải ảnh, đo đường nét, người dùng xác nhận rồi mới luận giải.
-- Bản đồ sao Equal House, hành tinh, nhà, góc hợp và transit 12 tháng.
-- Danh sách 34 tỉnh, thành Việt Nam và nhập tọa độ thủ công.
-- PWA, bộ nhớ cục bộ, in báo cáo và phiên bản chạy máy.
+- Tarot đủ 78 lá, nhiều kiểu trải bài và nhật ký.
+- Nhân tướng học: tải ảnh, đo điểm mốc, người dùng xác nhận rồi mới luận giải.
+- Bản đồ sao, hành tinh, nhà và góc hợp.
+- Danh sách 34 tỉnh, thành Việt Nam và tùy chọn nhập tọa độ.
+- Lưu dữ liệu cục bộ, in kết quả và cài dưới dạng PWA.
 - Dấu ấn “Một sản phẩm của NinhPham”.
+
+## Quyền riêng tư
+
+- Không có chức năng gửi câu hỏi hoặc hồ sơ đến dịch vụ AI bên ngoài.
+- Ảnh khuôn mặt được xử lý trên thiết bị. Mã ứng dụng không chủ động tải ảnh lên máy chủ.
+- Dữ liệu Local Storage không tự đồng bộ giữa các trình duyệt hoặc thiết bị.
+
+## Giới hạn sử dụng
+
+Các nội dung huyền học là diễn giải biểu tượng và tham khảo. Không dùng LinhWinx để:
+
+- Chẩn đoán bệnh hoặc trì hoãn điều trị.
+- Khẳng định tai nạn, cái chết, phản bội hoặc ly hôn chắc chắn.
+- Dự đoán khả năng mang thai, số con hoặc giới tính con.
+- Bảo đảm lợi nhuận đầu tư, kết quả pháp lý hoặc thành công kinh doanh.
 
 ## Cập nhật GitHub Pages
 
-1. Giải nén bộ mã.
-2. Tải toàn bộ nội dung bên trong lên thư mục gốc repository.
-3. Giữ workflow GitHub Pages đang có trong repository.
+1. Giải nén gói GitHub Pages hoặc gói Core Update.
+2. Tải các file bên trong lên thư mục gốc của repository.
+3. Giữ nguyên workflow GitHub Pages đang có trong repository.
 4. Commit vào nhánh `main`.
-5. Chờ Actions có dấu tích xanh.
-6. Mở trang và bấm `Ctrl + Shift + R`.
+5. Chờ Actions hoàn tất.
+6. Mở lại trang và bấm `Ctrl + Shift + R`.
 
-File mới bắt buộc:
+Các file hỏi đáp bắt buộc:
 
 ```text
-destiny-engine.js
+oracle-data.js
+oracle.js
 ```
 
-File này phải cùng cấp với `index.html`, `app.js`, `data.js` và `styles.css`.
-
-## Quyền riêng tư và giới hạn
-
-- Hồ sơ và lịch sử được lưu bằng Local Storage trên thiết bị.
-- Ảnh khuôn mặt được xử lý trên thiết bị; mã ứng dụng không tải ảnh lên máy chủ riêng.
-- Các kết quả là diễn giải biểu tượng và tự suy ngẫm.
-- Không dùng ứng dụng để chẩn đoán sức khỏe, bảo đảm đầu tư, xác định thời điểm mang thai, số con, tai nạn hoặc quyết định pháp lý.
+Hai file cũ `ai-config.js` và `oracle-ai.js` không còn được sử dụng và có thể xóa khỏi repository.

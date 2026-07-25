@@ -490,7 +490,7 @@
       mode: state.mode,
       quality: state.lastQuality,
       features: state.lastFeatures,
-      engine: state.lastResult ? `MediaPipe Face Landmarker · 478 landmarks · ${state.assetSource === 'local' ? 'tài nguyên cục bộ' : 'tải qua CDN'}` : state.mode === 'manual' ? 'Manual confirmation' : 'Not analyzed'
+      engine: state.lastResult ? `MediaPipe Face Landmarker · 478 điểm mốc · ${state.assetSource === 'local' ? 'tài nguyên cục bộ' : 'tải qua mạng phân phối nội dung (CDN)'}` : state.mode === 'manual' ? 'Xác nhận thủ công' : 'Chưa phân tích'
     };
   }
 

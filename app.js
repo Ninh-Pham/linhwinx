@@ -28,6 +28,7 @@
   function saveProfile(profile) {
     safeStorageSet(STORAGE_KEY, JSON.stringify(profile));
     updateProfileChip(profile);
+    window.dispatchEvent(new CustomEvent('linhwinx-profile-updated', { detail: profile }));
   }
   function updateProfileChip(profile = loadProfile()) {
     const name = profile.name?.trim() || 'Khách ghé thăm';
@@ -436,7 +437,7 @@
 
   function renderMonthCard(item) {
     const [label, cls] = statusLabel(item.tone);
-    return `<article class="deep-month-card ${cls}"><header><span>Tháng ${item.month}</span><b class="status-pill ${cls}">${label}</b></header><div class="month-number">${item.number}</div><h4>${item.title}</h4><p><strong>Cửa sáng:</strong> ${item.joy}</p><p><strong>Cần tránh:</strong> ${item.avoid}</p><small>${item.transitTitle}: ${item.transitText || 'nhịp biểu tượng bổ sung'}.</small></article>`;
+    return `<article class="deep-month-card ${cls}"><header><span>Tháng ${item.month}</span><b class="status-pill ${cls}">${label}</b></header><div class="month-number">${item.number}</div><h4>${item.title}</h4><p><strong>Điểm thuận lợi:</strong> ${item.joy}</p><p><strong>Cần tránh:</strong> ${item.avoid}</p><small>${item.transitTitle}: ${item.transitText || 'xu hướng tham khảo bổ sung'}.</small></article>`;
   }
 
   function destinyToneClass(tone) {
@@ -500,7 +501,7 @@
     const keys = ['love', 'career', 'startup', 'money', 'family'];
     const months = lastDestinyReport.months.months;
     const monthNames = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat('vi-VN', { month: 'short' }).format(new Date(lastDestinyReport.months.year, i, 1)));
-    return `<div class="monthly-decision-table"><div class="monthly-header"><span>Tháng</span>${keys.map(key => `<span>${lastDestinyReport.domains[key].icon}<small>${lastDestinyReport.domains[key].name}</small></span>`).join('')}</div>${months.map((item, index) => `<div class="monthly-row"><b>${monthNames[index]}</b>${keys.map(key => { const cell = item.domains[key]; return `<button type="button" class="monthly-score ${destinyToneClass(cell.tone)}" title="${escapeHtml(cell.action)}"><strong>${cell.score}</strong><small>PM ${cell.personalMonth}</small></button>`; }).join('')}</div>`).join('')}</div><p class="method-note">Chạm hoặc rê chuột lên từng ô để xem gợi ý hành động. Điểm tháng kết hợp nhịp tháng cá nhân với các góc hợp hành tinh đang hoạt động trong mô hình.</p>`;
+    return `<div class="monthly-decision-table"><div class="monthly-header"><span>Tháng</span>${keys.map(key => `<span>${lastDestinyReport.domains[key].icon}<small>${lastDestinyReport.domains[key].name}</small></span>`).join('')}</div>${months.map((item, index) => `<div class="monthly-row"><b>${monthNames[index]}</b>${keys.map(key => { const cell = item.domains[key]; return `<button type="button" class="monthly-score ${destinyToneClass(cell.tone)}" title="${escapeHtml(cell.action)}"><strong>${cell.score}</strong><small>Tháng cá nhân ${cell.personalMonth}</small></button>`; }).join('')}</div>`).join('')}</div><p class="method-note">Chạm hoặc rê chuột lên từng ô để xem gợi ý hành động. Điểm tháng kết hợp nhịp tháng cá nhân với các góc hợp hành tinh đang hoạt động trong mô hình.</p>`;
   }
 
   function renderBirth(event) {
@@ -614,12 +615,12 @@
 
     $('#birthResult').classList.remove('empty-state');
     $('#birthResult').innerHTML = `
-      <div class="result-toolbar"><span>Hồ sơ cuộc đời 6.0 · ${escapeHtml(name)}</span><button class="ghost-btn mini" type="button" onclick="window.print()">In hồ sơ</button></div>
+      <div class="result-toolbar"><span>Hồ sơ cuộc đời 7.0 · ${escapeHtml(name)}</span><button class="ghost-btn mini" type="button" onclick="window.print()">In hồ sơ</button></div>
       <div class="result-hero"><div class="big-symbol">${sign.symbol}</div><div><span class="kicker">${escapeHtml(name.toUpperCase())}</span><h2>${sign.name} · Đường đời ${num.lifePath} · Biểu đạt ${num.expression}</h2><p>Sinh ${formatDate(date)} · ${weekdayName(date)} · ${canchi.label} · ${escapeHtml(location.label)}</p></div></div>
       <section class="accuracy-panel"><div><span class="kicker">ĐỘ SÂU DỮ LIỆU</span><h3>${accuracyScore}/5 lớp đã kích hoạt</h3><p>${location.timeUnknown ? 'Giờ sinh chưa chắc chắn: không dùng Cung Mọc, 12 nhà và mốc theo nhà.' : natal.exact ? 'Đã dùng tên, ngày, giờ, nơi sinh và vị trí hành tinh tính trong trình duyệt.' : 'Đã có giờ và nơi sinh nhưng thư viện thiên văn đang ở chế độ dự phòng.'}</p></div><div class="accuracy-chips">${accuracyParts.map(item => `<span class="${item.ok ? 'ok' : 'off'}">${item.ok ? '✓' : '○'} ${item.label}</span>`).join('')}</div></section>
       <div class="metric-grid"><div class="metric"><small>TUỔI HIỆN TẠI</small><strong>${currentAge}</strong></div><div class="metric"><small>CHƯƠNG HIỆN TẠI</small><strong>${currentPeriod.number}</strong></div><div class="metric"><small>ĐỈNH CAO</small><strong>${currentPinnacle.number}</strong></div><div class="metric"><small>THỬ THÁCH</small><strong>${currentChallenge.number}</strong></div><div class="metric"><small>NĂM ${forecastYear}</small><strong>${yearNumber}</strong></div><div class="metric"><small>NGŨ HÀNH CAN</small><strong>${canchi.element}</strong></div></div>
 
-      <section class="report-section"><div class="report-title"><span>01</span><div><small>TỔNG QUAN TOÀN ĐỜI</small><h3>Sứ mệnh, nguồn lực và mô thức cần vượt qua</h3></div></div><p class="lead-reading">${sign.core} Trục Đường đời ${num.lifePath} nhấn mạnh: <strong>${deep.mission || lifeProfile.core}</strong></p><div class="domain-grid">${renderDomainCard('✦', 'Năng lực nổi bật', (deep.gifts || sign.keywords).join(', '))}${renderDomainCard('↗', 'Kiểu bước ngoặt', deep.turning || sign.turning)}${renderDomainCard('◐', 'Điểm dễ vướng', `${deep.shadow || lifeProfile.shadow} ${sign.shadow}`)}${renderDomainCard('⌁', 'Chỉ dẫn phát triển', `${lifeProfile.advice} Hãy dùng các mốc như câu hỏi chuẩn bị, không như định mệnh.`)}</div></section>
+      <section class="report-section"><div class="report-title"><span>01</span><div><small>TỔNG QUAN TOÀN ĐỜI</small><h3>Sứ mệnh, điểm mạnh và khuôn mẫu cần thay đổi</h3></div></div><p class="lead-reading">${sign.core} Trục Đường đời ${num.lifePath} nhấn mạnh: <strong>${deep.mission || lifeProfile.core}</strong></p><div class="domain-grid">${renderDomainCard('✦', 'Năng lực nổi bật', (deep.gifts || sign.keywords).join(', '))}${renderDomainCard('↗', 'Kiểu bước ngoặt', deep.turning || sign.turning)}${renderDomainCard('◐', 'Điểm dễ vướng', `${deep.shadow || lifeProfile.shadow} ${sign.shadow}`)}${renderDomainCard('⌁', 'Chỉ dẫn phát triển', `${lifeProfile.advice} Hãy dùng các mốc như câu hỏi chuẩn bị, không như định mệnh.`)}</div></section>
 
       <section class="report-section"><div class="report-title"><span>02</span><div><small>BA CHƯƠNG LỚN</small><h3>Thời kỳ hình thành, tạo dựng và kết tinh</h3></div></div><div class="life-chapter-grid">${periodCards}</div><p class="method-note">Ba Chu kỳ Giai đoạn lấy tháng, ngày và năm sinh làm ba chủ đề dài hạn; tuổi chuyển được trình bày theo phương pháp đang dùng nhất quán trong LinhWinx.</p></section>
 
@@ -631,19 +632,19 @@
 
       <section class="report-section"><div class="report-title"><span>06</span><div><small>TÌNH YÊU · HÔN NHÂN · GIA ĐÌNH</small><h3>Cách yêu, bài học cam kết và chủ đề con cái</h3></div></div><div class="domain-grid">${renderDomainCard('♡', 'Cách yêu', `${deep.love || lifeProfile.love} ${natalLove}`)}${renderDomainCard('⚭', 'Hôn nhân', deep.marriage || 'Sự bền vững đến từ thỏa thuận rõ và giao tiếp nhất quán.')}${renderDomainCard('⌂', 'Gia đình', `${deep.family || ''} ${natalFamily}`)}${renderDomainCard('✿', 'Con cái & vai trò nuôi dưỡng', deep.children || 'Tập trung vào phong cách nuôi dưỡng và môi trường gia đình.', 'LinhWinx không dự đoán số con, giới tính, khả năng sinh sản hay thời điểm mang thai.')}</div></section>
 
-      <section class="report-section"><div class="report-title"><span>07</span><div><small>TIỀN BẠC & NỀN TẢNG</small><h3>Cách tạo, giữ và sử dụng nguồn lực</h3></div></div><div class="domain-grid compact-domains">${renderDomainCard('◈', 'Mô thức tiền bạc', deep.money || lifeProfile.money)}${renderDomainCard('♜', 'Lớp bản đồ sao', natalMoney)}${renderDomainCard('⚠', 'Rủi ro cần quản trị', `${lifeProfile.shadow} Không đưa quyết định đầu tư chỉ dựa trên kết quả này.`)}${renderDomainCard('✓', 'Nguyên tắc thực tế', 'Luôn có quỹ dự phòng, giới hạn nợ, tiêu chí ra quyết định và kiểm tra dữ liệu trước cam kết lớn.')}</div></section>
+      <section class="report-section"><div class="report-title"><span>07</span><div><small>TIỀN BẠC & NỀN TẢNG</small><h3>Cách tạo, giữ và sử dụng nguồn lực</h3></div></div><div class="domain-grid compact-domains">${renderDomainCard('◈', 'Khuôn mẫu lặp lại tiền bạc', deep.money || lifeProfile.money)}${renderDomainCard('♜', 'Lớp bản đồ sao', natalMoney)}${renderDomainCard('⚠', 'Rủi ro cần quản trị', `${lifeProfile.shadow} Không đưa quyết định đầu tư chỉ dựa trên kết quả này.`)}${renderDomainCard('✓', 'Nguyên tắc thực tế', 'Luôn có quỹ dự phòng, giới hạn nợ, tiêu chí ra quyết định và kiểm tra dữ liệu trước cam kết lớn.')}</div></section>
 
-      <section class="report-section decision-command-center"><div class="report-title"><span>08</span><div><small>LỊCH QUYẾT ĐỊNH 18 NĂM</small><h3>Năm thuận để yêu, cam kết, đổi việc, khởi nghiệp và chuyển nơi ở</h3></div></div><p class="section-intro">Hệ thống xếp hạng từng năm bằng bốn lớp: Năm cá nhân, Đỉnh cao, Chu kỳ Giai đoạn và các góc hợp với bản đồ sao. Đây là cửa sổ để chuẩn bị, không phải lời khẳng định chắc chắn sẽ cưới, giàu, sinh con hoặc thành công.</p><div class="decision-summary-grid">${decisionSummary}</div><div class="destiny-domain-tabs">${destinyTabs}</div><div id="destinyExplorer" class="destiny-explorer"></div><div class="safety-note"><strong>Cách đọc:</strong> năm điểm cao phù hợp để chủ động tạo điều kiện; năm điểm thấp phù hợp để rà soát nền tảng, giữ dự phòng và tránh quyết định vì áp lực. Sự kiện thực tế luôn phụ thuộc vào người liên quan, hoàn cảnh, sức khỏe, pháp lý và tài chính.</div></section>
+      <section class="report-section decision-command-center"><div class="report-title"><span>08</span><div><small>LỊCH QUYẾT ĐỊNH 18 NĂM</small><h3>Năm thuận để yêu, cam kết, đổi việc, khởi nghiệp và chuyển nơi ở</h3></div></div><p class="section-intro">Hệ thống xếp hạng từng năm bằng bốn lớp: Năm cá nhân, Đỉnh cao, Chu kỳ Giai đoạn và các góc hợp với bản đồ sao. Đây là gợi ý về thời điểm để chuẩn bị, không phải lời khẳng định chắc chắn sẽ cưới, giàu, sinh con hoặc thành công.</p><div class="decision-summary-grid">${decisionSummary}</div><div class="destiny-domain-tabs">${destinyTabs}</div><div id="destinyExplorer" class="destiny-explorer"></div><div class="safety-note"><strong>Cách đọc:</strong> năm điểm cao phù hợp để chủ động tạo điều kiện; năm điểm thấp phù hợp để rà soát nền tảng, giữ dự phòng và tránh quyết định vì áp lực. Sự kiện thực tế luôn phụ thuộc vào người liên quan, hoàn cảnh, sức khỏe, pháp lý và tài chính.</div></section>
 
       <section class="report-section"><div class="report-title"><span>09</span><div><small>BẢN ĐỒ MÔI TRƯỜNG NGHỀ NGHIỆP</small><h3>Nên làm kiểu công việc nào, ở môi trường nào</h3></div></div>${workProfileHtml}<div class="career-window-strip"><article><small>Năm thuận phát triển nghề</small><strong>${workProfile?.careerYears.join(' · ') || '—'}</strong></article><article><small>Năm thuận thử khởi nghiệp</small><strong>${workProfile?.startupYears.join(' · ') || '—'}</strong></article><article><small>Năm thuận cân nhắc đi xa</small><strong>${workProfile?.relocationYears.join(' · ') || '—'}</strong></article></div><p class="method-note">“Nên làm ở đâu” được diễn giải theo môi trường và mô hình làm việc, không chỉ định một công ty hoặc thành phố cụ thể. Hãy đối chiếu thu nhập, chi phí sống, thị trường lao động và mạng lưới hỗ trợ.</p></section>
 
       <section class="report-section"><div class="report-title"><span>10</span><div><small>KẾ HOẠCH 12 THÁNG · ${forecastYear}</small><h3>Ma trận tình cảm, công việc, khởi nghiệp, tiền bạc và gia đình</h3></div></div>${renderMonthlyDecisionMatrix()}</section>
 
-      <section class="report-section"><div class="report-title"><span>11</span><div><small>NĂM ${forecastYear}</small><h3>Nhịp ${yearNumber}: ${yearProfile.title}</h3></div></div><div class="forecast-banner ${statusClass}"><span>${status}</span><p>${yearAction.joy || yearProfile.summary}. Cần tránh: ${yearAction.avoid || yearProfile.caution}.</p></div><div class="quick-windows"><article><h4>Ba cửa sáng nổi bật</h4>${topMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.joy}</p>`).join('')}</article><article><h4>Ba giai đoạn cần chậm lại</h4>${cautionMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.avoid}</p>`).join('')}</article></div><div class="deep-month-grid">${months.map(renderMonthCard).join('')}</div></section>
+      <section class="report-section"><div class="report-title"><span>11</span><div><small>NĂM ${forecastYear}</small><h3>Năm cá nhân ${yearNumber}: ${yearProfile.title}</h3></div></div><div class="forecast-banner ${statusClass}"><span>${status}</span><p>${yearAction.joy || yearProfile.summary}. Cần tránh: ${yearAction.avoid || yearProfile.caution}.</p></div><div class="quick-windows"><article><h4>Ba tháng thuận lợi nổi bật</h4>${topMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.joy}</p>`).join('')}</article><article><h4>Ba giai đoạn cần chậm lại</h4>${cautionMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.avoid}</p>`).join('')}</article></div><div class="deep-month-grid">${months.map(renderMonthCard).join('')}</div></section>
 
       <section class="report-section"><div class="report-title"><span>12</span><div><small>TẦM NHÌN 7 NĂM</small><h3>Từ ${forecastYear - 1} đến ${forecastYear + 5}</h3></div></div><div class="forecast-grid">${fiveYears}</div></section>
 
-      <section class="report-section"><div class="report-title"><span>13</span><div><small>MẬT MÃ TÊN KHAI SINH</small><h3>Động lực ẩn và bài học bổ sung</h3></div></div><div class="name-code-grid">${renderDomainCard('★', 'Đam mê ẩn', `Số nổi trội trong tên: ${extended.hiddenPassions.join(', ') || 'không có một số duy nhất'}. Đây là năng lượng thường được dùng lặp lại.`)}${renderDomainCard('○', 'Bài học còn thiếu', extended.karmicLessons.length ? `Các giá trị chữ cái chưa xuất hiện: ${extended.karmicLessons.join(', ')}.` : 'Tên có đủ các giá trị 1–9 trong bảng quy đổi.')}${renderDomainCard('↔', 'Cầu nối Đường đời – Biểu đạt', `Độ chênh ${extended.lifeExpressionBridge}: khoảng cách giữa hướng đời và cách thể hiện tài năng.`)}${renderDomainCard('♡', 'Cầu nối Linh hồn – Nhân cách', `Độ chênh ${extended.soulPersonalityBridge}: khoảng cách giữa nhu cầu bên trong và hình ảnh bên ngoài.`)}${renderDomainCard('A', 'Chữ đầu – Cornerstone', `${extended.cornerstone.letter} · số ${extended.cornerstone.number}: cách bạn thường bắt đầu việc mới.`)}${renderDomainCard('Ω', 'Chữ cuối – Capstone', `${extended.capstone.letter} · số ${extended.capstone.number}: cách bạn có xu hướng hoàn tất và rời một chu kỳ.`)}</div></section>
+      <section class="report-section"><div class="report-title"><span>13</span><div><small>PHÂN TÍCH TÊN KHAI SINH</small><h3>Xu hướng nổi trội và bài học bổ sung</h3></div></div><div class="name-code-grid">${renderDomainCard('★', 'Xu hướng nổi trội', `Số nổi trội trong tên: ${extended.hiddenPassions.join(', ') || 'không có một số duy nhất'}. Đây là nhóm năng lực hoặc cách phản ứng thường xuyên được sử dụng.`)}${renderDomainCard('○', 'Bài học còn thiếu', extended.karmicLessons.length ? `Các giá trị chữ cái chưa xuất hiện: ${extended.karmicLessons.join(', ')}.` : 'Tên có đủ các giá trị 1–9 trong bảng quy đổi.')}${renderDomainCard('↔', 'Mức chênh Đường đời – Biểu đạt', `Độ chênh ${extended.lifeExpressionBridge}: khoảng cách giữa hướng đời và cách thể hiện tài năng.`)}${renderDomainCard('♡', 'Mức chênh Linh hồn – Nhân cách', `Độ chênh ${extended.soulPersonalityBridge}: khoảng cách giữa nhu cầu bên trong và hình ảnh bên ngoài.`)}${renderDomainCard('A', 'Chữ cái đầu', `${extended.cornerstone.letter} · số ${extended.cornerstone.number}: cách bạn thường bắt đầu việc mới.`)}${renderDomainCard('Ω', 'Chữ cái cuối', `${extended.capstone.letter} · số ${extended.capstone.number}: cách bạn có xu hướng hoàn tất và rời một chu kỳ.`)}</div></section>
 
       <section class="report-section"><div class="report-title"><span>14</span><div><small>PHƯƠNG PHÁP & NGUỒN</small><h3>Nhiều lớp dữ liệu, không tuyên bố định mệnh</h3></div></div><div class="source-grid">${sourceCards}</div><p class="method-note">LinhWinx tổng hợp các hệ thống huyền học truyền thống và viết lại nội dung theo hướng tự chiêm nghiệm. Chiêm tinh và thần số học không phải phương pháp khoa học để dự đoán chắc chắn cuộc đời; các kết quả không thay thế tư vấn y tế, pháp lý, tài chính, tâm lý hoặc quyết định an toàn.</p></section>`;
     renderDestinyExplorer('marriage');
@@ -667,7 +668,7 @@
       ['Biểu đạt', num.expression, 'Tài năng và cách đóng góp'],
       ['Linh hồn', num.soul, 'Động cơ sâu bên trong'],
       ['Nhân cách', num.personality, 'Lớp người khác thường cảm nhận'],
-      ['Trưởng thành', num.maturity, 'Năng lượng rõ dần theo tuổi'],
+      ['Trưởng thành', num.maturity, 'Đặc điểm bộc lộ rõ hơn theo tuổi'],
       ['Cân bằng', num.balance, 'Cách phản ứng khi áp lực']
     ];
 
@@ -709,7 +710,7 @@
     $('#numerologyResult').innerHTML = `
       <div class="result-hero"><div class="big-symbol">${num.lifePath}</div><div><span class="kicker">BẢN ĐỒ SỐ CỦA ${escapeHtml(name.toUpperCase())}</span><h2>${profileForNumber(num.lifePath).title}</h2><p>Đường đời ${num.lifePath} · Biểu đạt ${num.expression} · Linh hồn ${num.soul}</p></div></div>
       <section class="report-section"><div class="report-title"><span>01</span><div><small>TÁM CHỈ SỐ</small><h3>Cấu trúc tính cách và hành trình</h3></div></div><div class="number-grid">${numberCards}</div></section>
-      <section class="report-section"><div class="report-title"><span>02</span><div><small>BIỂU ĐỒ NGÀY SINH</small><h3>Mật độ các con số 1–9</h3></div></div><div class="birth-chart-layout"><div class="birth-chart-grid">${birthChart}</div><div class="chart-observations"><article><h4>Số khuyết</h4><p>${num.missingDigits.length ? num.missingDigits.join(', ') : 'Không có số khuyết.'}</p><small>Số khuyết được dùng như chủ đề cần chủ động rèn luyện, không phải khuyết điểm cố định.</small></article><article><h4>Số lặp</h4><p>${num.repeatedDigits.length ? num.repeatedDigits.join(', ') : 'Không có số lặp từ hai lần.'}</p><small>Số lặp nhấn mạnh một năng lượng, nhưng quá nhiều cũng có thể tạo mất cân bằng.</small></article><article><h4>Nợ nghiệp biểu tượng</h4><p>${num.karmicDebts.length ? num.karmicDebts.join(', ') : 'Không xuất hiện 13, 14, 16 hoặc 19 trong các tổng chính.'}</p><small>Đây là thuật ngữ truyền thống của thần số học, không phải phán xét đạo đức.</small></article></div></div></section>
+      <section class="report-section"><div class="report-title"><span>02</span><div><small>BIỂU ĐỒ NGÀY SINH</small><h3>Mật độ các con số 1–9</h3></div></div><div class="birth-chart-layout"><div class="birth-chart-grid">${birthChart}</div><div class="chart-observations"><article><h4>Số khuyết</h4><p>${num.missingDigits.length ? num.missingDigits.join(', ') : 'Không có số khuyết.'}</p><small>Số khuyết được dùng như chủ đề cần chủ động rèn luyện, không phải khuyết điểm cố định.</small></article><article><h4>Số lặp</h4><p>${num.repeatedDigits.length ? num.repeatedDigits.join(', ') : 'Không có số lặp từ hai lần.'}</p><small>Số lặp cho thấy một xu hướng được nhấn mạnh; xuất hiện quá nhiều có thể tạo cách phản ứng thiếu cân bằng.</small></article><article><h4>Nợ nghiệp biểu tượng</h4><p>${num.karmicDebts.length ? num.karmicDebts.join(', ') : 'Không xuất hiện 13, 14, 16 hoặc 19 trong các tổng chính.'}</p><small>Đây là thuật ngữ truyền thống của thần số học, không phải phán xét đạo đức.</small></article></div></div></section>
       <section class="report-section"><div class="report-title"><span>03</span><div><small>ĐỈNH CAO & THỬ THÁCH</small><h3>Bốn chương phát triển</h3></div></div><div class="cycle-list">${phaseRows}</div></section>
       <section class="report-section"><div class="report-title"><span>04</span><div><small>CHU KỲ 9 NĂM</small><h3>Từ ${CURRENT_YEAR} đến ${CURRENT_YEAR + 8}</h3></div></div><div class="forecast-grid">${nineYears}</div></section>
       <section class="report-section"><div class="report-title"><span>05</span><div><small>12 THÁNG SẮP TỚI</small><h3>Nhịp tháng cá nhân</h3></div></div><div class="month-timeline">${months}</div></section>
@@ -786,9 +787,9 @@
 
   const spreadPositions = {
     1: ['Trọng tâm'],
-    3: ['Nền quá khứ', 'Năng lượng hiện tại', 'Hướng phát triển'],
+    3: ['Nền quá khứ', 'Hiện trạng', 'Hướng phát triển'],
     5: ['Tình huống', 'Trở ngại', 'Nguồn lực', 'Lời khuyên', 'Xu hướng nếu giữ hướng hiện tại'],
-    7: ['Bạn lúc này', 'Điều đã tạo nền', 'Điều đang hỗ trợ', 'Điều đang cản', 'Tình yêu & quan hệ', 'Sự nghiệp & nguồn lực', 'Hướng tích hợp']
+    7: ['Bạn lúc này', 'Điều đã tạo nền', 'Điều đang hỗ trợ', 'Điều đang cản', 'Tình yêu & quan hệ', 'Sự nghiệp & nguồn lực', 'Hướng tổng hợp']
   };
 
   function cardTopicText(card, topic, reversed) {
@@ -817,7 +818,7 @@
     const dominantSuit = Object.entries(suitCounts).sort((a, b) => b[1] - a[1])[0]?.[0];
     const synthesis = majors >= Math.ceil(count / 2)
       ? 'Nhiều lá Ẩn chính cho thấy câu hỏi đang chạm một chủ đề phát triển lớn hơn sự kiện trước mắt.'
-      : dominantSuit ? `Bộ ${D.tarotSuits[dominantSuit].name} xuất hiện nổi bật, nhấn mạnh ${D.tarotSuits[dominantSuit].theme}.` : 'Trải bài cân bằng nhiều lớp năng lượng; hãy chú ý thông điệp lặp lại giữa các vị trí.';
+      : dominantSuit ? `Bộ ${D.tarotSuits[dominantSuit].name} xuất hiện nổi bật, nhấn mạnh ${D.tarotSuits[dominantSuit].theme}.` : 'Trải bài không bị một nhóm thông điệp lấn át; hãy chú ý thông điệp lặp lại giữa các vị trí.';
 
     $('#tarotTable').innerHTML = `<div class="tarot-results"><div class="question-banner">“${escapeHtml(question)}”</div><div class="reading-summary"><strong>Tổng hợp trải bài</strong><p>${synthesis}</p></div><div class="draw-grid" style="--draw-count:${Math.min(count, 4)}">${drawn.map((card, idx) => `
       <article class="draw-item">
@@ -828,7 +829,7 @@
         <p class="tarot-main">${cardTopicText(card, topic, card.isReversed)}</p>
         <div class="tarot-detail"><p><strong>♡ Tình yêu:</strong> ${card.love}</p><p><strong>♜ Sự nghiệp:</strong> ${card.career}</p><p><strong>◈ Tài chính:</strong> ${card.money || card.career}</p><p><strong>⚠ Cần lưu ý:</strong> ${card.caution}</p></div>
         <p class="tarot-advice"><strong>Hành động:</strong> ${card.advice}</p>
-      </article>`).join('')}</div><div class="safety-note"><strong>Cách dùng kết quả:</strong> Tarot phù hợp để mở câu hỏi và nhìn mô thức. Không dùng lá bài để xác nhận chắc chắn phản bội, bệnh tật, tai nạn, mang thai, kiện tụng hoặc quyết định tài chính.</div></div>`;
+      </article>`).join('')}</div><div class="safety-note"><strong>Cách dùng kết quả:</strong> Tarot phù hợp để gợi mở câu hỏi và nhận ra những khuôn mẫu đang lặp lại. Không dùng lá bài để xác nhận chắc chắn phản bội, bệnh tật, tai nạn, mang thai, kiện tụng hoặc quyết định tài chính.</div></div>`;
   }
 
   let faceObjectUrl = null;
@@ -878,7 +879,7 @@
     event.preventDefault();
     const FD = window.LW_FACE_DATA;
     if (!FD) return toast('Không tải được dữ liệu nhân tướng học.');
-    const meta = window.LW_FACE_AI?.getAnalysisMeta?.() || { mode: 'manual', engine: 'Manual confirmation' };
+    const meta = window.LW_FACE_AI?.getAnalysisMeta?.() || { mode: 'manual', engine: 'Xác nhận thủ công' };
     if (meta.mode === 'pending') return toast('Hãy quét ảnh hoặc mở chế độ nhập tay trước khi tạo luận giải.');
 
     const values = selectedFaceFeatures();
@@ -919,7 +920,7 @@
     }).join('');
 
     const aiSummary = meta.mode === 'ai'
-      ? `<span class="analysis-mode ai">AI Face Mesh</span><span>${escapeHtml(meta.engine)}</span><span>Chất lượng ảnh ${meta.quality?.score ?? '—'}/100</span>`
+      ? `<span class="analysis-mode ai">Phân tích điểm mốc khuôn mặt</span><span>${escapeHtml(meta.engine)}</span><span>Chất lượng ảnh ${meta.quality?.score ?? '—'}/100</span>`
       : '<span class="analysis-mode manual">Nhập thủ công</span><span>Người dùng tự xác nhận đặc điểm</span>';
 
     const mainSummary = uniqueSentences([
@@ -1169,7 +1170,7 @@
     }).join('');
 
     $('#chartResult').innerHTML = `
-      <div class="natal-header"><div><span class="kicker">NATAL SKY · ${formatDate(dateAtNoon(dateValue))} · ${timeValue}</span><h2>Bản đồ sao Equal House</h2><p>Tọa độ ${latitude.toFixed(4)}, ${longitude.toFixed(4)} · UTC${timezone >= 0 ? '+' : ''}${timezone}</p></div><span class="engine-badge ${exact ? '' : 'fallback'}">${exact ? '● Astronomy Engine' : '◐ Chế độ minh họa ngoại tuyến'}</span></div>
+      <div class="natal-header"><div><span class="kicker">BẦU TRỜI LÚC SINH · ${formatDate(dateAtNoon(dateValue))} · ${timeValue}</span><h2>Bản đồ sao theo hệ nhà bằng nhau</h2><p>Tọa độ ${latitude.toFixed(4)}, ${longitude.toFixed(4)} · UTC${timezone >= 0 ? '+' : ''}${timezone}</p></div><span class="engine-badge ${exact ? '' : 'fallback'}">${exact ? '● Astronomy Engine' : '◐ Chế độ minh họa ngoại tuyến'}</span></div>
       <div class="big-three"><div><small>MẶT TRỜI · BẢN SẮC</small><strong>${sun.symbol} ${sun.name}</strong></div><div><small>MẶT TRĂNG · CẢM XÚC</small><strong>${moon.symbol} ${moon.name}</strong></div><div><small>ĐIỂM MỌC GẦN ĐÚNG</small><strong>${asc.symbol} ${asc.name}</strong></div></div>
       <div class="natal-body"><div class="zodiac-wheel-wrap">${buildZodiacWheel(positions, ascendant)}</div><div class="planet-list">${planetRows}</div></div>
       <section class="report-section"><div class="report-title"><span>01</span><div><small>BA LỚP CỐT LÕI</small><h3>Bản sắc, cảm xúc và cách xuất hiện</h3></div></div><div class="domain-grid compact-domains">${renderDomainCard('☉', `Mặt Trời ${sun.name}`, sun.profile.core)}${renderDomainCard('☾', `Mặt Trăng ${moon.name}`, moon.profile.wellbeing)}${renderDomainCard('↑', `Điểm Mọc ${asc.name}`, `Cách bạn bước vào tình huống mới mang sắc thái ${asc.profile.keywords.join(', ')}. ${asc.profile.core}`)}${renderDomainCard('✦', 'Tổng hợp', `Bản sắc ${sun.name} cần hòa với nhu cầu cảm xúc ${moon.name} và phong cách thể hiện ${asc.name}. Mâu thuẫn giữa ba lớp thường là nơi phát triển mạnh nhất.`)}</div></section>
@@ -1177,10 +1178,10 @@
         ${renderDomainCard('♡', `Tình yêu: Sao Kim ${venus.name} · Nhà ${houses.Venus}`, `${venus.profile.love} Cung trên Nhà 7 là ${seventhSign.name}, gợi kiểu đối tác hoặc phẩm chất quan hệ bạn học cách cân bằng. ${loveAspects}`)}
         ${renderDomainCard('♜', `Sự nghiệp: Nhà 10 ${tenthSign.name}`, `${tenthSign.profile.career} Sao Thổ ở Nhà ${houses.Saturn} cho biết lĩnh vực cần kỷ luật; Sao Mộc ở Nhà ${houses.Jupiter} cho biết nơi dễ mở rộng. ${careerAspects}`)}
         ${renderDomainCard('◈', `Tiền bạc: Nhà 2 ${secondSign.name}`, `${secondSign.profile.money} Nhà 8 đối diện mô tả tài chính chung, nợ, đầu tư và sự phụ thuộc nguồn lực; nên dùng kết quả như câu hỏi quản trị, không phải khuyến nghị đầu tư.`)}
-        ${renderDomainCard('✚', `Nhịp sống: Nhà 6 ${sixthSign.name}`, `${sixthSign.profile.wellbeing} Sao Hỏa ${mars.name} ở Nhà ${houses.Mars} cho biết nơi năng lượng hành động dễ tăng cao.`, 'Không phải chẩn đoán y tế.')}
+        ${renderDomainCard('✚', `Nhịp sống: Nhà 6 ${sixthSign.name}`, `${sixthSign.profile.wellbeing} Sao Hỏa ${mars.name} ở Nhà ${houses.Mars} cho biết lĩnh vực dễ có động lực hành động mạnh hơn.`, 'Không phải chẩn đoán y tế.')}
       </div></section>
       <section class="report-section"><div class="report-title"><span>03</span><div><small>GÓC HỢP</small><h3>Các dòng hỗ trợ và ma sát nổi bật</h3></div></div><div class="aspect-list">${aspectRows}</div></section>
-      <section class="report-section"><div class="report-title"><span>04</span><div><small>12 THÁNG BIỂU TƯỢNG</small><h3>Cửa sổ thuận lợi và giai đoạn cần thận trọng</h3></div></div><div class="transit-timeline">${forecastCards}</div><p class="method-note">Dự báo dùng các góc hợp gần nhất của Sao Kim, Sao Hỏa, Sao Mộc và Sao Thổ với một số điểm cá nhân. Đây không phải lịch sự kiện chắc chắn và không dự báo tai nạn hay bệnh tật.</p></section>
+      <section class="report-section"><div class="report-title"><span>04</span><div><small>DỰ BÁO 12 THÁNG</small><h3>Tháng thuận lợi và tháng cần thận trọng</h3></div></div><div class="transit-timeline">${forecastCards}</div><p class="method-note">Dự báo dùng các góc hợp gần nhất của Sao Kim, Sao Hỏa, Sao Mộc và Sao Thổ với một số điểm cá nhân. Đây không phải lịch sự kiện chắc chắn và không dự báo tai nạn hay bệnh tật.</p></section>
       ${exact ? '' : '<div class="safety-note"><strong>Độ chính xác giới hạn:</strong> Astronomy Engine chưa tải được. Các vị trí hành tinh đang dùng mô hình trung bình để minh họa; không nên dùng phần này làm bản luận giải chuyên sâu.</div>'}`;
   }
 
@@ -1196,7 +1197,7 @@
       ['Ngày của lòng can đảm', 'Hãy làm điều đúng với giá trị của bạn bằng một bước có thể kiểm chứng.'],
       ['Ngày của sự dịu lại', 'Không phải mọi việc đều cần giải quyết bằng cách cố mạnh hơn.'],
       ['Ngày của trí tò mò', 'Thay một phán đoán bằng một câu hỏi và quan sát điều thay đổi.'],
-      ['Ngày của hoàn tất', 'Đóng một việc nhỏ để năng lượng quay trở lại.']
+      ['Ngày để hoàn tất', 'Hoàn thành một việc nhỏ để lấy lại sự tập trung.']
     ];
     const item = messages[seed % messages.length];
     $('#dailyTitle').textContent = item[0];

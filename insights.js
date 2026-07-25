@@ -29,7 +29,7 @@
       gifts: ['giao tiếp', 'sáng tạo', 'hài hước', 'truyền cảm hứng'],
       love: 'Bạn cần sự vui vẻ, giao tiếp và cảm giác được nhìn thấy. Dễ rung động với người có trí tưởng tượng, biết trò chuyện và không làm mối quan hệ trở nên quá nặng nề.',
       marriage: 'Hôn nhân cần không gian cho sáng tạo và bạn bè, đồng thời phải có lịch trao đổi nghiêm túc về trách nhiệm. Đừng dùng hài hước để né chủ đề khó.',
-      family: 'Mang năng lượng vui và kết nối vào gia đình. Cần chú ý hoàn tất lời hứa, không chỉ tạo không khí tốt.',
+      family: 'Mang không khí vui vẻ và sự kết nối vào gia đình. Cần chú ý hoàn tất lời hứa, không chỉ tạo không khí tốt.',
       children: 'Khuyến khích biểu đạt, nghệ thuật và sự tự tin. Nên bổ sung nề nếp để trẻ không thiếu cấu trúc.',
       money: 'Có duyên với thu nhập từ truyền thông, bán hàng, nội dung, nghệ thuật hoặc thương hiệu. Rủi ro là chi tiêu theo hứng và phân tán quá nhiều dự án.',
       shadow: 'Dễ chán, né chiều sâu, nói nhiều hơn làm hoặc để cảm xúc quyết định nhịp công việc.',
@@ -91,11 +91,11 @@
       turning: 'Bước ngoặt thường đi cùng quyền hạn lớn hơn, biến động tài chính, thay đổi vị thế hoặc bài kiểm tra đạo đức trong sử dụng quyền lực.'
     },
     9: {
-      mission: 'Hoàn tất, chữa lành và đóng góp cho điều lớn hơn bản thân bằng lòng trắc ẩn có ranh giới.',
+      mission: 'Hoàn tất, phục hồi và đóng góp cho điều lớn hơn bản thân bằng lòng trắc ẩn có ranh giới.',
       gifts: ['nhân văn', 'tầm nhìn rộng', 'nghệ thuật', 'khả năng kết thúc và chuyển hóa'],
       love: 'Bạn yêu sâu, dễ lý tưởng hóa và có xu hướng nhìn thấy tiềm năng của người khác. Cần yêu con người thật thay vì phiên bản mình muốn cứu.',
       marriage: 'Hôn nhân bền khi cả hai có lý tưởng chung nhưng vẫn giữ ranh giới. Cần tránh kéo dài quan hệ đã hết vì thương, tội lỗi hoặc ký ức.',
-      family: 'Có thể là người hòa giải hoặc người gánh những câu chuyện cũ của gia đình. Bài học là khép lại mô thức thay vì lặp lại nó.',
+      family: 'Có thể là người hòa giải hoặc người gánh những câu chuyện cũ của gia đình. Bài học là chấm dứt khuôn mẫu cũ thay vì tiếp tục lặp lại.',
       children: 'Khuyến khích lòng trắc ẩn, nghệ thuật và ý thức cộng đồng. Nên dạy cả ranh giới, trách nhiệm cá nhân và khả năng nói không.',
       money: 'Thuận với nghệ thuật, giáo dục, cộng đồng, quốc tế và công việc có ý nghĩa. Rủi ro là thiếu ranh giới tài chính hoặc cho đi quá mức.',
       shadow: 'Cứu hộ, tiếc quá khứ, kiệt sức vì lý tưởng hoặc khó hoàn tất một chương đã hết.',
@@ -124,11 +124,11 @@
       turning: 'Mốc quan trọng thường là lúc một dự án nhỏ trở thành trách nhiệm quy mô lớn hoặc khi bạn phải chọn giữa quyền lực và giá trị.'
     },
     33: {
-      mission: 'Dẫn dắt bằng lòng trắc ẩn, giáo dục, chữa lành biểu tượng và trách nhiệm với cộng đồng.',
+      mission: 'Dẫn dắt bằng lòng trắc ẩn, giáo dục, hỗ trợ tinh thần theo hướng biểu tượng và trách nhiệm với cộng đồng.',
       gifts: ['giảng dạy', 'nâng đỡ', 'sáng tạo vì cộng đồng', 'tầm ảnh hưởng cảm xúc'],
       love: 'Yêu sâu, rộng và dễ gánh quá nhiều. Cần một người biết tự chịu trách nhiệm để tình yêu không biến thành vai trò cứu hộ.',
       marriage: 'Hôn nhân bền khi cả hai tôn trọng sứ mệnh nhưng bảo vệ đời sống riêng. Cần nói rõ giới hạn của việc chăm sóc người khác.',
-      family: 'Thường là trung tâm cảm xúc hoặc người chữa lành mô thức gia đình. Bài học là không phải ai cũng cần được sửa chữa.',
+      family: 'Thường là trung tâm cảm xúc hoặc người giúp gia đình thay đổi những khuôn mẫu cũ. Bài học là không phải ai cũng cần được sửa chữa.',
       children: 'Nuôi dạy giàu tình thương và giá trị. Nên tránh kỳ vọng con phải đại diện cho lý tưởng của cha mẹ.',
       money: 'Thuận với giáo dục, chăm sóc, nghệ thuật, cộng đồng và thương hiệu mang giá trị. Rủi ro là cho đi miễn phí quá nhiều hoặc xem tiền là điều không tinh thần.',
       shadow: 'Kiệt sức vì trách nhiệm, tự hy sinh, kỳ vọng đạo đức quá cao hoặc cảm thấy tội lỗi khi ưu tiên bản thân.',
@@ -140,15 +140,15 @@
     { id: 'leadership', title: 'Lãnh đạo, kinh doanh & khởi nghiệp', roles: ['quản lý', 'chủ doanh nghiệp', 'product lead', 'phát triển kinh doanh', 'quản trị dự án'], numbers: [1, 8, 22], elements: ['Lửa', 'Đất'], houses: [1, 10], description: 'Phù hợp khi bạn được quyền ra quyết định, chịu trách nhiệm kết quả và xây đội ngũ.', caution: 'Cần học ủy quyền, lắng nghe và quản trị rủi ro thay vì chỉ dựa vào ý chí.' },
     { id: 'analysis', title: 'Công nghệ, dữ liệu & phân tích', roles: ['phân tích dữ liệu', 'lập trình', 'an ninh thông tin', 'nghiên cứu hệ thống', 'kiểm toán công nghệ'], numbers: [4, 7, 11, 22], elements: ['Khí', 'Đất'], houses: [3, 6, 8, 11], description: 'Hợp với tư duy logic, khả năng tìm mẫu và giải quyết vấn đề khó trong thời gian dài.', caution: 'Cần phát triển giao tiếp, hiểu người dùng và tránh cầu toàn làm chậm tiến độ.' },
     { id: 'finance', title: 'Tài chính, đầu tư & vận hành', roles: ['tài chính doanh nghiệp', 'ngân hàng', 'kế toán', 'đầu tư', 'chuỗi cung ứng', 'vận hành'], numbers: [4, 8, 22], elements: ['Đất'], houses: [2, 6, 8, 10], description: 'Phù hợp với quản trị nguồn lực, số liệu, quy trình và quyết định có trách nhiệm.', caution: 'Không nên để mục tiêu tài chính lấn át đạo đức, sức khỏe hoặc quan hệ.' },
-    { id: 'communication', title: 'Truyền thông, marketing & bán hàng', roles: ['marketing', 'sales', 'quan hệ công chúng', 'sáng tạo nội dung', 'MC', 'thương hiệu'], numbers: [3, 5, 6], elements: ['Khí', 'Lửa'], houses: [3, 5, 7, 11], description: 'Hợp với khả năng kể chuyện, thuyết phục, đọc bối cảnh và tạo kết nối nhanh.', caution: 'Cần kỷ luật đo lường, tránh hứa quá mức hoặc chạy theo phản hồi tức thời.' },
+    { id: 'communication', title: 'Truyền thông, tiếp thị & bán hàng', roles: ['tiếp thị', 'sales', 'quan hệ công chúng', 'sáng tạo nội dung', 'MC', 'thương hiệu'], numbers: [3, 5, 6], elements: ['Khí', 'Lửa'], houses: [3, 5, 7, 11], description: 'Hợp với khả năng kể chuyện, thuyết phục, đọc bối cảnh và tạo kết nối nhanh.', caution: 'Cần kỷ luật đo lường, tránh hứa quá mức hoặc chạy theo phản hồi tức thời.' },
     { id: 'creative', title: 'Thiết kế, nghệ thuật & sản phẩm sáng tạo', roles: ['thiết kế', 'nhiếp ảnh', 'âm nhạc', 'phim ảnh', 'thời trang', 'UX/UI'], numbers: [3, 6, 9, 11, 33], elements: ['Nước', 'Lửa'], houses: [5, 12], description: 'Phù hợp khi cảm xúc và ý tưởng được chuyển thành trải nghiệm, hình ảnh hoặc sản phẩm.', caution: 'Cần quy trình, định giá và khả năng hoàn tất để tài năng trở thành nghề bền vững.' },
     { id: 'education', title: 'Giáo dục, nghiên cứu & tư vấn', roles: ['giảng dạy', 'nghiên cứu', 'đào tạo', 'tư vấn chiến lược', 'xuất bản', 'phân tích chính sách'], numbers: [2, 7, 9, 11, 33], elements: ['Khí', 'Nước'], houses: [3, 9, 10], description: 'Hợp với việc làm rõ kiến thức, dẫn dắt tư duy và giúp người khác phát triển.', caution: 'Cần biến kiến thức thành phương pháp dễ hiểu và tránh sống quá lâu trong lý thuyết.' },
     { id: 'care', title: 'Chăm sóc, tâm lý & dịch vụ con người', roles: ['tâm lý học', 'công tác xã hội', 'nhân sự', 'chăm sóc khách hàng', 'điều dưỡng', 'dịch vụ cộng đồng'], numbers: [2, 6, 9, 11, 33], elements: ['Nước'], houses: [4, 6, 7, 12], description: 'Phù hợp với sự thấu cảm, khả năng tạo an toàn và hỗ trợ thay đổi.', caution: 'Cần ranh giới nghề nghiệp và không nhận trách nhiệm thay cho người được hỗ trợ.' },
     { id: 'law', title: 'Luật, quản trị & chính sách', roles: ['luật', 'tuân thủ', 'quản trị rủi ro', 'hành chính công', 'ngoại giao', 'chính sách'], numbers: [2, 4, 8, 9], elements: ['Khí', 'Đất'], houses: [7, 9, 10], description: 'Hợp với tiêu chuẩn, lập luận, công bằng và quản lý lợi ích nhiều bên.', caution: 'Cần giữ tính người trong hệ thống và tránh cứng nhắc vì thủ tục.' },
-    { id: 'engineering', title: 'Kỹ thuật, xây dựng & sản xuất', roles: ['kỹ sư', 'xây dựng', 'sản xuất', 'chất lượng', 'R&D', 'quản lý nhà máy'], numbers: [1, 4, 8, 22], elements: ['Đất', 'Lửa'], houses: [2, 6, 10], description: 'Phù hợp với khả năng biến bản vẽ thành vật thể, chuẩn hóa và tối ưu nguồn lực.', caution: 'Cần cập nhật công nghệ và không đánh giá thấp yếu tố con người.' },
-    { id: 'international', title: 'Quốc tế, du lịch & thị trường mới', roles: ['xuất nhập khẩu', 'du lịch', 'ngôn ngữ', 'phát triển thị trường', 'quan hệ quốc tế', 'logistics'], numbers: [3, 5, 9], elements: ['Lửa', 'Khí'], houses: [3, 9, 11], description: 'Hợp với môi trường đa văn hóa, di chuyển, thương lượng và thay đổi nhanh.', caution: 'Cần nền tảng pháp lý, tài chính và khả năng duy trì quan hệ dài hạn.' },
-    { id: 'community', title: 'Cộng đồng, xã hội & phát triển bền vững', roles: ['NGO', 'ESG', 'phát triển cộng đồng', 'môi trường', 'gây quỹ', 'tổ chức sự kiện xã hội'], numbers: [6, 9, 11, 22, 33], elements: ['Nước', 'Đất'], houses: [6, 9, 11], description: 'Phù hợp khi công việc gắn với giá trị, tác động xã hội và kết nối nhiều nhóm.', caution: 'Cần mô hình tài chính bền vững và tránh kiệt sức vì lý tưởng.' },
-    { id: 'independent', title: 'Chuyên gia độc lập & nghề tự do', roles: ['consultant', 'freelancer', 'coach', 'chuyên gia kỹ thuật', 'người sáng tạo', 'dịch vụ chuyên môn'], numbers: [1, 3, 5, 7, 11], elements: ['Lửa', 'Khí'], houses: [1, 3, 5, 9], description: 'Hợp khi bạn có chuyên môn riêng, thương hiệu cá nhân và quyền tự quản thời gian.', caution: 'Cần hệ thống bán hàng, hợp đồng, dự phòng tài chính và lịch làm việc ổn định.' }
+    { id: 'engineering', title: 'Kỹ thuật, xây dựng & sản xuất', roles: ['kỹ sư', 'xây dựng', 'sản xuất', 'chất lượng', 'nghiên cứu và phát triển (R&D)', 'quản lý nhà máy'], numbers: [1, 4, 8, 22], elements: ['Đất', 'Lửa'], houses: [2, 6, 10], description: 'Phù hợp với khả năng biến bản vẽ thành vật thể, chuẩn hóa và tối ưu nguồn lực.', caution: 'Cần cập nhật công nghệ và không đánh giá thấp yếu tố con người.' },
+    { id: 'international', title: 'Quốc tế, du lịch & thị trường mới', roles: ['xuất nhập khẩu', 'du lịch', 'ngôn ngữ', 'phát triển thị trường', 'quan hệ quốc tế', 'hậu cần và chuỗi cung ứng'], numbers: [3, 5, 9], elements: ['Lửa', 'Khí'], houses: [3, 9, 11], description: 'Hợp với môi trường đa văn hóa, di chuyển, thương lượng và thay đổi nhanh.', caution: 'Cần nền tảng pháp lý, tài chính và khả năng duy trì quan hệ dài hạn.' },
+    { id: 'community', title: 'Cộng đồng, xã hội & phát triển bền vững', roles: ['tổ chức phi chính phủ', 'môi trường, xã hội và quản trị (ESG)', 'phát triển cộng đồng', 'môi trường', 'gây quỹ', 'tổ chức sự kiện xã hội'], numbers: [6, 9, 11, 22, 33], elements: ['Nước', 'Đất'], houses: [6, 9, 11], description: 'Phù hợp khi công việc gắn với giá trị, tác động xã hội và kết nối nhiều nhóm.', caution: 'Cần mô hình tài chính bền vững và tránh kiệt sức vì lý tưởng.' },
+    { id: 'independent', title: 'Chuyên gia độc lập & nghề tự do', roles: ['chuyên gia tư vấn', 'người làm nghề tự do', 'người hướng dẫn', 'chuyên gia kỹ thuật', 'người sáng tạo', 'dịch vụ chuyên môn'], numbers: [1, 3, 5, 7, 11], elements: ['Lửa', 'Khí'], houses: [1, 3, 5, 9], description: 'Hợp khi bạn có chuyên môn riêng, thương hiệu cá nhân và quyền tự quản thời gian.', caution: 'Cần hệ thống bán hàng, hợp đồng, dự phòng tài chính và lịch làm việc ổn định.' }
   ];
 
   const periodNames = {
@@ -158,13 +158,13 @@
   const personalYearActions = {
     1: { joy: 'cơ hội khởi đầu, đổi vai trò hoặc mở dự án', avoid: 'vội cam kết khi chưa có nền', love: 'định nghĩa lại nhu cầu và cách chủ động', career: 'ứng tuyển, khởi nghiệp, nhận trách nhiệm mới', family: 'đặt ranh giới và khởi tạo nếp mới' },
     2: { joy: 'quan hệ hỗ trợ, hợp tác và tiến triển âm thầm', avoid: 'ép tốc độ hoặc để im lặng kéo dài', love: 'xây niềm tin, lắng nghe, chữa hiểu lầm', career: 'đàm phán, phối hợp, nuôi dự án', family: 'hòa giải và dành thời gian cho người thân' },
-    3: { joy: 'giao tiếp, sáng tạo, gặp gỡ và sự công nhận', avoid: 'phân tán, tiêu tiền theo hứng', love: 'hẹn hò, chia sẻ, làm mới cảm xúc', career: 'trình bày, marketing, ra mắt nội dung', family: 'tạo kỷ niệm và không khí vui' },
+    3: { joy: 'giao tiếp, sáng tạo, gặp gỡ và sự công nhận', avoid: 'phân tán, tiêu tiền theo hứng', love: 'hẹn hò, chia sẻ, làm mới cảm xúc', career: 'trình bày, tiếp thị, ra mắt nội dung', family: 'tạo kỷ niệm và không khí vui' },
     4: { joy: 'xây nền, ổn định, hoàn thiện kỹ năng và tài sản', avoid: 'làm quá sức hoặc chống thay đổi', love: 'chứng minh bằng hành động và kế hoạch', career: 'chuẩn hóa, học chứng chỉ, xây quy trình', family: 'sửa sang nhà cửa, phân công trách nhiệm' },
     5: { joy: 'đổi mới, di chuyển, cơ hội bất ngờ và mở rộng mạng lưới', avoid: 'bốc đồng, rủi ro thiếu kiểm chứng', love: 'làm mới quan hệ nhưng giữ cam kết rõ', career: 'thử thị trường, chuyển việc, mở kênh mới', family: 'đổi không gian hoặc lịch sống có kế hoạch' },
-    6: { joy: 'cam kết, gia đình, tình yêu và cảm giác thuộc về', avoid: 'gánh quá nhiều hoặc kiểm soát vì lo', love: 'xác lập quan hệ, chữa lành, bàn chuyện lâu dài', career: 'lãnh đạo bằng trách nhiệm, dịch vụ và chất lượng', family: 'nhà cửa, chăm sóc, giáo dục con cái' },
-    7: { joy: 'hiểu sâu, học chuyên môn, nghỉ và điều chỉnh hướng', avoid: 'cô lập, nghi ngờ quá mức, quyết định vì lo', love: 'cần chiều sâu và khoảng riêng lành mạnh', career: 'nghiên cứu, chiến lược, rà soát', family: 'lắng nghe và chữa mô thức cũ' },
+    6: { joy: 'cam kết, gia đình, tình yêu và cảm giác thuộc về', avoid: 'gánh quá nhiều hoặc kiểm soát vì lo', love: 'xác lập quan hệ, cải thiện quan hệ, bàn chuyện lâu dài', career: 'lãnh đạo bằng trách nhiệm, dịch vụ và chất lượng', family: 'nhà cửa, chăm sóc, giáo dục con cái' },
+    7: { joy: 'hiểu sâu, học chuyên môn, nghỉ và điều chỉnh hướng', avoid: 'cô lập, nghi ngờ quá mức, quyết định vì lo', love: 'cần chiều sâu và khoảng riêng lành mạnh', career: 'nghiên cứu, chiến lược, rà soát', family: 'lắng nghe và xử lý những khuôn mẫu cũ' },
     8: { joy: 'thành tựu, tiền bạc, quyền hạn và kết quả hữu hình', avoid: 'đòn bẩy cao, tranh quyền hoặc đánh đổi sức khỏe', love: 'minh bạch tiền và quyền quyết định', career: 'thăng tiến, thương lượng, mở quy mô', family: 'xây tài sản và an toàn dài hạn' },
-    9: { joy: 'hoàn tất, giải phóng, tha thứ và chuyển sang chương mới', avoid: 'níu kéo, cứu hộ hoặc quyết định khi quá cảm xúc', love: 'khép mô thức cũ, tha thứ hoặc quyết định dứt khoát', career: 'đóng dự án, chuyển hướng theo ý nghĩa', family: 'giải quyết câu chuyện cũ và buông nghĩa vụ không còn phù hợp' }
+    9: { joy: 'hoàn tất, giải phóng, tha thứ và chuyển sang chương mới', avoid: 'níu kéo, cứu hộ hoặc quyết định khi quá cảm xúc', love: 'khép lại khuôn mẫu cũ, tha thứ hoặc quyết định dứt khoát', career: 'đóng dự án, chuyển hướng theo ý nghĩa', family: 'giải quyết câu chuyện cũ và buông nghĩa vụ không còn phù hợp' }
   };
 
   const transitThemes = {

@@ -56,7 +56,7 @@
     0: 'Nhiều bài học có thể xuất hiện cùng lúc; cần ưu tiên và giữ nhịp ổn định.',
     1: 'Bài học về tự tin và tự quyết; tránh phản ứng quá nhanh để chứng minh bản thân.',
     2: 'Bài học về nhạy cảm và ranh giới; tránh phụ thuộc vào tín hiệu mơ hồ từ người khác.',
-    3: 'Bài học về biểu đạt; nói rõ thay vì giấu cảm xúc hoặc phân tán năng lượng.',
+    3: 'Bài học về biểu đạt; nói rõ thay vì giấu cảm xúc hoặc phân tán sự tập trung.',
     4: 'Bài học về kỷ luật và linh hoạt; đừng biến kế hoạch thành chiếc lồng.',
     5: 'Bài học về tự do và hệ quả; mọi thay đổi lớn cần phương án dự phòng.',
     6: 'Bài học về trách nhiệm và kỳ vọng; không ôm hết phần việc của người khác.',
@@ -68,7 +68,7 @@
     love: {
       bright: 'Mở rộng vòng kết nối, nói rõ nhu cầu và tạo cơ hội gặp gỡ trong môi trường phù hợp giá trị sống.',
       steady: 'Nuôi dưỡng quan hệ bằng giao tiếp đều, quan sát hành động hơn lời hứa và giữ ranh giới lành mạnh.',
-      caution: 'Không vội gắn nhãn quan hệ khi thông tin còn thiếu; tránh quay lại mô thức cũ chỉ vì cô đơn.'
+      caution: 'Không vội gắn nhãn quan hệ khi thông tin còn thiếu; tránh quay lại khuôn mẫu cũ chỉ vì cô đơn.'
     },
     marriage: {
       bright: 'Phù hợp bàn chuyện cam kết, tài chính chung, nơi ở và kế hoạch gia đình sau khi hai bên thống nhất kỳ vọng.',
@@ -201,7 +201,7 @@
     const planet = PLANET_NAMES[hit.planet] || hit.planet;
     const target = TARGET_NAMES[hit.target] || hit.target;
     const base = `${planet} ${hit.aspect.glyph} ${target}`;
-    if (hit.aspect.tone === 'support') return `${base} tạo cửa sổ hỗ trợ, nhưng cần chủ động sử dụng.`;
+    if (hit.aspect.tone === 'support') return `${base} tạo điều kiện thuận lợi hơn, nhưng vẫn cần chủ động hành động.`;
     if (hit.aspect.tone === 'challenge') return `${base} báo hiệu ma sát hoặc trách nhiệm cần xử lý tỉnh táo.`;
     return `${base} làm chủ đề này nổi bật và khó bỏ qua trong giai đoạn.`;
   }
@@ -258,7 +258,7 @@
   }
 
   function scoreLabel(score) {
-    if (score >= 80) return { label: 'Cửa sổ rất sáng', tone: 'excellent', tier: 'bright' };
+    if (score >= 80) return { label: 'Rất thuận lợi', tone: 'excellent', tier: 'bright' };
     if (score >= 68) return { label: 'Thuận lợi để chủ động', tone: 'opportunity', tier: 'bright' };
     if (score >= 55) return { label: 'Có thể tiến từng bước', tone: 'balanced', tier: 'steady' };
     if (score >= 43) return { label: 'Nên chuẩn bị thêm', tone: 'watch', tier: 'steady' };
@@ -490,7 +490,7 @@
     const workProfile = buildWorkProfile(normalized, rows);
     const summary = buildExecutiveSummary(normalized, rows, topYears, workProfile);
     return {
-      version: '6.0',
+      version: '7.0',
       generatedAt: new Date().toISOString(),
       domains: DOMAINS,
       rows,
@@ -498,7 +498,7 @@
       months,
       workProfile,
       summary,
-      caveat: 'Các năm được xếp hạng là cửa sổ biểu tượng để lập kế hoạch, không phải cam kết sự kiện. Hôn nhân, sinh con, sức khỏe, đầu tư và nghề nghiệp luôn phụ thuộc lựa chọn, hoàn cảnh và thông tin thực tế.'
+      caveat: 'Các năm được xếp hạng là gợi ý về thời điểm để lập kế hoạch, không phải cam kết sự kiện. Hôn nhân, sinh con, sức khỏe, đầu tư và nghề nghiệp luôn phụ thuộc lựa chọn, hoàn cảnh và thông tin thực tế.'
     };
   }
 

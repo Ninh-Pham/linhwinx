@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#12091f" />
   <meta name="description" content="LinhWinx - hồ sơ huyền học chi tiết qua ngày sinh, thần số học, Tarot, nhân tướng học AI có xác nhận và bản đồ sao." />
-  <title>LinhWinx 6.0 · Không gian huyền học của NinhPham</title>
+  <title>LinhWinx 7.0 · Hỏi LinhWinx</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
@@ -39,10 +39,11 @@
     <aside class="sidebar" aria-label="Điều hướng chính">
       <button class="brand" data-route="home" aria-label="Về trang chủ">
         <img src="assets/icon.svg" alt="" />
-        <span><strong>LinhWinx</strong><small>Bản đồ cuộc đời 6.0</small></span>
+        <span><strong>LinhWinx</strong><small>Bản đồ cuộc đời 7.0</small></span>
       </button>
       <nav class="nav-list">
         <button class="nav-item active" data-route="home"><span>✦</span> Tổng quan</button>
+        <button class="nav-item ask-nav-item" data-route="ask"><span>✧</span> Hỏi LinhWinx</button>
         <button class="nav-item" data-route="birth"><span>☀</span> Hồ sơ cuộc đời</button>
         <button class="nav-item" data-route="numerology"><span>∞</span> Thần số học</button>
         <button class="nav-item" data-route="tarot"><span>🜁</span> Tarot 78 lá</button>
@@ -73,16 +74,17 @@
         <button id="dismissNotice" aria-label="Ẩn thông báo">×</button>
       </div>
 
-      <section class="view active" id="view-home" data-title="Hồ sơ huyền học toàn diện" data-eyebrow="LINHWINX ORACLE 5.1">
+      <section class="view active" id="view-home" data-title="Hồ sơ huyền học toàn diện" data-eyebrow="LINHWINX 7.0">
         <div class="hero-grid">
           <article class="hero-card glass-card">
             <div class="hero-copy">
               <span class="kicker">HỒ SƠ CUỘC ĐỜI MỚI</span>
               <h2>Không chỉ một lời phán.<br />Là cả một bản đồ giai đoạn.</h2>
-              <p>LinhWinx 6.0 kết hợp tên khai sinh, ngày giờ nơi sinh, chu kỳ thần số học và bản đồ sao để dựng một hồ sơ dài hạn: các chương cuộc đời, mốc chuyển tiếp, nghề nghiệp phù hợp, tình yêu, hôn nhân, gia đình và lịch thuận lợi – thận trọng theo năm tháng.</p>
+              <p>LinhWinx 7.0 kết hợp tên khai sinh, ngày giờ nơi sinh, chu kỳ thần số học và bản đồ sao để dựng một hồ sơ dài hạn: các chương cuộc đời, mốc chuyển tiếp, nghề nghiệp phù hợp, tình yêu, hôn nhân, gia đình và lịch thuận lợi – thận trọng theo năm tháng.</p>
               <div class="hero-actions">
                 <button class="primary-btn" data-route="birth">Tạo hồ sơ cuộc đời <span>→</span></button>
                 <button class="ghost-btn" data-route="tarot">Trải bài ngay</button>
+                <button class="ghost-btn ask-hero-btn" data-route="ask">Hỏi LinhWinx</button>
               </div>
             </div>
             <div class="crystal-scene" aria-hidden="true">
@@ -91,26 +93,63 @@
             </div>
           </article>
           <article class="daily-card glass-card">
-            <span class="kicker">NĂNG LƯỢNG HÔM NAY</span><div class="daily-symbol">✺</div>
+            <span class="kicker">GỢI Ý HÔM NAY</span><div class="daily-symbol">✺</div>
             <h3 id="dailyTitle">Ngày của sự sáng rõ</h3><p id="dailyText">Chậm lại để thấy điều vốn ở trước mắt.</p>
             <div class="lucky-row"><span>Con số cá nhân hôm nay</span><strong id="dailyNumber">7</strong></div>
           </article>
         </div>
 
         <div class="section-heading">
-          <div><span class="kicker">NÂNG CẤP NỘI DUNG</span><h2>Năm hệ thống, nhiều lớp luận giải</h2></div>
+          <div><span class="kicker">NÂNG CẤP NỘI DUNG</span><h2>Sáu hệ thống, nhiều lớp luận giải</h2></div>
           <p>Mỗi phần đều có góc nhìn tình cảm, công việc, tiền bạc, nhịp sống, điểm mạnh, điểm dễ vướng và thời kỳ cần chú ý.</p>
         </div>
         <div class="oracle-grid">
+          <button class="oracle-card" data-route="ask"><span class="oracle-icon infinity">✧</span><small>HỎI LINHWINX</small><h3>Tra cứu theo dữ liệu của bạn</h3><p>Hỏi về tình yêu, hôn nhân, công việc, khởi nghiệp, tiền bạc và các chức năng trong ứng dụng.</p><b>Bắt đầu hỏi →</b></button>
           <button class="oracle-card" data-route="birth"><span class="oracle-icon sun">☀</span><small>HỒ SƠ CUỘC ĐỜI</small><h3>Giai đoạn & mốc chuyển tiếp</h3><p>Tổng hợp họ tên, ngày giờ sinh, chu kỳ số học, bản đồ sao và lịch quyết định 18 năm.</p><b>Mở hồ sơ →</b></button>
           <button class="oracle-card" data-route="numerology"><span class="oracle-icon infinity">∞</span><small>THẦN SỐ HỌC</small><h3>Chỉ số, Đỉnh cao & Thử thách</h3><p>Chín chỉ số, biểu đồ ngày sinh, bốn Đỉnh cao, bốn Thử thách và dự báo 9 năm.</p><b>Tính toàn bộ →</b></button>
           <button class="oracle-card" data-route="tarot"><span class="oracle-icon tarot">🜁</span><small>TAROT 78 LÁ</small><h3>Trải bài theo đúng câu hỏi</h3><p>Phân tích câu hỏi, tự chọn trải bài, tổng hợp 78 ý nghĩa riêng và lưu nhật ký.</p><b>Trải bài →</b></button>
           <button class="oracle-card" data-route="face"><span class="oracle-icon face">◉</span><small>NHÂN TƯỚNG</small><h3>AI quét đường nét khuôn mặt</h3><p>Tải ảnh, quét 478 điểm khuôn mặt, xác nhận đặc điểm rồi xem luận giải truyền thống.</p><b>Quét khuôn mặt →</b></button>
-          <button class="oracle-card" data-route="chart"><span class="oracle-icon moon">☾</span><small>BẢN ĐỒ SAO</small><h3>Nhà, góc hợp & 12 tháng</h3><p>Hành tinh, 12 nhà Equal House, góc hợp và lịch nhịp biểu tượng sắp tới.</p><b>Lập bản đồ →</b></button>
+          <button class="oracle-card" data-route="chart"><span class="oracle-icon moon">☾</span><small>BẢN ĐỒ SAO</small><h3>Nhà, góc hợp & 12 tháng</h3><p>Hành tinh, 12 nhà hệ nhà bằng nhau (Equal House), góc hợp và dự báo tham khảo 12 tháng sắp tới.</p><b>Lập bản đồ →</b></button>
         </div>
       </section>
 
-      <section class="view" id="view-birth" data-title="Hồ sơ cuộc đời theo ngày sinh" data-eyebrow="LIFE PATH REPORT">
+      <section class="view" id="view-ask" data-title="Hỏi LinhWinx" data-eyebrow="TRA CỨU DỮ LIỆU NỘI BỘ">
+        <div class="ask-layout">
+          <aside class="ask-side glass-card">
+            <div class="card-head"><span class="card-glyph">✧</span><div><span class="kicker">TRỢ LÝ TRA CỨU</span><h2>Hỏi theo dữ liệu LinhWinx</h2></div></div>
+            <p class="ask-side-intro">Câu trả lời được tạo trực tiếp từ dữ liệu trong chương trình và hồ sơ lưu trên thiết bị. Không có dịch vụ trả lời bên ngoài.</p>
+            <div class="ask-profile-card" id="askProfileCard"></div>
+            <div class="ask-status-card">
+              <div><span id="askKnowledgeDot" class="ai-status-dot"></span><strong id="askKnowledgeStatus">Đang kiểm tra kho dữ liệu…</strong></div>
+              <small id="askKnowledgeStatusDetail">Hồ sơ, chu kỳ, Tarot và thư viện hướng dẫn được xử lý ngay trên thiết bị.</small>
+            </div>
+            <div class="ask-quick-title"><strong>Nhóm câu hỏi phổ biến</strong><small>Chạm để đưa câu hỏi vào ô nhập</small></div>
+            <div class="ask-quick-list" id="askQuickList"></div>
+            <details class="ask-library-panel">
+              <summary>▾ Xem thư viện câu hỏi gợi ý</summary>
+              <label class="ask-library-search">Tìm chủ đề<input id="askQuestionSearch" type="search" placeholder="Ví dụ: kết hôn, chuyển việc, khởi nghiệp…" /></label>
+              <div id="askQuestionLibrary" class="ask-question-library"></div>
+            </details>
+          </aside>
+
+          <article class="ask-chat-card glass-card">
+            <header class="ask-chat-head">
+              <div><span class="kicker">HỎI LINHWINX</span><h2>Câu hỏi của bạn</h2><p>Nêu rõ vấn đề và khoảng thời gian để chương trình đối chiếu đúng dữ liệu.</p></div>
+              <div class="ask-head-actions"><button id="askNewChat" type="button">＋ Cuộc trò chuyện mới</button><button id="askClearHistory" type="button">Xóa lịch sử</button></div>
+            </header>
+            <div id="askMessages" class="ask-messages" aria-live="polite"></div>
+            <form id="askForm" class="ask-composer">
+              <div class="ask-input-wrap">
+                <textarea id="askInput" maxlength="1200" rows="3" placeholder="Ví dụ: Trong 5 năm tới, năm nào thuận lợi để tôi chuyển việc và tôi cần chuẩn bị gì?" required></textarea>
+                <button id="askSubmit" class="ask-submit-btn" type="submit"><span>HỎI LINHWINX</span><b>✦</b></button>
+              </div>
+              <div class="ask-composer-foot"><span id="askCharCount">0/1200</span><span>Kết quả mang tính tham khảo; quyết định quan trọng cần được kiểm tra bằng thông tin thực tế.</span></div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-birth" data-title="Hồ sơ cuộc đời theo ngày sinh" data-eyebrow="HỒ SƠ CUỘC ĐỜI">
         <div class="workspace-grid">
           <article class="form-card glass-card">
             <div class="card-head"><span class="card-glyph">☀</span><div><span class="kicker">HỒ SƠ CÁ NHÂN</span><h2>Dữ liệu để dựng dòng đời</h2></div></div>
@@ -176,7 +215,7 @@
         </div>
       </section>
 
-      <section class="view" id="view-numerology" data-title="Thần số học toàn diện" data-eyebrow="NUMEROLOGY MATRIX">
+      <section class="view" id="view-numerology" data-title="Thần số học toàn diện" data-eyebrow="MA TRẬN THẦN SỐ HỌC">
         <div class="workspace-grid">
           <article class="form-card glass-card">
             <div class="card-head"><span class="card-glyph">∞</span><div><span class="kicker">PYTHAGOREAN SYSTEM</span><h2>Bản đồ số đầy đủ</h2></div></div>
@@ -199,10 +238,10 @@
         </div>
       </section>
 
-      <section class="view" id="view-tarot" data-title="Tarot 78 lá chuyên sâu" data-eyebrow="TAROT READING STUDIO">
+      <section class="view" id="view-tarot" data-title="Tarot 78 lá chuyên sâu" data-eyebrow="TAROT KHÔNG GIAN TRẢI BÀI">
         <article class="tarot-studio glass-card">
           <div class="tarot-studio-head">
-            <div><span class="kicker">22 ẨN CHÍNH · 56 ẨN PHỤ · 78 Ý NGHĨA RIÊNG</span><h2>Một câu hỏi rõ. Một trải bài đúng mục đích. Một câu chuyện có thể hành động.</h2><p>LinhWinx 6.0 không còn dùng câu hỏi như phần trang trí. Hệ thống nhận diện chủ đề, kiểm tra chất lượng câu hỏi, đề xuất cách viết lại và tự chọn trải bài phù hợp trước khi ghép ý nghĩa từng lá theo đúng vị trí.</p></div>
+            <div><span class="kicker">22 ẨN CHÍNH · 56 ẨN PHỤ · 78 Ý NGHĨA RIÊNG</span><h2>Một câu hỏi rõ. Một trải bài đúng mục đích. Một câu chuyện có thể hành động.</h2><p>LinhWinx 7.0 không còn dùng câu hỏi như phần trang trí. Hệ thống nhận diện chủ đề, kiểm tra chất lượng câu hỏi, đề xuất cách viết lại và tự chọn trải bài phù hợp trước khi ghép ý nghĩa từng lá theo đúng vị trí.</p></div>
             <div class="tarot-source-badge"><span>RWS</span><div><strong>Hệ Rider–Waite–Smith</strong><small>Tham khảo Waite, Biddy Tarot, Labyrinthos và Learning the Tarot; toàn bộ lời Việt được biên soạn mới.</small></div></div>
           </div>
 
@@ -223,7 +262,7 @@
                     <option value="career">Công việc & sự nghiệp</option>
                     <option value="money">Tài chính & nguồn lực</option>
                     <option value="decision">Một quyết định quan trọng</option>
-                    <option value="self">Bản thân & chữa lành</option>
+                    <option value="self">Bản thân & phục hồi tinh thần</option>
                   </select>
                 </label>
                 <label>Khung thời gian
@@ -239,7 +278,7 @@
                   <select id="tarotIntention">
                     <option value="clarity">Hiểu rõ điều đang diễn ra</option>
                     <option value="action">Biết bước tiếp theo</option>
-                    <option value="pattern">Nhìn mô thức lặp lại</option>
+                    <option value="pattern">Nhìn khuôn mẫu lặp lại</option>
                     <option value="outcome">Xem xu hướng nếu giữ hướng hiện tại</option>
                     <option value="decision">So sánh lựa chọn</option>
                   </select>
@@ -249,7 +288,7 @@
                 </label>
               </div>
 
-              <div id="tarotQuestionCoach" class="tarot-question-coach"></div>
+              <div id="tarotQuestionCoach" class="tarot-question-người hướng dẫn"></div>
               <div id="tarotSpreadPreview" class="tarot-spread-preview"></div>
               <p id="tarotInlineError" class="tarot-inline-error hidden"></p>
               <button class="primary-btn tarot-draw-main" id="drawTarot">XÁO BỘ BÀI & BẮT ĐẦU LUẬN GIẢI <span>✦</span></button>
@@ -283,7 +322,7 @@
         </section>
       </section>
 
-      <section class="view" id="view-face" data-title="Nhân tướng học AI" data-eyebrow="AI FACE LANDMARKS">
+      <section class="view" id="view-face" data-title="Nhân tướng học AI" data-eyebrow="ĐIỂM MỐC KHUÔN MẶT">
         <div class="face-ai-intro glass-card">
           <div>
             <span class="kicker">MEDIAPIPE FACE LANDMARKER · 478 ĐIỂM</span>
@@ -363,7 +402,7 @@
         </article>
       </section>
 
-      <section class="view" id="view-chart" data-title="Bản đồ sao cá nhân" data-eyebrow="NATAL SKY & TRANSITS">
+      <section class="view" id="view-chart" data-title="Bản đồ sao cá nhân" data-eyebrow="BẦU TRỜI LÚC SINH & TRANSITS">
         <div class="chart-layout">
           <article class="form-card glass-card chart-form-card">
             <div class="card-head"><span class="card-glyph">☾</span><div><span class="kicker">BẦU TRỜI KHI CHÀO ĐỜI</span><h2>Dữ liệu sinh</h2></div></div>
@@ -418,7 +457,7 @@
               <div id="manualCoords" class="coord-row hidden"><label>Vĩ độ<input id="chartLat" type="number" min="-90" max="90" step="0.0001" value="21.0285" /></label><label>Kinh độ<input id="chartLon" type="number" min="-180" max="180" step="0.0001" value="105.8542" /></label></div>
               <button class="primary-btn full" type="submit">Lập bản đồ sao chi tiết ✦</button>
             </form>
-            <p class="microcopy">Bản này dùng hệ nhà Equal House để chạy ổn định trên trình duyệt. Khi Astronomy Engine tải được, vị trí hành tinh được tính bằng thư viện thiên văn; nếu không, app ghi rõ chế độ minh họa.</p>
+            <p class="microcopy">Bản này dùng hệ nhà hệ nhà bằng nhau (Equal House) để chạy ổn định trên trình duyệt. Khi Astronomy Engine tải được, vị trí hành tinh được tính bằng thư viện thiên văn; nếu không, app ghi rõ chế độ minh họa.</p>
           </article>
           <article class="natal-card glass-card" id="chartResult">
             <div class="chart-empty"><div class="zodiac-placeholder">☉<span>☾</span></div><h3>Chưa có bản đồ sao</h3><p>Nhập ngày, giờ và nơi sinh để dựng hành tinh, 12 nhà, góc hợp và lịch 12 tháng.</p></div>
@@ -426,12 +465,13 @@
         </div>
       </section>
 
-      <footer class="footer"><span>© 2026 LinhWinx 6.0</span><span class="footer-owner">Một sản phẩm của <strong>NinhPham</strong></span><span>Nội dung biểu tượng, không phải dự đoán chắc chắn.</span><button id="printResult">In kết quả đang xem</button><button id="clearData">Xóa dữ liệu đã lưu</button></footer>
+      <footer class="footer"><span>© 2026 LinhWinx 7.0</span><span class="footer-owner">Một sản phẩm của <strong>NinhPham</strong></span><span>Nội dung biểu tượng, không phải dự đoán chắc chắn.</span><button id="printResult">In kết quả đang xem</button><button id="clearData">Xóa dữ liệu đã lưu</button></footer>
     </main>
   </div>
 
   <nav class="mobile-nav" aria-label="Điều hướng di động">
     <button class="active" data-route="home"><span>✦</span><small>Nhà</small></button>
+    <button data-route="ask"><span>✧</span><small>Hỏi</small></button>
     <button data-route="birth"><span>☀</span><small>Cuộc đời</small></button>
     <button data-route="numerology"><span>∞</span><small>Con số</small></button>
     <button data-route="tarot"><span>🜁</span><small>Tarot</small></button>
@@ -448,6 +488,8 @@
   <script src="tarot-data.js" defer></script>
   <script src="tarot-engine.js" defer></script>
   <script src="auth.js" defer></script>
+  <script src="oracle-data.js" defer></script>
+  <script src="oracle.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

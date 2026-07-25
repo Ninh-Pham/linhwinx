@@ -1,0 +1,22 @@
+CẬP NHẬT LINHWINX 7.0 TRÊN GITHUB PAGES
+
+1. Giải nén LinhWinx-7.0-Core-Update.zip.
+2. Vào repository GitHub của LinhWinx.
+3. Chọn Add file -> Upload files.
+4. Tải toàn bộ file trong gói lên thư mục gốc và ghi đè file cũ.
+5. Giữ nguyên thư mục .github/workflows đang dùng để triển khai Pages.
+6. Commit vào nhánh main.
+7. Chờ Actions có dấu tích xanh.
+8. Mở lại website và nhấn Ctrl + Shift + R.
+
+FILE MỚI BẮT BUỘC:
+- oracle-data.js
+- oracle.js
+
+FILE CŨ KHÔNG CÒN DÙNG, CÓ THỂ XÓA:
+- ai-config.js
+- oracle-ai.js
+- thư mục ai-gateway
+
+Nếu trình duyệt vẫn hiện bản cũ:
+F12 -> Application -> Service Workers -> Unregister -> Ctrl + Shift + R.

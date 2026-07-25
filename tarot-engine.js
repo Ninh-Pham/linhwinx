@@ -19,7 +19,7 @@
     career: 'Công việc & sự nghiệp',
     money: 'Tài chính & nguồn lực',
     decision: 'Quyết định quan trọng',
-    self: 'Bản thân & chữa lành'
+    self: 'Bản thân & phục hồi tinh thần'
   };
 
   const topicKeywords = {
@@ -27,13 +27,13 @@
     career: ['công việc', 'sự nghiệp', 'nghề', 'việc làm', 'thăng tiến', 'sếp', 'đồng nghiệp', 'phỏng vấn', 'nghỉ việc', 'chuyển việc', 'dự án', 'kinh doanh', 'khởi nghiệp'],
     money: ['tiền', 'tài chính', 'đầu tư', 'thu nhập', 'lương', 'nợ', 'vay', 'mua', 'bán', 'tài sản', 'chi tiêu', 'lợi nhuận'],
     decision: ['nên chọn', 'quyết định', 'lựa chọn', 'phương án', 'a hay b', 'có nên', 'tiếp tục hay', 'ở lại hay', 'đi hay'],
-    self: ['bản thân', 'chữa lành', 'phát triển', 'nội tâm', 'thói quen', 'bài học', 'sợ', 'lo', 'mất phương hướng', 'ý nghĩa', 'trưởng thành']
+    self: ['bản thân', 'phục hồi', 'phát triển', 'nội tâm', 'thói quen', 'bài học', 'sợ', 'lo', 'mất phương hướng', 'ý nghĩa', 'trưởng thành']
   };
 
   const intentionLabels = {
     clarity: 'Hiểu rõ điều đang diễn ra',
     action: 'Biết bước tiếp theo',
-    pattern: 'Nhìn mô thức lặp lại',
+    pattern: 'Nhìn khuôn mẫu lặp lại',
     outcome: 'Xem xu hướng nếu giữ hướng hiện tại',
     decision: 'So sánh lựa chọn'
   };
@@ -59,7 +59,7 @@
       name: 'Hiện trạng – Trở ngại – Hướng đi',
       description: 'Trải ba lá thực tế để hiểu vấn đề và biết bước tiếp.',
       positions: [
-        { title: 'Hiện trạng', role: 'present', prompt: 'Năng lượng thật đang định hình tình huống.' },
+        { title: 'Hiện trạng', role: 'present', prompt: 'Điều đang thực sự định hình tình huống.' },
         { title: 'Trở ngại hoặc điều chưa thấy', role: 'obstacle', prompt: 'Yếu tố làm tình huống khó đọc hoặc khó tiến.' },
         { title: 'Hướng đi hữu ích', role: 'advice', prompt: 'Cách phản hồi giúp bạn lấy lại quyền chủ động.' }
       ]
@@ -68,8 +68,8 @@
       name: 'Nền cũ – Hiện tại – Xu hướng tới',
       description: 'Đọc chuyển động của một tình huống theo ba giai đoạn.',
       positions: [
-        { title: 'Điều tạo nền', role: 'past', prompt: 'Mô thức hoặc sự kiện đang ảnh hưởng từ phía sau.' },
-        { title: 'Năng lượng hiện tại', role: 'present', prompt: 'Điều đang rõ nhất trong thời điểm này.' },
+        { title: 'Điều tạo nền', role: 'past', prompt: 'Khuôn mẫu lặp lại hoặc sự kiện đang ảnh hưởng từ phía sau.' },
+        { title: 'Hiện trạng', role: 'present', prompt: 'Điều đang rõ nhất trong thời điểm này.' },
         { title: 'Xu hướng nếu giữ hướng hiện tại', role: 'outcome', prompt: 'Kết quả có khả năng phát triển nếu không có thay đổi lớn.' }
       ]
     },
@@ -79,9 +79,9 @@
       topics: ['love'],
       positions: [
         { title: 'Bạn trong mối quan hệ', role: 'self', prompt: 'Nhu cầu, nỗi sợ hoặc cách bạn đang tham gia.' },
-        { title: 'Năng lượng phía bên kia', role: 'other', prompt: 'Cách người kia hoặc trường quan hệ đang biểu hiện; không phải đọc tâm trí chắc chắn.' },
+        { title: 'Biểu hiện của phía bên kia', role: 'other', prompt: 'Cách người kia hoặc cách mối quan hệ đang vận hành; không phải đọc tâm trí chắc chắn.' },
         { title: 'Sợi dây giữa hai người', role: 'connection', prompt: 'Điều đang kết nối hoặc tạo hấp lực.' },
-        { title: 'Điểm cần chữa hoặc nói rõ', role: 'obstacle', prompt: 'Mô thức cần đối thoại và ranh giới.' },
+        { title: 'Điểm cần chữa hoặc nói rõ', role: 'obstacle', prompt: 'Khuôn mẫu lặp lại cần đối thoại và ranh giới.' },
         { title: 'Hướng phát triển lành mạnh', role: 'advice', prompt: 'Việc có thể làm để quan hệ rõ và bền hơn.' }
       ]
     },
@@ -103,7 +103,7 @@
       topics: ['money'],
       positions: [
         { title: 'Tình trạng nguồn lực', role: 'present', prompt: 'Cách tiền và nguồn lực đang vận động.' },
-        { title: 'Thói quen ảnh hưởng', role: 'pattern', prompt: 'Mô thức đang làm mạnh hoặc làm yếu nền tài chính.' },
+        { title: 'Thói quen ảnh hưởng', role: 'pattern', prompt: 'Khuôn mẫu lặp lại đang làm mạnh hoặc làm yếu nền tài chính.' },
         { title: 'Rủi ro cần quản lý', role: 'obstacle', prompt: 'Điều cần kiểm tra thay vì phớt lờ.' },
         { title: 'Nguồn lực có thể tận dụng', role: 'support', prompt: 'Kỹ năng, người hỗ trợ hoặc lựa chọn thực tế.' },
         { title: 'Nguyên tắc hành động', role: 'advice', prompt: 'Việc nên làm trước khi ra quyết định tiền bạc.' }
@@ -127,10 +127,10 @@
       description: 'Bức tranh rộng gồm nền, hiện tại, điều ẩn, hỗ trợ, trở ngại, hành động và xu hướng.',
       positions: [
         { title: 'Nền quá khứ', role: 'past', prompt: 'Điều đã tạo quán tính cho hiện tại.' },
-        { title: 'Hiện tại', role: 'present', prompt: 'Năng lượng trung tâm lúc này.' },
+        { title: 'Hiện tại', role: 'present', prompt: 'Chủ đề trung tâm lúc này.' },
         { title: 'Điều chưa nhìn thấy', role: 'hidden', prompt: 'Yếu tố ẩn hoặc giả định cần kiểm tra.' },
         { title: 'Điều đang hỗ trợ', role: 'support', prompt: 'Nguồn lực, người hoặc thái độ có lợi.' },
-        { title: 'Điều đang cản', role: 'obstacle', prompt: 'Khó khăn hoặc mô thức cần xử lý.' },
+        { title: 'Điều đang cản', role: 'obstacle', prompt: 'Khó khăn hoặc khuôn mẫu lặp lại cần xử lý.' },
         { title: 'Hành động nên ưu tiên', role: 'advice', prompt: 'Bước có thể làm trong đời thực.' },
         { title: 'Xu hướng', role: 'outcome', prompt: 'Hướng có khả năng phát triển nếu tiếp tục như hiện tại.' }
       ]
@@ -139,7 +139,7 @@
       name: 'Thập Tự Celtic mười lá',
       description: 'Trải bài sâu cho tình huống nhiều lớp; đọc hiện trạng, ảnh hưởng, nội tâm, môi trường và xu hướng.',
       positions: [
-        { title: 'Trái tim vấn đề', role: 'present', prompt: 'Năng lượng trung tâm của câu hỏi.' },
+        { title: 'Trái tim vấn đề', role: 'present', prompt: 'Chủ đề trung tâm của câu hỏi.' },
         { title: 'Lực giao cắt', role: 'obstacle', prompt: 'Điều thách thức hoặc thay đổi hướng đi.' },
         { title: 'Nền sâu', role: 'root', prompt: 'Động lực gốc hoặc điều chưa được gọi tên.' },
         { title: 'Quá khứ gần', role: 'past', prompt: 'Điều đang rời khỏi ảnh hưởng trực tiếp.' },
@@ -148,7 +148,7 @@
         { title: 'Bạn đang đứng ở đâu', role: 'self', prompt: 'Thái độ và cách bạn tác động tình huống.' },
         { title: 'Môi trường và người khác', role: 'environment', prompt: 'Ảnh hưởng bên ngoài và điều không hoàn toàn kiểm soát.' },
         { title: 'Hy vọng và nỗi sợ', role: 'hopes', prompt: 'Điều mong muốn hoặc lo lắng đang tô màu cách nhìn.' },
-        { title: 'Xu hướng tích hợp', role: 'outcome', prompt: 'Kết quả có khả năng nếu các năng lượng hiện tại tiếp tục.' }
+        { title: 'Kết quả tổng hợp', role: 'outcome', prompt: 'Kết quả có khả năng nếu các xu hướng hiện tại tiếp tục.' }
       ]
     }
   };
@@ -156,13 +156,13 @@
   const suggestedQuestions = {
     general: [
       'Tôi cần hiểu điều gì quan trọng nhất trong giai đoạn hiện tại?',
-      'Mô thức nào đang ảnh hưởng đến lựa chọn của tôi và tôi có thể thay đổi thế nào?',
+      'Khuôn mẫu lặp lại nào đang ảnh hưởng đến lựa chọn của tôi và tôi có thể thay đổi thế nào?',
       'Trong ba tháng tới, tôi nên ưu tiên điều gì để tiến về phía trước?'
     ],
     love: [
       'Tôi cần hiểu gì về động lực hiện tại của mối quan hệ này?',
       'Tôi có thể làm gì để xây một mối quan hệ lành mạnh và rõ ràng hơn?',
-      'Mô thức tình cảm nào tôi đang lặp lại và cần thay đổi?'
+      'Khuôn mẫu lặp lại tình cảm nào tôi đang lặp lại và cần thay đổi?'
     ],
     career: [
       'Ba tháng tới tôi nên ưu tiên năng lực nào để phát triển sự nghiệp?',
@@ -239,7 +239,7 @@
     if (topic === 'career') return `Điều gì đang ảnh hưởng đến ${cleaned.toLocaleLowerCase('vi-VN')}, và bước nghề nghiệp thực tế nào tôi nên ưu tiên trong ${horizonText.toLocaleLowerCase('vi-VN')}?`;
     if (topic === 'money') return `Tôi cần kiểm tra rủi ro, nguồn lực và nguyên tắc nào trước khi xử lý ${cleaned.toLocaleLowerCase('vi-VN')} trong ${horizonText.toLocaleLowerCase('vi-VN')}?`;
     if (topic === 'decision') return `Lợi ích, cái giá và điều kiện thành công của các lựa chọn liên quan đến ${cleaned.toLocaleLowerCase('vi-VN')} là gì?`;
-    if (topic === 'self') return `Mô thức nào bên trong đang ảnh hưởng đến ${cleaned.toLocaleLowerCase('vi-VN')}, và tôi có thể thay đổi bằng bước nào?`;
+    if (topic === 'self') return `Khuôn mẫu lặp lại nào bên trong đang ảnh hưởng đến ${cleaned.toLocaleLowerCase('vi-VN')}, và tôi có thể thay đổi bằng bước nào?`;
     return `Tôi cần hiểu điều gì về ${cleaned.toLocaleLowerCase('vi-VN')}, và bước tiếp theo hữu ích nhất trong ${horizonText.toLocaleLowerCase('vi-VN')} là gì?`;
   }
 
@@ -362,15 +362,15 @@
   }
 
   function orientationLens(card, reversed) {
-    if (!reversed) return 'Năng lượng của lá đang biểu hiện khá trực tiếp ra hoàn cảnh và hành động.';
+    if (!reversed) return 'Thông điệp của lá đang thể hiện khá trực tiếp qua hoàn cảnh và hành động.';
     if ((card.polarity ?? 0) > 0) return 'Khi ngược, tiềm năng tích cực có thể bị chặn, diễn ra bên trong hoặc cần điều chỉnh trước khi bộc lộ.';
     if ((card.polarity ?? 0) < 0) return 'Khi ngược, khó khăn có thể đang được nhận ra và tháo gỡ, hoặc bị dồn nén nên cần xử lý có ý thức.';
-    return 'Khi ngược, năng lượng dễ lệch nhịp, hướng vào bên trong hoặc yêu cầu xem lại cách bạn đang tiếp cận.';
+    return 'Khi lá xuất hiện ngược, vấn đề có thể bị trì hoãn, dồn nén hoặc cần xem lại cách tiếp cận.';
   }
 
   const roleBridges = {
     core: 'Ở vị trí trọng tâm, lá này trả lời trực tiếp điều cần nhận ra trước tiên.',
-    present: 'Ở vị trí hiện tại, lá này mô tả năng lượng đang hoạt động rõ nhất, không nhất thiết là toàn bộ sự thật.',
+    present: 'Ở vị trí hiện tại, lá này mô tả chủ đề đang nổi bật nhất, không nhất thiết là toàn bộ sự thật.',
     obstacle: 'Ở vị trí trở ngại, mặt bóng và cảnh báo của lá cần được ưu tiên hơn lời hứa tích cực.',
     advice: 'Ở vị trí lời khuyên, hãy đọc lá như một hành động hoặc nguyên tắc có thể áp dụng.',
     outcome: 'Ở vị trí xu hướng, đây là hướng có khả năng phát triển nếu các lựa chọn hiện tại không đổi đáng kể.',
@@ -379,9 +379,9 @@
     opportunity: 'Ở vị trí cơ hội, lá cho biết cánh cửa cần được nhận ra và đáp ứng bằng hành động.',
     hidden: 'Ở vị trí điều ẩn, lá gợi ý giả định hoặc yếu tố cần kiểm chứng thay vì kết luận vội.',
     self: 'Ở vị trí của bạn, lá phản ánh thái độ, nhu cầu hoặc cách bạn đang góp phần tạo nên tình huống.',
-    other: 'Ở vị trí phía bên kia, đây là năng lượng quan hệ quan sát được, không phải đọc tâm trí hay ý định chắc chắn.',
-    connection: 'Ở vị trí sợi dây kết nối, lá cho biết cơ chế đang kéo hai phía lại gần hoặc khiến họ lặp cùng một mô thức.',
-    pattern: 'Ở vị trí mô thức, lá cần được đọc như một thói quen lặp lại có thể thay đổi.',
+    other: 'Ở vị trí phía bên kia, đây là biểu hiện có thể quan sát trong mối quan hệ, không phải đọc tâm trí hay ý định chắc chắn.',
+    connection: 'Ở vị trí sợi dây kết nối, lá cho biết cơ chế đang kéo hai phía lại gần hoặc khiến họ lặp lại cùng một khuôn mẫu.',
+    pattern: 'Ở vị trí khuôn mẫu lặp lại, lá cần được đọc như một thói quen lặp lại có thể thay đổi.',
     optionAplus: 'Đối với lợi thế của A, lá chỉ điều có thể phát triển nếu A được thực hiện tốt.',
     optionAminus: 'Đối với cái giá của A, lá chỉ rủi ro, trách nhiệm hoặc phần dễ bị xem nhẹ.',
     optionBplus: 'Đối với lợi thế của B, lá chỉ điều có thể phát triển nếu B được thực hiện tốt.',
@@ -434,13 +434,13 @@
     const decisiveCard = window.LW_TAROT_DATA.byId[decisiveDraw.id];
     const direct = reading.context.closed
       ? `Nếu buộc phải trả lời theo xu hướng, trải bài nghiêng về: “${decisiveCard.yesNo}” Tuy nhiên câu trả lời có điều kiện và phụ thuộc vào hành động được nêu trong trải bài.`
-      : `Câu trả lời cốt lõi: ${domainText(decisiveCard, reading.context.topic)} ${decisiveDraw.reversed ? 'Năng lượng này hiện chưa vận hành trọn vẹn và cần được điều chỉnh trước.' : ''}`;
+      : `Câu trả lời cốt lõi: ${domainText(decisiveCard, reading.context.topic)} ${decisiveDraw.reversed ? 'Thông điệp tích cực của lá hiện chưa thể hiện đầy đủ và cần được điều chỉnh trước.' : ''}`;
 
     const patternNotes = [];
     if (majors.length >= Math.ceil(cards.length / 2)) patternNotes.push(`${majors.length}/${cards.length} lá Ẩn chính: câu hỏi chạm một bài học hoặc bước chuyển lớn hơn sự kiện trước mắt.`);
     if (dominantSuit) patternNotes.push(`Bộ ${dominantSuit.name} nổi bật: trọng tâm nghiêng về ${dominantSuit.element === 'Lửa' ? 'động lực và hành động' : dominantSuit.element === 'Nước' ? 'cảm xúc và kết nối' : dominantSuit.element === 'Khí' ? 'tư duy, lời nói và quyết định' : 'công việc, tiền bạc và nền tảng thực tế'}.`);
-    if (reversals.length >= Math.ceil(cards.length / 2)) patternNotes.push(`${reversals.length} lá ngược: nhiều năng lượng đang bị giữ bên trong, trì hoãn hoặc cần chỉnh cách biểu hiện.`);
-    if (!patternNotes.length) patternNotes.push('Trải bài không bị một nhóm năng lượng lấn át; cần đọc sự liên kết giữa từng vị trí hơn là tìm một lá “quyết định tất cả”.');
+    if (reversals.length >= Math.ceil(cards.length / 2)) patternNotes.push(`${reversals.length} lá ngược: nhiều vấn đề đang bị dồn nén, trì hoãn hoặc cần thay đổi cách thể hiện.`);
+    if (!patternNotes.length) patternNotes.push('Trải bài không bị một nhóm thông điệp lấn át; cần đọc sự liên kết giữa từng vị trí hơn là tìm một lá “quyết định tất cả”.');
 
     const adviceCards = reading.context.spread.positions.map((position, index) => ({ position, card: cards[index] })).filter(item => ['advice','support','opportunity','core'].includes(item.position.role));
     const actionPool = [...adviceCards, ...cards.map(card => ({ card }))];
@@ -561,7 +561,7 @@
           <button type="button" class="ghost-btn" id="copyTarotReading">Sao chép kết quả</button>
           <button type="button" class="ghost-btn" id="repeatTarotReading">Trải lại cùng câu hỏi</button>
         </div>
-        <div class="safety-note"><strong>Cách dùng đúng:</strong> Tarot phản chiếu mô thức và lựa chọn. Không dùng kết quả để khẳng định chắc chắn người khác phản bội, dự đoán tai nạn, bệnh tật, mang thai, kiện tụng hoặc lợi nhuận đầu tư. Với quyết định quan trọng, hãy kiểm tra dữ kiện và tìm chuyên gia phù hợp.</div>
+        <div class="safety-note"><strong>Cách dùng đúng:</strong> Tarot gợi mở những khuôn mẫu và lựa chọn. Không dùng kết quả để khẳng định chắc chắn người khác phản bội, dự đoán tai nạn, bệnh tật, mang thai, kiện tụng hoặc lợi nhuận đầu tư. Với quyết định quan trọng, hãy kiểm tra dữ kiện và tìm chuyên gia phù hợp.</div>
       </div>`;
 
     $('#drawClarifier')?.addEventListener('click', drawClarifier);

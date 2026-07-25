@@ -4,32 +4,56 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#12091f" />
-  <meta name="description" content="LinhWinx - hồ sơ huyền học chi tiết qua ngày sinh, thần số học, Tarot, nhân tướng học tự quan sát và bản đồ sao." />
-  <title>LinhWinx 3.0 · Bản đồ cuộc đời chuyên sâu</title>
+  <meta name="description" content="LinhWinx - hồ sơ huyền học chi tiết qua ngày sinh, thần số học, Tarot, nhân tướng học AI có xác nhận và bản đồ sao." />
+  <title>LinhWinx 6.0 · Không gian huyền học của NinhPham</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="auth-locked">
+  <section class="login-gate" id="loginGate" aria-label="Đăng nhập LinhWinx">
+    <div class="login-aurora" aria-hidden="true"></div>
+    <article class="login-card">
+      <div class="login-brand">
+        <img src="assets/icon.svg" alt="" />
+        <div><span>LINHWINX PRIVATE ORACLE</span><h1>Chào mừng trở lại</h1></div>
+      </div>
+      <p class="login-intro">Đăng nhập để mở không gian huyền học LinhWinx và tiếp tục những hồ sơ đã lưu trên thiết bị này.</p>
+      <form id="loginForm" class="login-form" autocomplete="on">
+        <label>Tài khoản
+          <span class="login-input-wrap"><span aria-hidden="true">✦</span><input id="loginUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="Nhập tài khoản" /></span>
+        </label>
+        <label>Mật khẩu
+          <span class="login-input-wrap"><span aria-hidden="true">⌁</span><input id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Nhập mật khẩu" /><button id="togglePassword" type="button" class="password-toggle" aria-label="Hiện mật khẩu">Hiện</button></span>
+        </label>
+        <label class="login-remember"><input id="rememberLogin" type="checkbox" /><span>Ghi nhớ đăng nhập trên thiết bị này</span></label>
+        <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+        <button class="login-submit" type="submit"><span>MỞ LINHWINX</span><b>→</b></button>
+      </form>
+      <div class="login-owner"><span>✧</span><p>Một sản phẩm của <strong>NinhPham</strong></p><span>✧</span></div>
+      <small class="login-privacy">Thông tin đăng nhập được kiểm tra ngay trên thiết bị. Ảnh và hồ sơ không được LinhWinx tự động tải lên máy chủ.</small>
+    </article>
+  </section>
   <div class="star-field" aria-hidden="true"></div>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Điều hướng chính">
       <button class="brand" data-route="home" aria-label="Về trang chủ">
         <img src="assets/icon.svg" alt="" />
-        <span><strong>LinhWinx</strong><small>Bản đồ cuộc đời 3.0</small></span>
+        <span><strong>LinhWinx</strong><small>Bản đồ cuộc đời 6.0</small></span>
       </button>
       <nav class="nav-list">
         <button class="nav-item active" data-route="home"><span>✦</span> Tổng quan</button>
         <button class="nav-item" data-route="birth"><span>☀</span> Hồ sơ cuộc đời</button>
         <button class="nav-item" data-route="numerology"><span>∞</span> Thần số học</button>
         <button class="nav-item" data-route="tarot"><span>🜁</span> Tarot 78 lá</button>
-        <button class="nav-item" data-route="face"><span>◉</span> Nhân tướng tự quan sát</button>
+        <button class="nav-item" data-route="face"><span>◉</span> Nhân tướng AI</button>
         <button class="nav-item" data-route="chart"><span>☾</span> Bản đồ sao</button>
       </nav>
       <div class="sidebar-note">
         <span class="lock">⌁</span>
         <div><strong>Dữ liệu riêng tư</strong><small>Mọi phép tính diễn ra trên thiết bị. Ảnh không được tải lên.</small></div>
       </div>
+      <div class="owner-signature"><span>✧</span><div><small>MỘT SẢN PHẨM CỦA</small><strong>NinhPham</strong></div></div>
     </aside>
 
     <main class="main-content">
@@ -40,6 +64,7 @@
           <span id="profileInitial">L</span>
           <span><strong id="profileName">Khách ghé thăm</strong><small id="profileMeta">Chưa có ngày sinh</small></span>
         </button>
+        <button class="logout-btn" id="logoutButton" type="button" title="Đăng xuất khỏi LinhWinx"><span>↪</span><small>Đăng xuất</small></button>
       </header>
 
       <div class="notice" role="note">
@@ -48,13 +73,13 @@
         <button id="dismissNotice" aria-label="Ẩn thông báo">×</button>
       </div>
 
-      <section class="view active" id="view-home" data-title="Hồ sơ huyền học toàn diện" data-eyebrow="LINHWINX ORACLE 3.0">
+      <section class="view active" id="view-home" data-title="Hồ sơ huyền học toàn diện" data-eyebrow="LINHWINX ORACLE 5.1">
         <div class="hero-grid">
           <article class="hero-card glass-card">
             <div class="hero-copy">
               <span class="kicker">HỒ SƠ CUỘC ĐỜI MỚI</span>
               <h2>Không chỉ một lời phán.<br />Là cả một bản đồ giai đoạn.</h2>
-              <p>LinhWinx 3.0 kết hợp tên khai sinh, ngày giờ nơi sinh, chu kỳ thần số học và bản đồ sao để dựng một hồ sơ dài hạn: các chương cuộc đời, mốc chuyển tiếp, nghề nghiệp phù hợp, tình yêu, hôn nhân, gia đình và lịch thuận lợi – thận trọng theo năm tháng.</p>
+              <p>LinhWinx 6.0 kết hợp tên khai sinh, ngày giờ nơi sinh, chu kỳ thần số học và bản đồ sao để dựng một hồ sơ dài hạn: các chương cuộc đời, mốc chuyển tiếp, nghề nghiệp phù hợp, tình yêu, hôn nhân, gia đình và lịch thuận lợi – thận trọng theo năm tháng.</p>
               <div class="hero-actions">
                 <button class="primary-btn" data-route="birth">Tạo hồ sơ cuộc đời <span>→</span></button>
                 <button class="ghost-btn" data-route="tarot">Trải bài ngay</button>
@@ -77,10 +102,10 @@
           <p>Mỗi phần đều có góc nhìn tình cảm, công việc, tiền bạc, nhịp sống, điểm mạnh, điểm dễ vướng và thời kỳ cần chú ý.</p>
         </div>
         <div class="oracle-grid">
-          <button class="oracle-card" data-route="birth"><span class="oracle-icon sun">☀</span><small>HỒ SƠ CUỘC ĐỜI</small><h3>Giai đoạn & mốc chuyển tiếp</h3><p>Tổng hợp cung hoàng đạo, Can Chi, chu kỳ số học và 12 năm gần nhất.</p><b>Mở hồ sơ →</b></button>
+          <button class="oracle-card" data-route="birth"><span class="oracle-icon sun">☀</span><small>HỒ SƠ CUỘC ĐỜI</small><h3>Giai đoạn & mốc chuyển tiếp</h3><p>Tổng hợp họ tên, ngày giờ sinh, chu kỳ số học, bản đồ sao và lịch quyết định 18 năm.</p><b>Mở hồ sơ →</b></button>
           <button class="oracle-card" data-route="numerology"><span class="oracle-icon infinity">∞</span><small>THẦN SỐ HỌC</small><h3>Chỉ số, Đỉnh cao & Thử thách</h3><p>Chín chỉ số, biểu đồ ngày sinh, bốn Đỉnh cao, bốn Thử thách và dự báo 9 năm.</p><b>Tính toàn bộ →</b></button>
-          <button class="oracle-card" data-route="tarot"><span class="oracle-icon tarot">🜁</span><small>TAROT 78 LÁ</small><h3>Trải 1, 3, 5 hoặc 7 lá</h3><p>Mỗi lá có luận giải tổng quan, tình yêu, sự nghiệp, cảnh báo và hành động.</p><b>Trải bài →</b></button>
-          <button class="oracle-card" data-route="face"><span class="oracle-icon face">◉</span><small>NHÂN TƯỚNG</small><h3>Ba vùng tuổi trên khuôn mặt</h3><p>Tự chọn đặc điểm để đọc biểu tượng vùng đầu đời, trung vận và hậu vận.</p><b>Tự quan sát →</b></button>
+          <button class="oracle-card" data-route="tarot"><span class="oracle-icon tarot">🜁</span><small>TAROT 78 LÁ</small><h3>Trải bài theo đúng câu hỏi</h3><p>Phân tích câu hỏi, tự chọn trải bài, tổng hợp 78 ý nghĩa riêng và lưu nhật ký.</p><b>Trải bài →</b></button>
+          <button class="oracle-card" data-route="face"><span class="oracle-icon face">◉</span><small>NHÂN TƯỚNG</small><h3>AI quét đường nét khuôn mặt</h3><p>Tải ảnh, quét 478 điểm khuôn mặt, xác nhận đặc điểm rồi xem luận giải truyền thống.</p><b>Quét khuôn mặt →</b></button>
           <button class="oracle-card" data-route="chart"><span class="oracle-icon moon">☾</span><small>BẢN ĐỒ SAO</small><h3>Nhà, góc hợp & 12 tháng</h3><p>Hành tinh, 12 nhà Equal House, góc hợp và lịch nhịp biểu tượng sắp tới.</p><b>Lập bản đồ →</b></button>
         </div>
       </section>
@@ -95,15 +120,58 @@
               <label class="check-row"><input id="birthTimeUnknown" type="checkbox" /><span>Tôi không biết chính xác giờ sinh</span></label>
               <label>Giờ sinh <span class="optional">cần cho Cung Mọc và 12 nhà</span><input id="birthTime" type="time" value="12:00" /></label>
               <label>Múi giờ nơi sinh<select id="birthTimezone"><option value="7">UTC+7 · Việt Nam</option><option value="8">UTC+8</option><option value="9">UTC+9</option><option value="0">UTC+0</option><option value="-5">UTC-5</option><option value="-8">UTC-8</option></select></label>
-              <label>Nơi sinh<select id="birthCity"><option value="21.0285,105.8542">Hà Nội</option><option value="10.8231,106.6297">TP. Hồ Chí Minh</option><option value="16.0544,108.2022">Đà Nẵng</option><option value="20.8449,106.6881">Hải Phòng</option><option value="10.0452,105.7469">Cần Thơ</option><option value="12.2388,109.1967">Nha Trang</option><option value="11.9404,108.4583">Đà Lạt</option><option value="manual">Nhập tọa độ khác</option></select></label>
+              <label>Nơi sinh <span class="optional">34 tỉnh, thành hiện hành</span><select id="birthCity"><optgroup label="Miền Bắc">
+<option value="21.0285,105.8542">Thành phố Hà Nội</option>
+<option value="22.6666,106.2640">Tỉnh Cao Bằng</option>
+<option value="21.8236,105.2142">Tỉnh Tuyên Quang</option>
+<option value="21.3860,103.0230">Tỉnh Điện Biên</option>
+<option value="22.3864,103.4703">Tỉnh Lai Châu</option>
+<option value="21.3256,103.9188">Tỉnh Sơn La</option>
+<option value="22.4856,103.9707">Tỉnh Lào Cai</option>
+<option value="21.5942,105.8482">Tỉnh Thái Nguyên</option>
+<option value="21.8537,106.7615">Tỉnh Lạng Sơn</option>
+<option value="20.9500,107.0734">Tỉnh Quảng Ninh</option>
+<option value="21.1861,106.0763">Tỉnh Bắc Ninh</option>
+<option value="21.3227,105.4019">Tỉnh Phú Thọ</option>
+<option value="20.8449,106.6881">Thành phố Hải Phòng</option>
+<option value="20.6464,106.0511">Tỉnh Hưng Yên</option>
+<option value="20.2539,105.9750">Tỉnh Ninh Bình</option>
+</optgroup>
+<optgroup label="Bắc Trung Bộ và Duyên hải miền Trung">
+<option value="19.8067,105.7852">Tỉnh Thanh Hóa</option>
+<option value="18.6796,105.6813">Tỉnh Nghệ An</option>
+<option value="18.3428,105.9057">Tỉnh Hà Tĩnh</option>
+<option value="16.8163,107.1003">Tỉnh Quảng Trị</option>
+<option value="16.4637,107.5909">Thành phố Huế</option>
+<option value="16.0544,108.2022">Thành phố Đà Nẵng</option>
+<option value="15.1214,108.8044">Tỉnh Quảng Ngãi</option>
+<option value="13.9833,108.0000">Tỉnh Gia Lai</option>
+<option value="12.2388,109.1967">Tỉnh Khánh Hòa</option>
+</optgroup>
+<optgroup label="Tây Nguyên và Đông Nam Bộ">
+<option value="12.6667,108.0500">Tỉnh Đắk Lắk</option>
+<option value="11.9404,108.4583">Tỉnh Lâm Đồng</option>
+<option value="10.9574,106.8426">Tỉnh Đồng Nai</option>
+<option value="10.8231,106.6297">Thành phố Hồ Chí Minh</option>
+<option value="11.3352,106.1099">Tỉnh Tây Ninh</option>
+</optgroup>
+<optgroup label="Đồng bằng sông Cửu Long">
+<option value="10.4938,105.6882">Tỉnh Đồng Tháp</option>
+<option value="10.2537,105.9722">Tỉnh Vĩnh Long</option>
+<option value="10.3860,105.4352">Tỉnh An Giang</option>
+<option value="10.0452,105.7469">Thành phố Cần Thơ</option>
+<option value="9.1768,105.1524">Tỉnh Cà Mau</option>
+</optgroup>
+<option value="manual">Nhập tọa độ chính xác khác</option></select></label>
+              <p class="field-hint">Tọa độ trong danh sách là điểm đại diện cấp tỉnh. Để bản đồ sao sát nơi sinh hơn, hãy chọn “Nhập tọa độ chính xác khác” khi bạn biết tọa độ địa phương.</p>
               <div id="birthManualCoords" class="coord-row hidden"><label>Vĩ độ<input id="birthLat" type="number" min="-90" max="90" step="0.0001" value="21.0285" /></label><label>Kinh độ<input id="birthLon" type="number" min="-180" max="180" step="0.0001" value="105.8542" /></label></div>
               <label>Năm muốn xem<select id="birthForecastYear"></select></label>
-              <button class="primary-btn full" type="submit">Dựng bản đồ cuộc đời chuyên sâu <span>✦</span></button>
+              <button class="primary-btn full" type="submit">Dựng hồ sơ và lịch quyết định 18 năm <span>✦</span></button>
             </form>
             <p class="microcopy">Hồ sơ kết hợp nhiều hệ biểu tượng. Không dùng kết quả để thay thế quyết định y tế, pháp lý, tài chính hoặc an toàn cá nhân.</p>
           </article>
           <article class="result-card glass-card empty-state" id="birthResult">
-            <div class="empty-orb">☼</div><h3>Chờ dữ liệu ngày sinh</h3><p>Kết quả sẽ gồm tổng quan toàn đời, ba chương lớn, bốn Đỉnh cao, mốc thay đổi, nghề phù hợp, tình yêu – hôn nhân – gia đình và lịch từng tháng của năm muốn xem.</p>
+            <div class="empty-orb">☼</div><h3>Chờ dữ liệu ngày sinh</h3><p>Kết quả sẽ gồm tổng quan toàn đời, các chương phát triển, lịch 18 năm cho tình yêu – hôn nhân – sự nghiệp – khởi nghiệp – tài chính – nơi ở và kế hoạch từng tháng.</p>
           </article>
         </div>
       </section>
@@ -131,41 +199,168 @@
         </div>
       </section>
 
-      <section class="view" id="view-tarot" data-title="Tarot 78 lá" data-eyebrow="FULL TAROT DECK">
-        <article class="tarot-intro glass-card">
-          <div><span class="kicker">22 ẨN CHÍNH · 56 ẨN PHỤ</span><h2>Chọn trải bài phù hợp với câu hỏi</h2><p>Mỗi kết quả phân tách thông điệp chung, tình yêu, sự nghiệp, điều cần thận trọng và hành động đề xuất.</p></div>
-          <div class="tarot-controls">
-            <label>Câu hỏi của bạn<input id="tarotQuestion" type="text" maxlength="220" placeholder="Ví dụ: Sáu tháng tới tôi nên ưu tiên điều gì trong công việc?" /></label>
-            <label>Chủ đề<select id="tarotTopic"><option value="general">Cuộc sống tổng quan</option><option value="love">Tình yêu & mối quan hệ</option><option value="career">Công việc & sự nghiệp</option><option value="money">Tài chính & nguồn lực</option><option value="decision">Một quyết định quan trọng</option></select></label>
-            <label>Kiểu trải<select id="tarotSpread"><option value="1">Một lá — trọng tâm</option><option value="3">Ba lá — nền / hiện tại / hướng đi</option><option value="5">Năm lá — tình huống / trở ngại / nguồn lực / lời khuyên / xu hướng</option><option value="7">Bảy lá — hành trình toàn diện</option></select></label>
-            <button class="primary-btn" id="drawTarot">Xáo và rút bài ✦</button>
+      <section class="view" id="view-tarot" data-title="Tarot 78 lá chuyên sâu" data-eyebrow="TAROT READING STUDIO">
+        <article class="tarot-studio glass-card">
+          <div class="tarot-studio-head">
+            <div><span class="kicker">22 ẨN CHÍNH · 56 ẨN PHỤ · 78 Ý NGHĨA RIÊNG</span><h2>Một câu hỏi rõ. Một trải bài đúng mục đích. Một câu chuyện có thể hành động.</h2><p>LinhWinx 6.0 không còn dùng câu hỏi như phần trang trí. Hệ thống nhận diện chủ đề, kiểm tra chất lượng câu hỏi, đề xuất cách viết lại và tự chọn trải bài phù hợp trước khi ghép ý nghĩa từng lá theo đúng vị trí.</p></div>
+            <div class="tarot-source-badge"><span>RWS</span><div><strong>Hệ Rider–Waite–Smith</strong><small>Tham khảo Waite, Biddy Tarot, Labyrinthos và Learning the Tarot; toàn bộ lời Việt được biên soạn mới.</small></div></div>
+          </div>
+
+          <div class="tarot-workbench">
+            <div class="tarot-question-panel">
+              <label class="tarot-question-label">Câu hỏi bạn thật sự muốn làm rõ
+                <textarea id="tarotQuestion" maxlength="420" rows="4" placeholder="Ví dụ: Trong ba tháng tới, tôi nên ưu tiên điều gì để phát triển sự nghiệp mà vẫn giữ được cân bằng cuộc sống?"></textarea>
+              </label>
+              <div class="tarot-prompt-head"><span>Chưa biết hỏi thế nào?</span><small>Chọn một câu rồi sửa theo hoàn cảnh của bạn.</small></div>
+              <div class="tarot-prompt-chips" id="tarotPromptChips"></div>
+
+              <div class="tarot-option-grid">
+                <label>Chủ đề
+                  <select id="tarotTopic">
+                    <option value="auto">Tự động nhận diện từ câu hỏi</option>
+                    <option value="general">Cuộc sống tổng quan</option>
+                    <option value="love">Tình yêu & mối quan hệ</option>
+                    <option value="career">Công việc & sự nghiệp</option>
+                    <option value="money">Tài chính & nguồn lực</option>
+                    <option value="decision">Một quyết định quan trọng</option>
+                    <option value="self">Bản thân & chữa lành</option>
+                  </select>
+                </label>
+                <label>Khung thời gian
+                  <select id="tarotHorizon">
+                    <option value="now">Hiện tại – 4 tuần</option>
+                    <option value="m3" selected>Khoảng 3 tháng</option>
+                    <option value="m6">Khoảng 6 tháng</option>
+                    <option value="y1">Khoảng 12 tháng</option>
+                    <option value="open">Không giới hạn thời gian</option>
+                  </select>
+                </label>
+                <label>Mục tiêu trải bài
+                  <select id="tarotIntention">
+                    <option value="clarity">Hiểu rõ điều đang diễn ra</option>
+                    <option value="action">Biết bước tiếp theo</option>
+                    <option value="pattern">Nhìn mô thức lặp lại</option>
+                    <option value="outcome">Xem xu hướng nếu giữ hướng hiện tại</option>
+                    <option value="decision">So sánh lựa chọn</option>
+                  </select>
+                </label>
+                <label>Kiểu trải
+                  <select id="tarotSpread"></select>
+                </label>
+              </div>
+
+              <div id="tarotQuestionCoach" class="tarot-question-coach"></div>
+              <div id="tarotSpreadPreview" class="tarot-spread-preview"></div>
+              <p id="tarotInlineError" class="tarot-inline-error hidden"></p>
+              <button class="primary-btn tarot-draw-main" id="drawTarot">XÁO BỘ BÀI & BẮT ĐẦU LUẬN GIẢI <span>✦</span></button>
+            </div>
+
+            <aside class="tarot-method-panel">
+              <span class="kicker">CÁCH LINHWINX ĐỌC BÀI</span>
+              <ol>
+                <li><b>1</b><div><strong>Phân tích câu hỏi</strong><p>Nhận diện chủ đề, mục tiêu, khung thời gian và câu hỏi Có/Không cần viết lại.</p></div></li>
+                <li><b>2</b><div><strong>Chọn trải bài</strong><p>Mỗi vị trí có nhiệm vụ riêng; ý nghĩa lá bài được đọc trong vị trí đó.</p></div></li>
+                <li><b>3</b><div><strong>Ghép toàn bộ bộ bài</strong><p>Xem tỷ lệ Ẩn chính, bộ nổi bật, lá ngược, chủ đề lặp và xu hướng.</p></div></li>
+                <li><b>4</b><div><strong>Đưa ra hành động</strong><p>Kết quả luôn có điều cần kiểm tra và ba bước có thể làm trong đời thực.</p></div></li>
+              </ol>
+              <div class="tarot-method-note"><span>⌁</span><p>Tarot là công cụ suy ngẫm và kể chuyện biểu tượng. Không phải bằng chứng chắc chắn về tương lai hoặc ý định của người khác.</p></div>
+            </aside>
           </div>
         </article>
-        <div class="tarot-table" id="tarotTable"><div class="tarot-placeholder"><div class="card-back"><span>LW</span></div><p>Bộ bài 78 lá đang chờ câu hỏi của bạn.</p></div></div>
+
+        <div class="tarot-table tarot-v5-table" id="tarotTable"><div class="tarot-placeholder"><div class="card-back"><span>LW</span></div><h3>Bộ bài 78 lá đang chờ một câu hỏi rõ</h3><p>Viết điều bạn thật sự muốn hiểu. LinhWinx sẽ đề xuất trải bài và kết nối từng lá với câu hỏi đó.</p></div></div>
+
+        <section class="tarot-after-grid">
+          <article class="tarot-history-card glass-card">
+            <div class="tarot-section-head"><div><span class="kicker">NHẬT KÝ TAROT</span><h2>Các trải bài đã lưu</h2></div><button type="button" id="clearTarotHistory" class="text-btn">Xóa lịch sử</button></div>
+            <div id="tarotHistoryList" class="tarot-history-list"></div>
+          </article>
+          <article class="tarot-library-card-wrap glass-card">
+            <div class="tarot-section-head"><div><span class="kicker">TRA CỨU BỘ BÀI</span><h2>Thư viện 78 lá</h2></div><span id="tarotLibraryCount">78/78 lá</span></div>
+            <div class="tarot-library-tools"><input id="tarotLibrarySearch" type="search" placeholder="Tìm tên lá hoặc từ khóa..." /><select id="tarotLibrarySuit"><option value="all">Tất cả</option><option value="major">Ẩn chính</option><option value="wands">Gậy</option><option value="cups">Cốc</option><option value="swords">Kiếm</option><option value="pentacles">Tiền</option></select></div>
+            <div id="tarotLibraryGrid" class="tarot-library-grid"></div>
+          </article>
+        </section>
       </section>
 
-      <section class="view" id="view-face" data-title="Nhân tướng học tự quan sát" data-eyebrow="FACE REFLECTION">
-        <div class="face-grid">
-          <article class="form-card glass-card">
-            <div class="card-head"><span class="card-glyph">◉</span><div><span class="kicker">KHÔNG NHẬN DIỆN TỰ ĐỘNG</span><h2>Tự chọn đường nét bạn quan sát</h2></div></div>
-            <div class="privacy-panel"><strong>Ảnh chỉ để đối chiếu.</strong><p>LinhWinx không nhận diện danh tính, giới tính, tuổi hay tính cách từ ảnh. Kết quả chỉ dựa vào các lựa chọn bạn tự nhập.</p></div>
-            <label class="upload-box" for="facePhoto"><input id="facePhoto" type="file" accept="image/*" /><span>＋</span><strong>Chọn ảnh tham khảo</strong><small>Ảnh chỉ nằm tạm trên thiết bị</small></label>
-            <div id="facePreviewWrap" class="face-preview hidden"><img id="facePreview" alt="Ảnh tham khảo do người dùng chọn" /><button id="removeFacePhoto" type="button">Xóa ảnh</button></div>
-            <form id="faceForm" class="stack-form compact">
-              <label>Dáng khuôn mặt<select id="faceShape"><option value="oval">Trái xoan</option><option value="round">Tròn</option><option value="square">Vuông</option><option value="long">Dài</option><option value="heart">Trái tim</option></select></label>
-              <label>Vầng trán<select id="forehead"><option value="broad">Rộng, thoáng</option><option value="balanced">Cân đối</option><option value="low">Thấp, gọn</option></select></label>
-              <label>Lông mày<select id="brows"><option value="soft">Mềm, cong</option><option value="straight">Thẳng, rõ</option><option value="thick">Đậm, nổi bật</option></select></label>
-              <label>Ánh mắt<select id="eyes"><option value="bright">Sáng, linh hoạt</option><option value="calm">Điềm tĩnh</option><option value="deep">Sâu, trầm</option></select></label>
-              <label>Dáng mũi<select id="nose"><option value="straight">Thẳng, cân đối</option><option value="soft">Mềm, đầu mũi tròn</option><option value="prominent">Nổi bật, sống rõ</option></select></label>
-              <label>Khóe miệng<select id="mouth"><option value="up">Hơi hướng lên</option><option value="balanced">Cân bằng</option><option value="firm">Nét rõ, khép chắc</option></select></label>
-              <label>Cằm<select id="chin"><option value="rounded">Tròn</option><option value="defined">Rõ nét</option><option value="pointed">Thon, nhọn</option></select></label>
-              <button class="primary-btn full" type="submit">Tạo bản luận giải ba giai đoạn</button>
+      <section class="view" id="view-face" data-title="Nhân tướng học AI" data-eyebrow="AI FACE LANDMARKS">
+        <div class="face-ai-intro glass-card">
+          <div>
+            <span class="kicker">MEDIAPIPE FACE LANDMARKER · 478 ĐIỂM</span>
+            <h2>Quét đường nét trước, xác nhận sau, rồi mới luận giải</h2>
+            <p>AI chỉ đo các đặc điểm hình học nhìn thấy được trên ảnh như dáng mặt, tỷ lệ trán, mắt, mũi, môi, hàm và cằm. Người dùng được chỉnh lại mọi kết quả trước khi LinhWinx áp dụng dữ liệu nhân tướng học truyền thống.</p>
+          </div>
+          <div class="privacy-badges"><span>⌁ Ảnh xử lý trên thiết bị</span><span>◉ Không nhận diện danh tính</span><span>✦ Có chế độ nhập tay</span></div>
+        </div>
+
+        <div class="face-ai-grid">
+          <article class="form-card glass-card face-upload-card">
+            <div class="card-head"><span class="card-glyph">◉</span><div><span class="kicker">BƯỚC 1</span><h2>Tải ảnh chân dung</h2></div></div>
+            <div class="photo-guide">
+              <strong>Ảnh tốt nhất để quét</strong>
+              <p>Nhìn thẳng, đủ sáng, không nghiêng đầu, không che trán – mắt – mũi – miệng, chỉ có một người trong ảnh.</p>
+            </div>
+            <label class="upload-box ai-upload" for="facePhoto">
+              <input id="facePhoto" type="file" accept="image/jpeg,image/png,image/webp" />
+              <span>＋</span><strong>Chọn ảnh để AI quét</strong><small>JPG, PNG hoặc WebP · tối đa 10 MB</small>
+            </label>
+            <div id="facePreviewWrap" class="face-preview ai-preview hidden">
+              <div class="face-canvas-wrap"><img id="facePreview" alt="Ảnh chân dung do người dùng chọn" /><canvas id="faceOverlay" aria-hidden="true"></canvas></div>
+              <div class="preview-actions" aria-label="Thao tác phân tích khuôn mặt">
+                <button id="scanFaceButton" class="primary-btn scan-face-cta" type="button">
+                  <span class="scan-button-icon" aria-hidden="true">✦</span>
+                  <span class="scan-button-copy"><strong>QUÉT ĐẶC ĐIỂM KHUÔN MẶT</strong><small>Bấm vào đây sau khi ảnh đã hiển thị</small></span>
+                  <span class="scan-button-arrow" aria-hidden="true">→</span>
+                </button>
+                <button id="removeFacePhoto" class="ghost-btn remove-face-btn" type="button">Xóa ảnh</button>
+              </div>
+            </div>
+            <div id="faceScanStatus" class="scan-status idle" role="status"><span class="status-dot"></span><div><strong>AI chưa khởi động</strong><small>Chọn ảnh rồi bấm “Quét đặc điểm khuôn mặt”.</small></div></div>
+            <button id="manualFaceMode" class="text-button" type="button">Không quét được? Mở chế độ nhập đặc điểm thủ công</button>
+            <div class="privacy-panel"><strong>Quyền riêng tư:</strong><p>Ảnh không được gửi đến máy chủ LinhWinx. Trình duyệt tải mô hình MediaPipe, sau đó xử lý ảnh ngay trên thiết bị. Ảnh bị xóa khỏi bộ nhớ tạm khi bạn bấm “Xóa ảnh” hoặc đóng trang.</p></div>
+          </article>
+
+          <article class="form-card glass-card face-editor-card">
+            <div class="card-head"><span class="card-glyph">✦</span><div><span class="kicker">BƯỚC 2</span><h2>Xác nhận đặc điểm AI nhận diện</h2></div></div>
+            <div id="faceQualityPanel" class="quality-panel pending"><strong>Chưa có kết quả quét</strong><p>AI sẽ kiểm tra độ thẳng của khuôn mặt, độ nghiêng và kích thước khuôn mặt trước khi phân loại.</p></div>
+            <form id="faceForm" class="face-feature-form" aria-disabled="true">
+              <fieldset><legend>Tổng thể khuôn mặt</legend>
+                <label>Dáng khuôn mặt <span class="confidence" data-confidence-for="faceShape">—</span><select id="faceShape"><option value="oval">Trái xoan</option><option value="round">Tròn</option><option value="square">Vuông</option><option value="long">Dài</option><option value="heart">Trái tim</option><option value="diamond">Kim cương</option><option value="triangle">Tam giác</option></select></label>
+                <label>Độ cân xứng hình học <span class="confidence" data-confidence-for="symmetry">—</span><select id="symmetry"><option value="high">Khá cân xứng</option><option value="balanced">Cân bằng tự nhiên</option><option value="visible">Có chênh lệch nhìn thấy</option></select></label>
+                <label>Vùng khuôn mặt nổi trội <span class="confidence" data-confidence-for="thirds">—</span><select id="thirds"><option value="balanced">Ba vùng cân bằng</option><option value="upper">Thượng đình nổi trội</option><option value="middle">Trung đình nổi trội</option><option value="lower">Hạ đình nổi trội</option></select></label>
+              </fieldset>
+              <fieldset><legend>Trán và lông mày</legend>
+                <label>Độ rộng trán <span class="confidence" data-confidence-for="foreheadWidth">—</span><select id="foreheadWidth"><option value="wide">Rộng</option><option value="balanced">Cân đối</option><option value="narrow">Hẹp</option></select></label>
+                <label>Độ cao trán <span class="confidence" data-confidence-for="foreheadHeight">—</span><select id="foreheadHeight"><option value="high">Cao</option><option value="balanced">Cân đối</option><option value="low">Thấp</option></select></label>
+                <label>Dáng lông mày <span class="confidence" data-confidence-for="browShape">—</span><select id="browShape"><option value="straight">Thẳng</option><option value="soft">Cong nhẹ</option><option value="arched">Cong rõ</option></select></label>
+                <label>Khoảng cách lông mày <span class="confidence" data-confidence-for="browSpacing">—</span><select id="browSpacing"><option value="close">Gần</option><option value="balanced">Cân đối</option><option value="wide">Xa</option></select></label>
+                <label>Độ đậm lông mày <span class="manual-tag">chọn thủ công</span><select id="browDensity"><option value="light">Thanh, nhạt</option><option value="balanced" selected>Vừa phải</option><option value="full">Đậm, rõ</option></select></label>
+              </fieldset>
+              <fieldset><legend>Mắt</legend>
+                <label>Dáng mắt <span class="confidence" data-confidence-for="eyeShape">—</span><select id="eyeShape"><option value="round">Tròn</option><option value="almond">Hạnh nhân</option><option value="narrow">Dài, hẹp</option></select></label>
+                <label>Kích thước mắt <span class="confidence" data-confidence-for="eyeSize">—</span><select id="eyeSize"><option value="large">Lớn</option><option value="balanced">Cân đối</option><option value="small">Nhỏ</option></select></label>
+                <label>Khoảng cách mắt <span class="confidence" data-confidence-for="eyeSpacing">—</span><select id="eyeSpacing"><option value="close">Gần</option><option value="balanced">Cân đối</option><option value="wide">Xa</option></select></label>
+                <label>Độ hướng khóe mắt <span class="confidence" data-confidence-for="eyeTilt">—</span><select id="eyeTilt"><option value="up">Hướng lên nhẹ</option><option value="level">Gần ngang</option><option value="down">Hướng xuống nhẹ</option></select></label>
+              </fieldset>
+              <fieldset><legend>Mũi, miệng và môi</legend>
+                <label>Độ rộng mũi <span class="confidence" data-confidence-for="noseWidth">—</span><select id="noseWidth"><option value="wide">Rộng</option><option value="balanced">Cân đối</option><option value="narrow">Hẹp</option></select></label>
+                <label>Chiều dài mũi <span class="confidence" data-confidence-for="noseLength">—</span><select id="noseLength"><option value="long">Dài</option><option value="balanced">Cân đối</option><option value="short">Ngắn</option></select></label>
+                <label>Độ rộng miệng <span class="confidence" data-confidence-for="mouthWidth">—</span><select id="mouthWidth"><option value="wide">Rộng</option><option value="balanced">Cân đối</option><option value="narrow">Nhỏ</option></select></label>
+                <label>Độ đầy của môi <span class="confidence" data-confidence-for="lipFullness">—</span><select id="lipFullness"><option value="full">Đầy</option><option value="balanced">Cân đối</option><option value="thin">Mỏng</option></select></label>
+                <label>Khóe miệng <span class="confidence" data-confidence-for="mouthCorner">—</span><select id="mouthCorner"><option value="up">Hướng lên nhẹ</option><option value="level">Cân bằng</option><option value="down">Hướng xuống nhẹ</option></select></label>
+              </fieldset>
+              <fieldset><legend>Hàm và cằm</legend>
+                <label>Độ rộng hàm <span class="confidence" data-confidence-for="jawWidth">—</span><select id="jawWidth"><option value="wide">Rộng</option><option value="balanced">Cân đối</option><option value="narrow">Thon</option></select></label>
+                <label>Dáng cằm <span class="confidence" data-confidence-for="chinShape">—</span><select id="chinShape"><option value="pointed">Thon, nhọn</option><option value="rounded">Tròn</option><option value="square">Vuông, rõ</option></select></label>
+              </fieldset>
+              <button class="primary-btn full" type="submit">Xác nhận và tạo luận giải nhân tướng ✦</button>
             </form>
           </article>
-          <article class="result-card glass-card empty-state" id="faceResult">
-            <div class="empty-orb">◉</div><h3>Ba vùng tuổi biểu tượng</h3><p>Kết quả sẽ chia vùng thượng đình, trung đình và hạ đình, kèm tình cảm, công việc và nhịp sống theo cách diễn giải dân gian.</p>
-          </article>
         </div>
+
+        <article class="result-card glass-card empty-state face-ai-result" id="faceResult">
+          <div class="empty-orb">◉</div><h3>Chưa có bản luận giải nhân tướng</h3><p>Sau khi quét và xác nhận, kết quả sẽ gồm tổng quan tướng diện, ba giai đoạn đời người, sự nghiệp, tài chính, tình cảm – hôn nhân – gia đình, điểm thuận lợi và điều nên tránh.</p>
+        </article>
       </section>
 
       <section class="view" id="view-chart" data-title="Bản đồ sao cá nhân" data-eyebrow="NATAL SKY & TRANSITS">
@@ -176,7 +371,50 @@
               <label>Ngày sinh<input id="chartDate" type="date" required /></label>
               <label>Giờ sinh<input id="chartTime" type="time" value="12:00" required /></label>
               <label>Múi giờ<select id="chartTimezone"><option value="7">UTC+7 · Việt Nam</option><option value="8">UTC+8</option><option value="9">UTC+9</option><option value="0">UTC+0</option><option value="-5">UTC-5</option><option value="-8">UTC-8</option></select></label>
-              <label>Nơi sinh<select id="chartCity"><option value="21.0285,105.8542">Hà Nội</option><option value="10.8231,106.6297">TP. Hồ Chí Minh</option><option value="16.0544,108.2022">Đà Nẵng</option><option value="20.8449,106.6881">Hải Phòng</option><option value="10.0452,105.7469">Cần Thơ</option><option value="12.2388,109.1967">Nha Trang</option><option value="11.9404,108.4583">Đà Lạt</option><option value="manual">Nhập tọa độ khác</option></select></label>
+              <label>Nơi sinh <span class="optional">34 tỉnh, thành hiện hành</span><select id="chartCity"><optgroup label="Miền Bắc">
+<option value="21.0285,105.8542">Thành phố Hà Nội</option>
+<option value="22.6666,106.2640">Tỉnh Cao Bằng</option>
+<option value="21.8236,105.2142">Tỉnh Tuyên Quang</option>
+<option value="21.3860,103.0230">Tỉnh Điện Biên</option>
+<option value="22.3864,103.4703">Tỉnh Lai Châu</option>
+<option value="21.3256,103.9188">Tỉnh Sơn La</option>
+<option value="22.4856,103.9707">Tỉnh Lào Cai</option>
+<option value="21.5942,105.8482">Tỉnh Thái Nguyên</option>
+<option value="21.8537,106.7615">Tỉnh Lạng Sơn</option>
+<option value="20.9500,107.0734">Tỉnh Quảng Ninh</option>
+<option value="21.1861,106.0763">Tỉnh Bắc Ninh</option>
+<option value="21.3227,105.4019">Tỉnh Phú Thọ</option>
+<option value="20.8449,106.6881">Thành phố Hải Phòng</option>
+<option value="20.6464,106.0511">Tỉnh Hưng Yên</option>
+<option value="20.2539,105.9750">Tỉnh Ninh Bình</option>
+</optgroup>
+<optgroup label="Bắc Trung Bộ và Duyên hải miền Trung">
+<option value="19.8067,105.7852">Tỉnh Thanh Hóa</option>
+<option value="18.6796,105.6813">Tỉnh Nghệ An</option>
+<option value="18.3428,105.9057">Tỉnh Hà Tĩnh</option>
+<option value="16.8163,107.1003">Tỉnh Quảng Trị</option>
+<option value="16.4637,107.5909">Thành phố Huế</option>
+<option value="16.0544,108.2022">Thành phố Đà Nẵng</option>
+<option value="15.1214,108.8044">Tỉnh Quảng Ngãi</option>
+<option value="13.9833,108.0000">Tỉnh Gia Lai</option>
+<option value="12.2388,109.1967">Tỉnh Khánh Hòa</option>
+</optgroup>
+<optgroup label="Tây Nguyên và Đông Nam Bộ">
+<option value="12.6667,108.0500">Tỉnh Đắk Lắk</option>
+<option value="11.9404,108.4583">Tỉnh Lâm Đồng</option>
+<option value="10.9574,106.8426">Tỉnh Đồng Nai</option>
+<option value="10.8231,106.6297">Thành phố Hồ Chí Minh</option>
+<option value="11.3352,106.1099">Tỉnh Tây Ninh</option>
+</optgroup>
+<optgroup label="Đồng bằng sông Cửu Long">
+<option value="10.4938,105.6882">Tỉnh Đồng Tháp</option>
+<option value="10.2537,105.9722">Tỉnh Vĩnh Long</option>
+<option value="10.3860,105.4352">Tỉnh An Giang</option>
+<option value="10.0452,105.7469">Thành phố Cần Thơ</option>
+<option value="9.1768,105.1524">Tỉnh Cà Mau</option>
+</optgroup>
+<option value="manual">Nhập tọa độ chính xác khác</option></select></label>
+              <p class="field-hint">Danh sách dùng tọa độ đại diện. Có thể nhập tọa độ chính xác để cải thiện phần Cung Mọc và 12 nhà.</p>
               <div id="manualCoords" class="coord-row hidden"><label>Vĩ độ<input id="chartLat" type="number" min="-90" max="90" step="0.0001" value="21.0285" /></label><label>Kinh độ<input id="chartLon" type="number" min="-180" max="180" step="0.0001" value="105.8542" /></label></div>
               <button class="primary-btn full" type="submit">Lập bản đồ sao chi tiết ✦</button>
             </form>
@@ -188,7 +426,7 @@
         </div>
       </section>
 
-      <footer class="footer"><span>© 2026 LinhWinx 3.0</span><span>Nội dung biểu tượng, không phải dự đoán chắc chắn.</span><button id="printResult">In kết quả đang xem</button><button id="clearData">Xóa dữ liệu đã lưu</button></footer>
+      <footer class="footer"><span>© 2026 LinhWinx 6.0</span><span class="footer-owner">Một sản phẩm của <strong>NinhPham</strong></span><span>Nội dung biểu tượng, không phải dự đoán chắc chắn.</span><button id="printResult">In kết quả đang xem</button><button id="clearData">Xóa dữ liệu đã lưu</button></footer>
     </main>
   </div>
 
@@ -197,12 +435,19 @@
     <button data-route="birth"><span>☀</span><small>Cuộc đời</small></button>
     <button data-route="numerology"><span>∞</span><small>Con số</small></button>
     <button data-route="tarot"><span>🜁</span><small>Tarot</small></button>
+    <button data-route="face"><span>◉</span><small>Tướng AI</small></button>
     <button data-route="chart"><span>☾</span><small>Bản đồ</small></button>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js" defer></script>
   <script src="data.js" defer></script>
+  <script src="face-data.js" defer></script>
+  <script src="face-ai.js" defer></script>
   <script src="insights.js" defer></script>
+  <script src="destiny-engine.js" defer></script>
+  <script src="tarot-data.js" defer></script>
+  <script src="tarot-engine.js" defer></script>
+  <script src="auth.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

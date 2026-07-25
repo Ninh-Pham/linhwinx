@@ -1,13 +1,18 @@
 {
-  "name": "LinhWinx 3.0 - Bản đồ cuộc đời chuyên sâu",
-  "short_name": "LinhWinx",
-  "description": "Bản đồ cuộc đời chuyên sâu chi tiết qua ngày sinh, thần số học, Tarot, nhân tướng tự quan sát và bản đồ sao.",
+  "name": "LinhWinx 6.0 - Hồ sơ cuộc đời chuyên sâu",
+  "short_name": "LinhWinx 6.0",
+  "description": "Ứng dụng huyền học tham khảo với hồ sơ cuộc đời, lịch quyết định 18 năm, thần số học, Tarot 78 lá, nhân tướng AI và bản đồ sao.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0a0611",
   "theme_color": "#12091f",
   "icons": [
-    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

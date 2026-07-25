@@ -5,8 +5,10 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const D = window.LW_DATA;
   const X = window.LW_INSIGHTS || {};
+  const Y = window.LW_DESTINY || null;
+  let lastDestinyReport = null;
   const STORAGE_KEY = 'linhwinx-profile-v3';
-  const NOTICE_KEY = 'linhwinx-notice-hidden-v3';
+  const NOTICE_KEY = 'linhwinx-notice-hidden-v4';
   const CURRENT_YEAR = new Date().getFullYear();
 
   if (!D) throw new Error('Không tải được dữ liệu LinhWinx.');
@@ -437,6 +439,70 @@
     return `<article class="deep-month-card ${cls}"><header><span>Tháng ${item.month}</span><b class="status-pill ${cls}">${label}</b></header><div class="month-number">${item.number}</div><h4>${item.title}</h4><p><strong>Cửa sáng:</strong> ${item.joy}</p><p><strong>Cần tránh:</strong> ${item.avoid}</p><small>${item.transitTitle}: ${item.transitText || 'nhịp biểu tượng bổ sung'}.</small></article>`;
   }
 
+  function destinyToneClass(tone) {
+    if (tone === 'excellent') return 'destiny-excellent';
+    if (tone === 'opportunity') return 'destiny-opportunity';
+    if (tone === 'caution') return 'destiny-caution';
+    if (tone === 'watch') return 'destiny-watch';
+    return 'destiny-balanced';
+  }
+
+  function destinyYearCard(item, domainKey, compact = false) {
+    const domain = lastDestinyReport?.domains?.[domainKey] || { icon: '✦', name: domainKey };
+    return `<article class="destiny-year-card ${destinyToneClass(item.tone)} ${compact ? 'compact' : ''}">
+      <header><div><strong>${item.year}</strong><small>${item.age} tuổi · Năm cá nhân ${item.personalYear}</small></div><span class="destiny-score">${item.score}<small>/100</small></span></header>
+      <div class="destiny-label">${domain.icon} ${item.label}</div>
+      <h4>${item.headline}</h4>
+      <p>${item.summary}</p>
+      <details><summary>Vì sao có điểm này?</summary><ul>${item.factors.slice(0, 5).map(text => `<li>${text}</li>`).join('')}</ul><p><strong>Điểm cần kiểm tra:</strong> ${item.caution}</p><small>Độ sâu dữ liệu: ${item.confidence}%</small></details>
+    </article>`;
+  }
+
+  function destinySummaryCard(domainKey, title) {
+    if (!lastDestinyReport) return '';
+    const domain = lastDestinyReport.domains[domainKey];
+    const years = lastDestinyReport.topYears[domainKey].slice(0, 3);
+    return `<article class="decision-summary-card color-${domain.color}"><span class="decision-icon">${domain.icon}</span><div><small>${title || domain.name.toUpperCase()}</small><h4>${domain.name}</h4><p>${domain.short}</p><div class="year-pill-row">${years.map(item => `<button type="button" data-destiny-domain="${domainKey}" data-destiny-year="${item.year}"><b>${item.year}</b><span>${item.score}/100</span></button>`).join('')}</div></div></article>`;
+  }
+
+  function renderDestinyExplorer(domainKey = 'marriage', focusYear = null) {
+    const host = $('#destinyExplorer');
+    if (!host || !lastDestinyReport) return;
+    const domain = lastDestinyReport.domains[domainKey] || lastDestinyReport.domains.marriage;
+    const rows = lastDestinyReport.rows.filter(row => row.year >= CURRENT_YEAR - 1).map(row => row.domains[domainKey]);
+    const top = lastDestinyReport.topYears[domainKey];
+    host.innerHTML = `
+      <div class="destiny-explorer-head"><div><span class="kicker">${domain.icon} ${domain.name.toUpperCase()}</span><h3>${domain.short}</h3></div><p>Điểm càng cao càng phù hợp để chủ động chuẩn bị. Không phải lời hứa rằng sự kiện chắc chắn xảy ra.</p></div>
+      <div class="destiny-top-grid">${top.map(item => destinyYearCard(item, domainKey, true)).join('')}</div>
+      <div id="destinyFocusedDetail" class="destiny-focused-detail"></div>
+      <div class="destiny-year-table" role="table" aria-label="Lịch ${domain.name}">
+        <div class="destiny-table-row destiny-table-head" role="row"><span>Năm</span><span>Tuổi</span><span>Điểm</span><span>Đánh giá</span><span>Hành động chính</span></div>
+        ${rows.map(item => `<button type="button" class="destiny-table-row ${destinyToneClass(item.tone)} ${Number(focusYear) === item.year ? 'focused' : ''}" data-destiny-detail="${domainKey}:${item.year}" role="row"><span><b>${item.year}</b><small>PY ${item.personalYear}</small></span><span>${item.age}</span><span><b>${item.score}</b>/100</span><span>${item.label}</span><span>${item.summary}</span></button>`).join('')}
+      </div>`;
+    $$('.destiny-domain-tab').forEach(button => button.classList.toggle('active', button.dataset.destinyDomain === domainKey));
+    if (focusYear) {
+      requestAnimationFrame(() => host.querySelector('.focused')?.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+    }
+  }
+
+  function showDestinyDetail(domainKey, year) {
+    if (!lastDestinyReport) return;
+    const row = lastDestinyReport.rows.find(item => item.year === Number(year));
+    const item = row?.domains?.[domainKey];
+    const host = $('#destinyFocusedDetail');
+    if (!item || !host) return;
+    host.innerHTML = `<article class="destiny-detail-panel ${destinyToneClass(item.tone)}"><button type="button" class="destiny-detail-close" aria-label="Đóng">×</button><div class="destiny-detail-score"><strong>${item.score}</strong><small>/100<br>độ sâu ${item.confidence}%</small></div><div><span class="kicker">${lastDestinyReport.domains[domainKey].icon} ${item.year} · ${item.age} TUỔI</span><h3>${item.headline}</h3><p>${item.summary}</p><h4>Các lớp dữ liệu đang tác động</h4><ul>${item.factors.map(text => `<li>${text}</li>`).join('')}</ul><p class="destiny-detail-caution"><strong>Nên kiểm tra:</strong> ${item.caution}</p></div></article>`;
+    host.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function renderMonthlyDecisionMatrix() {
+    if (!lastDestinyReport) return '';
+    const keys = ['love', 'career', 'startup', 'money', 'family'];
+    const months = lastDestinyReport.months.months;
+    const monthNames = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat('vi-VN', { month: 'short' }).format(new Date(lastDestinyReport.months.year, i, 1)));
+    return `<div class="monthly-decision-table"><div class="monthly-header"><span>Tháng</span>${keys.map(key => `<span>${lastDestinyReport.domains[key].icon}<small>${lastDestinyReport.domains[key].name}</small></span>`).join('')}</div>${months.map((item, index) => `<div class="monthly-row"><b>${monthNames[index]}</b>${keys.map(key => { const cell = item.domains[key]; return `<button type="button" class="monthly-score ${destinyToneClass(cell.tone)}" title="${escapeHtml(cell.action)}"><strong>${cell.score}</strong><small>PM ${cell.personalMonth}</small></button>`; }).join('')}</div>`).join('')}</div><p class="method-note">Chạm hoặc rê chuột lên từng ô để xem gợi ý hành động. Điểm tháng kết hợp nhịp tháng cá nhân với các góc hợp hành tinh đang hoạt động trong mô hình.</p>`;
+  }
+
   function renderBirth(event) {
     event.preventDefault();
     const name = $('#birthName').value.trim();
@@ -457,6 +523,17 @@
     const lifeProfile = profileForNumber(num.lifePath);
     const currentAge = ageAt(date);
     const natal = buildNatalSnapshot(dateValue, timeValue, location);
+    lastDestinyReport = Y ? Y.buildReport({
+      name,
+      dateValue,
+      forecastYear,
+      currentYear: CURRENT_YEAR,
+      num,
+      extended,
+      natal,
+      sign,
+      getPlanetLongitudes
+    }) : null;
     const careerOptions = scoreCareerOptions(num, sign, natal);
     const milestones = buildLifeMilestones(dateValue, num, extended, currentAge);
     const months = buildMonthlyForecast(dateValue, forecastYear, natal);
@@ -518,10 +595,26 @@
     const natalMoney = natal.advanced ? `Nhà 2 ${natal.second.name}; Sao Kim ở Nhà ${natal.houses.Venus}; Sao Mộc ở Nhà ${natal.houses.Jupiter}.` : 'Phần tiền bạc đang dùng số học; nhập giờ sinh để bổ sung Nhà 2.';
 
     const sourceCards = (X.sourceNotes || []).map(source => `<article><h4>${source.name}</h4><p>${source.scope}</p></article>`).join('');
+    const decisionSummary = lastDestinyReport ? [
+      destinySummaryCard('marriage', 'CỬA SỔ CAM KẾT'),
+      destinySummaryCard('career', 'BƯỚC TIẾN NGHỀ NGHIỆP'),
+      destinySummaryCard('startup', 'THỜI ĐIỂM KHỞI NGHIỆP'),
+      destinySummaryCard('changeWork', 'ĐỔI VIỆC · ĐỔI VAI TRÒ'),
+      destinySummaryCard('relocation', 'DỊCH CHUYỂN · NƠI Ở'),
+      destinySummaryCard('money', 'TÀI CHÍNH · TÍCH LŨY')
+    ].join('') : '';
+    const workProfile = lastDestinyReport?.workProfile;
+    const workProfileHtml = workProfile ? `<div class="work-profile-grid">
+      ${renderDomainCard('⚙', 'Nhịp làm việc phù hợp', workProfile.pace)}
+      ${renderDomainCard('⌘', 'Môi trường nên ưu tiên', workProfile.setting)}
+      ${renderDomainCard('♜', 'Quy mô tổ chức', workProfile.organization)}
+      ${renderDomainCard('⌂', 'Làm gần hay đi xa', workProfile.location)}
+    </div><div class="skill-cloud">${workProfile.traits.map(item => `<span>${item}</span>`).join('')}</div>` : '';
+    const destinyTabs = lastDestinyReport ? Object.entries(lastDestinyReport.domains).map(([key, domain], index) => `<button type="button" class="destiny-domain-tab ${index === 1 ? 'active' : ''}" data-destiny-domain="${key}"><span>${domain.icon}</span>${domain.name}</button>`).join('') : '';
 
     $('#birthResult').classList.remove('empty-state');
     $('#birthResult').innerHTML = `
-      <div class="result-toolbar"><span>Hồ sơ cuộc đời 3.0 · ${escapeHtml(name)}</span><button class="ghost-btn mini" type="button" onclick="window.print()">In hồ sơ</button></div>
+      <div class="result-toolbar"><span>Hồ sơ cuộc đời 6.0 · ${escapeHtml(name)}</span><button class="ghost-btn mini" type="button" onclick="window.print()">In hồ sơ</button></div>
       <div class="result-hero"><div class="big-symbol">${sign.symbol}</div><div><span class="kicker">${escapeHtml(name.toUpperCase())}</span><h2>${sign.name} · Đường đời ${num.lifePath} · Biểu đạt ${num.expression}</h2><p>Sinh ${formatDate(date)} · ${weekdayName(date)} · ${canchi.label} · ${escapeHtml(location.label)}</p></div></div>
       <section class="accuracy-panel"><div><span class="kicker">ĐỘ SÂU DỮ LIỆU</span><h3>${accuracyScore}/5 lớp đã kích hoạt</h3><p>${location.timeUnknown ? 'Giờ sinh chưa chắc chắn: không dùng Cung Mọc, 12 nhà và mốc theo nhà.' : natal.exact ? 'Đã dùng tên, ngày, giờ, nơi sinh và vị trí hành tinh tính trong trình duyệt.' : 'Đã có giờ và nơi sinh nhưng thư viện thiên văn đang ở chế độ dự phòng.'}</p></div><div class="accuracy-chips">${accuracyParts.map(item => `<span class="${item.ok ? 'ok' : 'off'}">${item.ok ? '✓' : '○'} ${item.label}</span>`).join('')}</div></section>
       <div class="metric-grid"><div class="metric"><small>TUỔI HIỆN TẠI</small><strong>${currentAge}</strong></div><div class="metric"><small>CHƯƠNG HIỆN TẠI</small><strong>${currentPeriod.number}</strong></div><div class="metric"><small>ĐỈNH CAO</small><strong>${currentPinnacle.number}</strong></div><div class="metric"><small>THỬ THÁCH</small><strong>${currentChallenge.number}</strong></div><div class="metric"><small>NĂM ${forecastYear}</small><strong>${yearNumber}</strong></div><div class="metric"><small>NGŨ HÀNH CAN</small><strong>${canchi.element}</strong></div></div>
@@ -540,13 +633,20 @@
 
       <section class="report-section"><div class="report-title"><span>07</span><div><small>TIỀN BẠC & NỀN TẢNG</small><h3>Cách tạo, giữ và sử dụng nguồn lực</h3></div></div><div class="domain-grid compact-domains">${renderDomainCard('◈', 'Mô thức tiền bạc', deep.money || lifeProfile.money)}${renderDomainCard('♜', 'Lớp bản đồ sao', natalMoney)}${renderDomainCard('⚠', 'Rủi ro cần quản trị', `${lifeProfile.shadow} Không đưa quyết định đầu tư chỉ dựa trên kết quả này.`)}${renderDomainCard('✓', 'Nguyên tắc thực tế', 'Luôn có quỹ dự phòng, giới hạn nợ, tiêu chí ra quyết định và kiểm tra dữ liệu trước cam kết lớn.')}</div></section>
 
-      <section class="report-section"><div class="report-title"><span>08</span><div><small>NĂM ${forecastYear}</small><h3>Nhịp ${yearNumber}: ${yearProfile.title}</h3></div></div><div class="forecast-banner ${statusClass}"><span>${status}</span><p>${yearAction.joy || yearProfile.summary}. Cần tránh: ${yearAction.avoid || yearProfile.caution}.</p></div><div class="quick-windows"><article><h4>Ba cửa sáng nổi bật</h4>${topMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.joy}</p>`).join('')}</article><article><h4>Ba giai đoạn cần chậm lại</h4>${cautionMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.avoid}</p>`).join('')}</article></div><div class="deep-month-grid">${months.map(renderMonthCard).join('')}</div></section>
+      <section class="report-section decision-command-center"><div class="report-title"><span>08</span><div><small>LỊCH QUYẾT ĐỊNH 18 NĂM</small><h3>Năm thuận để yêu, cam kết, đổi việc, khởi nghiệp và chuyển nơi ở</h3></div></div><p class="section-intro">Hệ thống xếp hạng từng năm bằng bốn lớp: Năm cá nhân, Đỉnh cao, Chu kỳ Giai đoạn và các góc hợp với bản đồ sao. Đây là cửa sổ để chuẩn bị, không phải lời khẳng định chắc chắn sẽ cưới, giàu, sinh con hoặc thành công.</p><div class="decision-summary-grid">${decisionSummary}</div><div class="destiny-domain-tabs">${destinyTabs}</div><div id="destinyExplorer" class="destiny-explorer"></div><div class="safety-note"><strong>Cách đọc:</strong> năm điểm cao phù hợp để chủ động tạo điều kiện; năm điểm thấp phù hợp để rà soát nền tảng, giữ dự phòng và tránh quyết định vì áp lực. Sự kiện thực tế luôn phụ thuộc vào người liên quan, hoàn cảnh, sức khỏe, pháp lý và tài chính.</div></section>
 
-      <section class="report-section"><div class="report-title"><span>09</span><div><small>TẦM NHÌN 7 NĂM</small><h3>Từ ${forecastYear - 1} đến ${forecastYear + 5}</h3></div></div><div class="forecast-grid">${fiveYears}</div></section>
+      <section class="report-section"><div class="report-title"><span>09</span><div><small>BẢN ĐỒ MÔI TRƯỜNG NGHỀ NGHIỆP</small><h3>Nên làm kiểu công việc nào, ở môi trường nào</h3></div></div>${workProfileHtml}<div class="career-window-strip"><article><small>Năm thuận phát triển nghề</small><strong>${workProfile?.careerYears.join(' · ') || '—'}</strong></article><article><small>Năm thuận thử khởi nghiệp</small><strong>${workProfile?.startupYears.join(' · ') || '—'}</strong></article><article><small>Năm thuận cân nhắc đi xa</small><strong>${workProfile?.relocationYears.join(' · ') || '—'}</strong></article></div><p class="method-note">“Nên làm ở đâu” được diễn giải theo môi trường và mô hình làm việc, không chỉ định một công ty hoặc thành phố cụ thể. Hãy đối chiếu thu nhập, chi phí sống, thị trường lao động và mạng lưới hỗ trợ.</p></section>
 
-      <section class="report-section"><div class="report-title"><span>10</span><div><small>MẬT MÃ TÊN KHAI SINH</small><h3>Động lực ẩn và bài học bổ sung</h3></div></div><div class="name-code-grid">${renderDomainCard('★', 'Đam mê ẩn', `Số nổi trội trong tên: ${extended.hiddenPassions.join(', ') || 'không có một số duy nhất'}. Đây là năng lượng thường được dùng lặp lại.`)}${renderDomainCard('○', 'Bài học còn thiếu', extended.karmicLessons.length ? `Các giá trị chữ cái chưa xuất hiện: ${extended.karmicLessons.join(', ')}.` : 'Tên có đủ các giá trị 1–9 trong bảng quy đổi.')}${renderDomainCard('↔', 'Cầu nối Đường đời – Biểu đạt', `Độ chênh ${extended.lifeExpressionBridge}: khoảng cách giữa hướng đời và cách thể hiện tài năng.`)}${renderDomainCard('♡', 'Cầu nối Linh hồn – Nhân cách', `Độ chênh ${extended.soulPersonalityBridge}: khoảng cách giữa nhu cầu bên trong và hình ảnh bên ngoài.`)}${renderDomainCard('A', 'Chữ đầu – Cornerstone', `${extended.cornerstone.letter} · số ${extended.cornerstone.number}: cách bạn thường bắt đầu việc mới.`)}${renderDomainCard('Ω', 'Chữ cuối – Capstone', `${extended.capstone.letter} · số ${extended.capstone.number}: cách bạn có xu hướng hoàn tất và rời một chu kỳ.`)}</div></section>
+      <section class="report-section"><div class="report-title"><span>10</span><div><small>KẾ HOẠCH 12 THÁNG · ${forecastYear}</small><h3>Ma trận tình cảm, công việc, khởi nghiệp, tiền bạc và gia đình</h3></div></div>${renderMonthlyDecisionMatrix()}</section>
 
-      <section class="report-section"><div class="report-title"><span>11</span><div><small>PHƯƠNG PHÁP & NGUỒN</small><h3>Nhiều lớp dữ liệu, không tuyên bố định mệnh</h3></div></div><div class="source-grid">${sourceCards}</div><p class="method-note">LinhWinx tổng hợp các hệ thống huyền học truyền thống và viết lại nội dung theo hướng tự chiêm nghiệm. Chiêm tinh và thần số học không phải phương pháp khoa học để dự đoán chắc chắn cuộc đời; các kết quả không thay thế tư vấn y tế, pháp lý, tài chính, tâm lý hoặc quyết định an toàn.</p></section>`;
+      <section class="report-section"><div class="report-title"><span>11</span><div><small>NĂM ${forecastYear}</small><h3>Nhịp ${yearNumber}: ${yearProfile.title}</h3></div></div><div class="forecast-banner ${statusClass}"><span>${status}</span><p>${yearAction.joy || yearProfile.summary}. Cần tránh: ${yearAction.avoid || yearProfile.caution}.</p></div><div class="quick-windows"><article><h4>Ba cửa sáng nổi bật</h4>${topMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.joy}</p>`).join('')}</article><article><h4>Ba giai đoạn cần chậm lại</h4>${cautionMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.avoid}</p>`).join('')}</article></div><div class="deep-month-grid">${months.map(renderMonthCard).join('')}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>12</span><div><small>TẦM NHÌN 7 NĂM</small><h3>Từ ${forecastYear - 1} đến ${forecastYear + 5}</h3></div></div><div class="forecast-grid">${fiveYears}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>13</span><div><small>MẬT MÃ TÊN KHAI SINH</small><h3>Động lực ẩn và bài học bổ sung</h3></div></div><div class="name-code-grid">${renderDomainCard('★', 'Đam mê ẩn', `Số nổi trội trong tên: ${extended.hiddenPassions.join(', ') || 'không có một số duy nhất'}. Đây là năng lượng thường được dùng lặp lại.`)}${renderDomainCard('○', 'Bài học còn thiếu', extended.karmicLessons.length ? `Các giá trị chữ cái chưa xuất hiện: ${extended.karmicLessons.join(', ')}.` : 'Tên có đủ các giá trị 1–9 trong bảng quy đổi.')}${renderDomainCard('↔', 'Cầu nối Đường đời – Biểu đạt', `Độ chênh ${extended.lifeExpressionBridge}: khoảng cách giữa hướng đời và cách thể hiện tài năng.`)}${renderDomainCard('♡', 'Cầu nối Linh hồn – Nhân cách', `Độ chênh ${extended.soulPersonalityBridge}: khoảng cách giữa nhu cầu bên trong và hình ảnh bên ngoài.`)}${renderDomainCard('A', 'Chữ đầu – Cornerstone', `${extended.cornerstone.letter} · số ${extended.cornerstone.number}: cách bạn thường bắt đầu việc mới.`)}${renderDomainCard('Ω', 'Chữ cuối – Capstone', `${extended.capstone.letter} · số ${extended.capstone.number}: cách bạn có xu hướng hoàn tất và rời một chu kỳ.`)}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>14</span><div><small>PHƯƠNG PHÁP & NGUỒN</small><h3>Nhiều lớp dữ liệu, không tuyên bố định mệnh</h3></div></div><div class="source-grid">${sourceCards}</div><p class="method-note">LinhWinx tổng hợp các hệ thống huyền học truyền thống và viết lại nội dung theo hướng tự chiêm nghiệm. Chiêm tinh và thần số học không phải phương pháp khoa học để dự đoán chắc chắn cuộc đời; các kết quả không thay thế tư vấn y tế, pháp lý, tài chính, tâm lý hoặc quyết định an toàn.</p></section>`;
+    renderDestinyExplorer('marriage');
   }
 
   function renderNumerology(event) {
@@ -733,12 +833,13 @@
 
   let faceObjectUrl = null;
   function showFacePhoto(file) {
-    if (!file.type.startsWith('image/')) return toast('Vui lòng chọn một tệp ảnh.');
-    if (file.size > 8 * 1024 * 1024) return toast('Ảnh nên nhỏ hơn 8 MB.');
+    if (!file.type.startsWith('image/')) return toast('Vui lòng chọn một tệp ảnh JPG, PNG hoặc WebP.');
+    if (file.size > 10 * 1024 * 1024) return toast('Ảnh nên nhỏ hơn 10 MB.');
     if (faceObjectUrl) URL.revokeObjectURL(faceObjectUrl);
     faceObjectUrl = URL.createObjectURL(file);
     $('#facePreview').src = faceObjectUrl;
     $('#facePreviewWrap').classList.remove('hidden');
+    window.LW_FACE_AI?.reset?.();
   }
   function clearFacePhoto() {
     if (faceObjectUrl) URL.revokeObjectURL(faceObjectUrl);
@@ -746,37 +847,122 @@
     $('#facePhoto').value = '';
     $('#facePreview').removeAttribute('src');
     $('#facePreviewWrap').classList.add('hidden');
+    window.LW_FACE_AI?.reset?.();
+  }
+
+  function selectedFaceFeatures() {
+    const ids = [
+      'faceShape', 'symmetry', 'thirds', 'foreheadWidth', 'foreheadHeight', 'browShape', 'browSpacing', 'browDensity',
+      'eyeShape', 'eyeSize', 'eyeSpacing', 'eyeTilt', 'noseWidth', 'noseLength', 'mouthWidth', 'lipFullness',
+      'mouthCorner', 'jawWidth', 'chinShape'
+    ];
+    return Object.fromEntries(ids.map(id => [id, $(`#${id}`)?.value]).filter(([, value]) => value));
+  }
+
+  function uniqueSentences(items, max = 6) {
+    const seen = new Set();
+    return items.filter(Boolean).filter(text => {
+      const key = text.trim().toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).slice(0, max);
+  }
+
+  function faceDomainCard(icon, title, items, note = '') {
+    const content = uniqueSentences(items, 7);
+    return `<article class="face-domain-card"><header><span>${icon}</span><h4>${title}</h4></header><ul>${content.map(text => `<li>${text}</li>`).join('')}</ul>${note ? `<small>${note}</small>` : ''}</article>`;
   }
 
   function renderFace(event) {
     event.preventDefault();
-    const selections = [
-      D.faceTraits.shape[$('#faceShape').value],
-      D.faceTraits.forehead[$('#forehead').value],
-      D.faceTraits.brows[$('#brows').value],
-      D.faceTraits.eyes[$('#eyes').value],
-      D.faceTraits.nose[$('#nose').value],
-      D.faceTraits.mouth[$('#mouth').value],
-      D.faceTraits.chin[$('#chin').value]
-    ];
-    const groups = {
-      upper: selections.filter(s => s.zone === 'upper' || s.zone === 'all'),
-      middle: selections.filter(s => s.zone === 'middle' || s.zone === 'all'),
-      lower: selections.filter(s => s.zone === 'lower' || s.zone === 'all')
+    const FD = window.LW_FACE_DATA;
+    if (!FD) return toast('Không tải được dữ liệu nhân tướng học.');
+    const meta = window.LW_FACE_AI?.getAnalysisMeta?.() || { mode: 'manual', engine: 'Manual confirmation' };
+    if (meta.mode === 'pending') return toast('Hãy quét ảnh hoặc mở chế độ nhập tay trước khi tạo luận giải.');
+
+    const values = selectedFaceFeatures();
+    const selected = Object.entries(values).map(([key, value]) => ({
+      key,
+      value,
+      feature: FD.featureLabels[key] || key,
+      ...(FD.traits[key]?.[value] || {})
+    })).filter(item => item.label);
+
+    const profile = loadProfile();
+    const displayName = profile.name?.trim() || 'Người xem';
+    const byKey = Object.fromEntries(selected.map(item => [item.key, item]));
+    const zones = {
+      upper: ['foreheadWidth', 'foreheadHeight', 'browShape', 'browSpacing', 'browDensity'],
+      middle: ['eyeShape', 'eyeSize', 'eyeSpacing', 'eyeTilt', 'noseWidth', 'noseLength'],
+      lower: ['mouthWidth', 'lipFullness', 'mouthCorner', 'jawWidth', 'chinShape']
     };
+    const allKeys = ['faceShape', 'symmetry', 'thirds'];
+    const entriesFor = keys => keys.map(key => byKey[key]).filter(Boolean);
+    const allEntries = selected;
+    const confidenceFor = key => {
+      const badge = document.querySelector(`[data-confidence-for="${key}"]`);
+      return badge?.textContent || (meta.mode === 'manual' ? 'Tự chọn' : '—');
+    };
+
+    const traitRows = entries => entries.map(item => `
+      <div class="face-confirmed-trait"><div><small>${item.feature}</small><strong>${item.label}</strong></div><span>${confidenceFor(item.key)}</span><p>${item.core}</p></div>`).join('');
+
     const zoneCard = (key, title, ages, theme) => {
-      const items = groups[key];
-      return `<article class="face-zone"><header><span>${ages}</span><div><small>${theme}</small><h3>${title}</h3></div></header><div class="trait-list">${items.map(item => `<div class="trait-row"><strong>${item.title}</strong><p>${item.core}</p></div>`).join('')}</div><div class="domain-grid mini-face">${renderDomainCard('♡', 'Tình cảm', items.map(i => i.love).join(' '))}${renderDomainCard('♜', 'Sự nghiệp', items.map(i => i.career).join(' '))}${renderDomainCard('✚', 'Nhịp sống', items.map(i => i.wellbeing).join(' '), 'Không phải nhận định sức khỏe y khoa.')}${renderDomainCard('⚠', 'Điểm cần quan sát', items.map(i => i.caution).join(' '))}</div></article>`;
+      const entries = [...entriesFor(allKeys), ...entriesFor(zones[key])];
+      return `<article class="face-zone deep-zone"><header><span>${ages}</span><div><small>${theme}</small><h3>${title}</h3></div></header><div class="confirmed-trait-list">${traitRows(entries)}</div><div class="zone-guidance"><p><strong>Công việc:</strong> ${uniqueSentences(entries.map(item => item.career), 4).join(' ')}</p><p><strong>Tình cảm:</strong> ${uniqueSentences(entries.map(item => item.love), 4).join(' ')}</p><p><strong>Điểm cần lưu ý:</strong> ${uniqueSentences(entries.map(item => item.caution), 4).join(' ')}</p></div></article>`;
     };
+
+    const ageTimeline = FD.ageMap.map(period => {
+      const entries = entriesFor(period.keys);
+      return `<article class="face-age-card"><header><strong>${period.ages}</strong><span>${period.region}</span></header><h4>${period.theme}</h4><p>${uniqueSentences(entries.map(item => item.core), 3).join(' ') || 'Dữ liệu vùng này được đọc cùng tổng thể khuôn mặt.'}</p><div><b>Xu hướng thuận:</b> ${uniqueSentences(entries.map(item => item.advice), 2).join(' ')}</div><div><b>Cần tránh:</b> ${uniqueSentences(entries.map(item => item.caution), 2).join(' ')}</div></article>`;
+    }).join('');
+
+    const aiSummary = meta.mode === 'ai'
+      ? `<span class="analysis-mode ai">AI Face Mesh</span><span>${escapeHtml(meta.engine)}</span><span>Chất lượng ảnh ${meta.quality?.score ?? '—'}/100</span>`
+      : '<span class="analysis-mode manual">Nhập thủ công</span><span>Người dùng tự xác nhận đặc điểm</span>';
+
+    const mainSummary = uniqueSentences([
+      byKey.faceShape?.core,
+      byKey.thirds?.core,
+      byKey.symmetry?.core,
+      byKey.eyeShape?.core,
+      byKey.noseWidth?.core,
+      byKey.jawWidth?.core
+    ], 6).join(' ');
+
+    const careerKeys = ['faceShape','thirds','foreheadWidth','browShape','eyeShape','noseWidth','noseLength','jawWidth'];
+    const moneyKeys = ['faceShape','noseWidth','noseLength','mouthWidth','jawWidth','chinShape'];
+    const loveKeys = ['faceShape','eyeShape','eyeSize','eyeTilt','lipFullness','mouthCorner','chinShape'];
+    const familyKeys = ['thirds','browDensity','eyeSize','lipFullness','jawWidth','chinShape'];
+    const cautionKeys = ['faceShape','symmetry','foreheadHeight','browSpacing','eyeSpacing','eyeTilt','mouthCorner','jawWidth'];
 
     $('#faceResult').classList.remove('empty-state');
     $('#faceResult').innerHTML = `
-      <div class="result-hero"><div class="big-symbol">◉</div><div><span class="kicker">BẢN TỰ QUAN SÁT</span><h2>Ba vùng tuổi biểu tượng</h2><p>Kết quả dựa hoàn toàn trên lựa chọn của bạn, không phân tích ảnh.</p></div></div>
-      <div class="safety-note"><strong>Giới hạn quan trọng:</strong> Nhân tướng học là truyền thống văn hóa, không có cơ sở để kết luận đạo đức, trí thông minh, bệnh tật hoặc số phận từ khuôn mặt. LinhWinx chỉ trình bày liên tưởng dân gian để tự chiêm nghiệm.</div>
-      ${zoneCard('upper', 'Thượng đình', '0–30 tuổi', 'HỌC TẬP · NỀN TẢNG · KHỞI ĐẦU')}
-      ${zoneCard('middle', 'Trung đình', '31–50 tuổi', 'CÔNG VIỆC · QUAN HỆ · NGUỒN LỰC')}
-      ${zoneCard('lower', 'Hạ đình', '51 tuổi trở đi', 'CAM KẾT · THÀNH QUẢ · HẬU VẬN')}
-      <section class="report-section"><div class="report-title"><span>✦</span><div><small>TÍCH HỢP</small><h3>Câu hỏi để tự kiểm chứng</h3></div></div><p class="lead-reading">Hãy chọn một mô tả khiến bạn thấy đúng, một mô tả khiến bạn không đồng ý và một thói quen thực tế bạn muốn thay đổi. Giá trị nằm ở phản hồi của bạn, không nằm ở việc ép bản thân khớp với khuôn mẫu.</p></section>`;
+      <div class="result-hero face-result-hero"><div class="big-symbol">◉</div><div><span class="kicker">BẢN NHÂN TƯỚNG AI · LINHWINX 4.1</span><h2>${escapeHtml(displayName)} · Bản đồ đường nét đã xác nhận</h2><p>Kết quả chỉ được tạo sau khi người dùng xác nhận các đặc điểm AI đo hoặc tự chọn.</p></div></div>
+      <div class="analysis-meta">${aiSummary}</div>
+      <div class="safety-note"><strong>Giới hạn bắt buộc:</strong> AI chỉ đo hình học khuôn mặt. Phần luận giải phía dưới là liên tưởng của nhân tướng học truyền thống, không thể xác định chắc chắn tính cách, đạo đức, bệnh tật, tai nạn, hôn nhân, con cái hay tương lai. Không dùng kết quả để đưa ra quyết định y tế, pháp lý, tài chính hoặc đánh giá người khác.</div>
+
+      <section class="report-section"><div class="report-title"><span>✦</span><div><small>TỔNG THỂ</small><h3>Tổng quan tướng diện biểu tượng</h3></div></div><p class="lead-reading">${mainSummary}</p><div class="face-feature-summary">${selected.map(item => `<span><small>${item.feature}</small><b>${item.label}</b></span>`).join('')}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>Ⅰ</span><div><small>BA GIAI ĐOẠN</small><h3>Tiền vận · Trung vận · Hậu vận</h3></div></div><div class="face-zone-stack">
+        ${zoneCard('upper', 'Thượng đình', '0–30 tuổi', 'HỌC TẬP · NỀN TẢNG · ĐỊNH HƯỚNG')}
+        ${zoneCard('middle', 'Trung đình', '31–50 tuổi', 'SỰ NGHIỆP · NGUỒN LỰC · QUAN HỆ XÃ HỘI')}
+        ${zoneCard('lower', 'Hạ đình', '51 tuổi trở đi', 'CAM KẾT · GIA ĐÌNH · THÀNH QUẢ TÍCH LŨY')}
+      </div></section>
+
+      <section class="report-section"><div class="report-title"><span>☼</span><div><small>CÁC LĨNH VỰC</small><h3>Sự nghiệp, tài chính, tình cảm và gia đình</h3></div></div><div class="face-domain-grid">
+        ${faceDomainCard('♜', 'Sự nghiệp & nghề nghiệp', entriesFor(careerKeys).map(item => item.career), 'Đây là định hướng biểu tượng, không phải kiểm tra năng lực nghề nghiệp.')}
+        ${faceDomainCard('◈', 'Tài chính & nguồn lực', entriesFor(moneyKeys).map(item => item.money), 'Không phải khuyến nghị đầu tư hoặc cam kết tài chính.')}
+        ${faceDomainCard('♡', 'Tình yêu & hôn nhân', entriesFor(loveKeys).map(item => item.love), 'Không dùng khuôn mặt để kết luận chung thủy, ly hôn hoặc thời điểm kết hôn.')}
+        ${faceDomainCard('⌂', 'Gia đình & con cái', entriesFor(familyKeys).map(item => item.family), 'Không dự đoán khả năng sinh sản, số lượng hay giới tính con.')}
+        ${faceDomainCard('⚠', 'Biến động cần tránh', entriesFor(cautionKeys).map(item => item.caution), '“Cần tránh” là lời nhắc hành vi, không phải dự báo tai họa.')}
+        ${faceDomainCard('→', 'Hướng phát triển', allEntries.map(item => item.advice), 'Hãy chọn 1–2 gợi ý phù hợp với hoàn cảnh thực tế.')}
+      </div></section>
+
+      <section class="report-section"><div class="report-title"><span>∞</span><div><small>BẢN ĐỒ TUỔI BIỂU TƯỢNG</small><h3>Các chặng đời theo vùng khuôn mặt</h3></div></div><p class="section-intro">Bản đồ tuổi dưới đây là cách phân vùng dân gian, không phải lịch sự kiện chắc chắn. Mỗi giai đoạn nên được đối chiếu với ngày sinh, hoàn cảnh sống và lựa chọn cá nhân.</p><div class="face-age-timeline">${ageTimeline}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>⌁</span><div><small>MINH BẠCH</small><h3>Cách LinhWinx tạo kết quả</h3></div></div><div class="source-grid"><article><h4>1. Nhận diện hình học</h4><p>MediaPipe xác định các điểm mốc trên khuôn mặt. LinhWinx tính tỷ lệ tương đối để gợi ý dáng mặt và đường nét.</p></article><article><h4>2. Người dùng xác nhận</h4><p>Mọi đặc điểm đều có thể sửa. Các yếu tố như ánh sáng, góc chụp, biểu cảm và tóc có thể làm AI nhận diện sai.</p></article><article><h4>3. Luật diễn giải truyền thống</h4><p>Sau khi xác nhận, ứng dụng đối chiếu các lựa chọn với kho dữ liệu nhân tướng học được viết lại theo hướng trung tính.</p></article><article><h4>4. Không chấm điểm con người</h4><p>Ứng dụng không nhận diện danh tính, giới tính, sắc tộc, tuổi, bệnh tật, đạo đức hoặc độ thông minh từ ảnh.</p></article></div></section>`;
   }
 
   function normalizeDegrees(value) { return ((value % 360) + 360) % 360; }
@@ -1047,7 +1233,7 @@
   }
 
   function fillForecastYears() {
-    $('#birthForecastYear').innerHTML = Array.from({ length: 15 }, (_, i) => CURRENT_YEAR - 5 + i).map(year => `<option value="${year}" ${year === CURRENT_YEAR ? 'selected' : ''}>${year}</option>`).join('');
+    $('#birthForecastYear').innerHTML = Array.from({ length: 26 }, (_, i) => CURRENT_YEAR - 5 + i).map(year => `<option value="${year}" ${year === CURRENT_YEAR ? 'selected' : ''}>${year}</option>`).join('');
   }
 
   function clearStoredData() {
@@ -1055,12 +1241,17 @@
     updateProfileChip({});
     ['birthName','birthDate','numName','numDate','chartDate','partnerName','partnerDate','birthLat','birthLon'].forEach(id => { const el = $(`#${id}`); if (el) el.value = ''; });
     $('#birthResult').className = 'result-card glass-card empty-state';
-    $('#birthResult').innerHTML = '<div class="empty-orb">☼</div><h3>Chờ dữ liệu ngày sinh</h3><p>Kết quả sẽ gồm bản chất, tình yêu, sự nghiệp, tiền bạc, nhịp sống, bốn giai đoạn cuộc đời và lịch các năm nổi bật.</p>';
+    $('#birthResult').innerHTML = '<div class="empty-orb">☼</div><h3>Chờ dữ liệu ngày sinh</h3><p>Kết quả sẽ gồm bản chất, các chương cuộc đời, lịch quyết định 18 năm, tình yêu, hôn nhân, sự nghiệp, khởi nghiệp, tiền bạc, nơi ở và nhịp sống.</p>';
     $('#numerologyResult').className = 'result-card glass-card empty-state';
     $('#numerologyResult').innerHTML = '<div class="empty-orb">∞</div><h3>Chưa có bản đồ số</h3><p>Kết quả sẽ có chỉ số cốt lõi, biểu đồ ngày sinh, Đỉnh cao, Thử thách, các năm và tháng cá nhân.</p>';
     if ($('#birthTimeUnknown')) $('#birthTimeUnknown').checked = false;
     if ($('#birthTime')) $('#birthTime').disabled = false;
     clearFacePhoto();
+    const faceResult = $('#faceResult');
+    if (faceResult) {
+      faceResult.className = 'result-card glass-card empty-state face-ai-result';
+      faceResult.innerHTML = '<div class="empty-orb">◉</div><h3>Chưa có bản luận giải nhân tướng</h3><p>Sau khi quét và xác nhận, kết quả sẽ gồm tổng quan tướng diện, ba giai đoạn đời người, sự nghiệp, tài chính, tình cảm – hôn nhân – gia đình, điểm thuận lợi và điều nên tránh.</p>';
+    }
     toast('Đã xóa dữ liệu lưu trên thiết bị.');
   }
 
@@ -1074,7 +1265,7 @@
     $('#birthForm').addEventListener('submit', renderBirth);
     $('#numerologyForm').addEventListener('submit', renderNumerology);
     $('#calculateCompatibility').addEventListener('click', renderCompatibility);
-    $('#drawTarot').addEventListener('click', drawTarot);
+    if (window.LW_TAROT?.init) window.LW_TAROT.init(); else $('#drawTarot')?.addEventListener('click', drawTarot);
     $('#faceForm').addEventListener('submit', renderFace);
     $('#facePhoto').addEventListener('change', event => { const [file] = event.target.files; if (file) showFacePhoto(file); });
     $('#removeFacePhoto').addEventListener('click', clearFacePhoto);
@@ -1084,6 +1275,21 @@
     $('#birthTimeUnknown').addEventListener('change', refreshBirthInputState);
     $('#clearData').addEventListener('click', clearStoredData);
     $('#printResult').addEventListener('click', () => window.print());
+    document.addEventListener('click', event => {
+      const tab = event.target.closest('[data-destiny-domain]');
+      if (tab && lastDestinyReport) {
+        renderDestinyExplorer(tab.dataset.destinyDomain, tab.dataset.destinyYear || null);
+        if (tab.dataset.destinyYear) showDestinyDetail(tab.dataset.destinyDomain, tab.dataset.destinyYear);
+        return;
+      }
+      const detail = event.target.closest('[data-destiny-detail]');
+      if (detail && lastDestinyReport) {
+        const [domainKey, year] = detail.dataset.destinyDetail.split(':');
+        showDestinyDetail(domainKey, year);
+        return;
+      }
+      if (event.target.closest('.destiny-detail-close')) $('#destinyFocusedDetail')?.replaceChildren();
+    });
 
     const today = new Date().toISOString().slice(0, 10);
     ['birthDate', 'numDate', 'chartDate', 'partnerDate'].forEach(id => { $(`#${id}`).max = today; });

@@ -1,0 +1,16 @@
+CẬP NHẬT LINHWINX 6.0 LÊN GITHUB PAGES
+
+1. Giải nén LinhWinx-6.0-Core-Update.zip.
+2. Mở repository LinhWinx trên GitHub.
+3. Chọn Add file -> Upload files.
+4. Tải toàn bộ file trong gói lên thư mục gốc.
+5. Cho phép ghi đè file cũ.
+6. Không xóa thư mục .github/workflows đang có trên repository.
+7. Commit vào nhánh main.
+8. Chờ Actions có dấu tích xanh.
+9. Mở website và bấm Ctrl + Shift + R.
+
+File mới bắt buộc: destiny-engine.js
+
+Nếu vẫn thấy bản cũ:
+F12 -> Application -> Service Workers -> Unregister -> Ctrl + Shift + R.

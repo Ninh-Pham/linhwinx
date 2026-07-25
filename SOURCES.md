@@ -1,70 +1,80 @@
-# Nguồn và phương pháp tham khảo - LinhWinx 3.0
+# Nguồn và phương pháp tham khảo — LinhWinx 6.0
 
-Ngày cập nhật: 25/07/2026
+LinhWinx không sao chép nguyên văn nội dung từ các nguồn. Dữ liệu tiếng Việt được biên soạn mới và kết hợp bằng quy tắc nội bộ. Các nguồn dưới đây được dùng để đối chiếu cấu trúc truyền thống, thuật ngữ và phương pháp.
 
-LinhWinx dùng các nguồn dưới đây để đối chiếu cấu trúc khái niệm và thuật toán. Nội dung tiếng Việt trong app được biên soạn mới, không sao chép nguyên văn các bài viết thương mại.
+## Thần số học
 
-## 1. Thần số học Pythagoras
+1. World Numerology — Pinnacle Cycles
+   - https://www.worldnumerology.com/numerology-pinnacles/
+   - Đối chiếu vai trò của Đỉnh cao như các chu kỳ dài hạn và mốc chuyển tiếp lớn.
 
-### World Numerology - Hans Decoz
+2. World Numerology — Period Cycles
+   - https://www.worldnumerology.com/numerology-period-cycles/
+   - Đối chiếu ba chương dài hạn của cuộc đời.
 
-- Pinnacle Cycles: https://www.worldnumerology.com/numerology-pinnacles/
-- Challenge Numbers: https://www.worldnumerology.com/numerology-challenges/
-- Period Cycles: https://www.worldnumerology.com/numerology-period-cycles/
-- Personal Year Forecast: https://www.worldnumerology.com/personal-numerology-forecast/
-- Transits and Essence Cycles: https://www.worldnumerology.com/numerology-articles/numerology-transits.html
+3. World Numerology — Long-Term Cycles
+   - https://www.worldnumerology.com/free-forecasts/long-term-numerology.html
+   - Đối chiếu sự khác biệt giữa Period Cycles và Pinnacle Cycles.
 
-Được dùng để đối chiếu cách tổ chức các chu kỳ dài hạn, Đỉnh cao, Thử thách, Chu kỳ Giai đoạn và nhịp Năm cá nhân.
+4. World Numerology — Personal Year Forecast
+   - https://www.worldnumerology.com/personal-numerology-forecast/
+   - Đối chiếu chu kỳ Năm cá nhân 1–9.
 
-### Numerology.com
+5. World Numerology — Challenge Numbers
+   - https://www.worldnumerology.com/numerology-challenges/
+   - Đối chiếu cách diễn giải Thử thách như chủ đề dài hạn, không phải một sự kiện đơn lẻ.
 
-- Core Numbers: https://www.numerology.com/articles/your-numerology-chart/core-numbers-numerology/
-- Life Path: https://www.numerology.com/articles/your-numerology-chart/life-path-number-meanings/
-- Expression Number: https://www.numerology.com/articles/your-numerology-chart/expression-number/
+6. Numerology chart calculator — Hans Decoz
+   - https://www.worldnumerology.com/numerology-chart-calculator/
+   - Đối chiếu nhóm chỉ số cốt lõi, cầu nối, nợ nghiệp và chu kỳ dự báo.
 
-Được dùng để đối chiếu vai trò của Đường đời, Ngày sinh, Biểu đạt, Linh hồn và Nhân cách.
+## Chiêm tinh và thiên văn
 
-### Nguồn lịch sử công khai
+1. Astrodienst / AstroWiki — Transit
+   - https://www.astro.com/astrowiki/en/Transit
+   - Đối chiếu transit như công cụ diễn giải chủ đề nổi bật theo thời gian.
 
-- Sepharial, *The Kabala of Numbers* (Internet Archive): https://archive.org/details/1911-sephariel-kabala-of-numbers
+2. Astrodienst — Predicting for Relationships
+   - https://www.astro.com/astrology/iam_article190812_e.htm
+   - Đối chiếu vai trò của Sao Kim, Mặt Trăng, Điểm Mọc, Nhà 5 và Nhà 7 trong các giai đoạn quan hệ.
 
-Chỉ dùng để tham khảo lịch sử của số học huyền bí; không dùng làm bằng chứng khoa học.
+3. Astrodienst / AstroWiki — Descendant và House Seven
+   - https://www.astro.com/astrowiki/en/Descendant
+   - https://www.astro.com/astrowiki/en/House_Seven
+   - Đối chiếu ý nghĩa biểu tượng của Điểm Lặn và Nhà 7 đối với quan hệ một-một.
 
-## 2. Chiêm tinh và bản đồ sao
+4. Astrodienst — The 10th House
+   - https://www.astro.com/astrology/in_dgtenthhouse_e.htm
+   - Đối chiếu Thiên đỉnh/Nhà 10 với sự nghiệp, vị thế và đóng góp xã hội.
 
-### Astrodienst / AstroWiki
+5. Astronomy Engine
+   - https://github.com/cosinekitty/astronomy
+   - Thư viện JavaScript tính vị trí Mặt Trời, Mặt Trăng và các hành tinh trong trình duyệt.
 
-- Birth Chart: https://www.astro.com/astrowiki/en/Birth_Chart
-- Houses: https://www.astro.com/astrowiki/en/House
-- House Five: https://www.astro.com/astrowiki/en/House_Five
-- House Seven: https://www.astro.com/astrowiki/en/House_Seven
-- House Systems: https://www.astro.com/astrowiki/en/House_System
-- Saturn Return: https://www.astro.com/astrowiki/en/Saturn_Return
-- Return Charts: https://www.astro.com/astrowiki/en/Return_Chart
-- Birth data and exact time: https://www.astro.com/cgi/ade.cgi
+## Tarot
 
-Được dùng để đối chiếu vai trò của ngày, giờ, nơi sinh; 12 nhà; chủ đề Nhà 2, 4, 5, 7, 10; và các chu kỳ trở về truyền thống.
+1. Arthur Edward Waite — The Pictorial Key to the Tarot
+   - https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot
 
-### Astronomy Engine
+2. Biddy Tarot
+   - https://biddytarot.com/tarot-card-meanings/
+   - https://biddytarot.com/blog/the-art-of-asking-powerful-questions/
 
-- GitHub: https://github.com/cosinekitty/astronomy
-- JavaScript documentation: https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md
-- Package 2.1.19: https://www.npmjs.com/package/astronomy-engine
+3. Labyrinthos
+   - https://labyrinthos.co/pages/tarot-spreads-list
+   - https://labyrinthos.co/blogs/learn-tarot-with-labyrinthos-academy/the-celtic-cross-tarot-spread-exploring-the-classic-10-card-tarot-spread
 
-Được dùng để tính vị trí địa tâm của Mặt Trời, Mặt Trăng, Sao Thủy, Sao Kim, Sao Hỏa, Sao Mộc, Sao Thổ, Thiên Vương, Hải Vương và Diêm Vương ngay trong trình duyệt.
+4. Learning the Tarot — Joan Bunning
+   - https://www.learntarot.com/
 
-### Nguồn lịch sử công khai
+## Danh sách tỉnh, thành Việt Nam
 
-- Sepharial, *Astrology: How to Make and Read Your Own Horoscope* (Project Gutenberg): https://www.gutenberg.org/ebooks/46963
+- Quyết định 19/2025/QĐ-TTg và danh mục 34 đơn vị hành chính cấp tỉnh từ ngày 01/07/2025:
+  https://xaydungchinhsach.chinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-cac-don-vi-hanh-chinh-cap-xa-moi-11925070418263625.htm
 
-Chỉ dùng để tham khảo lịch sử diễn giải bản đồ sao.
+## Giới hạn khoa học
 
-## 3. Giới hạn khoa học
+- Shawn Carlson, “A double-blind test of astrology”, Nature 318, 419–425 (1985):
+  https://www.nature.com/articles/318419a0
 
-Chiêm tinh và thần số học không có bằng chứng khoa học đủ để dự đoán chắc chắn tính cách, bệnh tật hoặc sự kiện tương lai. Vì vậy LinhWinx:
-
-- Không dùng từ ngữ khẳng định chắc chắn tai nạn, bệnh tật, tử vong hoặc mất mát.
-- Không dự đoán số con, giới tính, khả năng sinh sản hoặc thời điểm mang thai.
-- Không đưa khuyến nghị đầu tư, pháp lý hoặc y khoa.
-- Hiển thị rõ khi giờ sinh không chắc chắn hoặc thư viện thiên văn không tải được.
-- Dùng kết quả như khung tự chiêm nghiệm và chuẩn bị thực tế.
+Nghiên cứu này được dùng để đặt giới hạn trình bày: LinhWinx không tuyên bố chiêm tinh, thần số học, Tarot hay nhân tướng học có thể dự đoán chắc chắn tính cách và tương lai.

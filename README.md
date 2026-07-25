@@ -1,42 +1,86 @@
-# LinhWinx 3.0 - Bản đồ cuộc đời chuyên sâu
+# LinhWinx 6.0 — Bản hoàn thiện tổng hợp
 
-Website tĩnh chạy trực tiếp trên GitHub Pages, không cần máy chủ hoặc cơ sở dữ liệu.
+LinhWinx 6.0 là ứng dụng huyền học chạy tĩnh trên GitHub Pages hoặc trực tiếp trên máy. Toàn bộ phép tính chính và dữ liệu người dùng được xử lý trong trình duyệt.
 
-## Nâng cấp chính của phiên bản 3.0
+## Đăng nhập
 
-- Phần Hồ sơ cuộc đời nhận thêm giờ sinh, múi giờ và nơi sinh.
-- Chỉ báo độ sâu dữ liệu 5 lớp để người dùng biết kết quả đang dùng những dữ liệu nào.
-- Ba Chu kỳ Giai đoạn, bốn Đỉnh cao và bốn Thử thách.
-- Dòng thời gian cuộc đời đến 90 tuổi, kết hợp mốc chuyển chu kỳ số học và các chu kỳ chiêm tinh truyền thống.
-- Sáu nhóm nghề phù hợp được chấm điểm từ Đường đời, Biểu đạt, Trưởng thành, nguyên tố cung Mặt Trời và bản đồ sao khi có giờ sinh.
-- Phân tích riêng tình yêu, hôn nhân, gia đình, phong cách nuôi dưỡng và chủ đề con cái.
-- Không dự đoán số con, giới tính, khả năng sinh sản hoặc thời điểm mang thai.
-- Lịch 12 tháng của năm lựa chọn: cửa sáng, giai đoạn cần thận trọng, tình cảm, sự nghiệp và lớp góc hợp hành tinh.
-- Tầm nhìn 7 năm và các chỉ số tên khai sinh mở rộng.
-- Nội dung được chia thành 11 phần để đọc dễ hơn trên máy tính và điện thoại.
+- Tài khoản: `Linhwinx`
+- Mật khẩu: `LinhyeuNinh`
 
-## Cách chạy trên GitHub Pages
+Lưu ý: GitHub Pages là website tĩnh. Màn hình đăng nhập là lớp khóa giao diện ở phía trình duyệt, không tương đương hệ thống xác thực có máy chủ và cơ sở dữ liệu.
 
-1. Giải nén gói ZIP.
-2. Tải toàn bộ file bên trong lên thư mục gốc nhánh `main`.
-3. Giữ nguyên workflow GitHub Pages đang chạy trong repository.
-4. Chờ Actions có dấu tích xanh.
-5. Mở trang và bấm `Ctrl + Shift + R` một lần để bỏ cache cũ.
+## Nâng cấp quan trọng của 6.0
 
-Các file bắt buộc:
+### Hồ sơ cuộc đời và lịch quyết định 18 năm
 
-- `index.html`
-- `styles.css`
-- `data.js`
-- `insights.js`
-- `app.js`
-- `sw.js`
-- `manifest.webmanifest`
-- `.nojekyll`
-- `assets/icon.svg`
+Ứng dụng kết hợp:
 
-## Độ chính xác và giới hạn
+- Họ tên khai sinh và các chỉ số tên.
+- Ngày sinh và chu kỳ Năm/Tháng cá nhân.
+- Ba Chu kỳ Giai đoạn.
+- Bốn Đỉnh cao và các Thử thách.
+- Cung Mặt Trời, vị trí hành tinh và các góc hợp.
+- Cung Mọc, Nhà 2/4/5/7/10 khi có giờ sinh chính xác.
 
-Ngày giờ nơi sinh giúp tính vị trí hành tinh, Cung Mọc và 12 nhà. Nếu người dùng đánh dấu không biết giờ sinh, LinhWinx không dùng Cung Mọc và các nhà để tránh tạo cảm giác chính xác giả.
+Từ đó, ứng dụng chấm điểm từng năm cho 10 lĩnh vực:
 
-Các lớp chiêm tinh và thần số học là hệ thống biểu tượng, không phải phương pháp khoa học để dự đoán chắc chắn sự kiện. Các nhãn “thuận lợi” và “cần thận trọng” dùng để hỗ trợ tự chiêm nghiệm và chuẩn bị thực tế, không phải cảnh báo tai nạn, bệnh tật hoặc mất mát chắc chắn.
+1. Tình yêu.
+2. Hôn nhân và cam kết.
+3. Sự nghiệp.
+4. Khởi nghiệp.
+5. Chuyển việc.
+6. Tài chính.
+7. Chuyển nơi ở hoặc đi xa.
+8. Học tập.
+9. Gia đình.
+10. Nhịp sống và cân bằng.
+
+Mỗi năm có điểm 20–94, lý do, lớp dữ liệu đang tác động, mức độ sâu dữ liệu và hành động nên cân nhắc. Đây là cửa sổ biểu tượng để chuẩn bị, không phải cam kết sự kiện chắc chắn.
+
+### Ma trận 12 tháng
+
+Năm được chọn có ma trận riêng cho tình cảm, công việc, khởi nghiệp, tiền bạc và gia đình. Mỗi ô kết hợp Tháng cá nhân với góc hợp hành tinh trong mô hình.
+
+### Môi trường nghề nghiệp
+
+Báo cáo gợi ý:
+
+- Nhịp làm việc phù hợp.
+- Môi trường nên ưu tiên.
+- Tổ chức lớn, đội nhỏ hay mô hình lai.
+- Nên giữ nền tảng hiện tại hay thử môi trường rộng hơn.
+- Ba năm thuận để phát triển nghề, thử khởi nghiệp và cân nhắc đi xa.
+
+## Các module được giữ và kiểm tra lại
+
+- Thần số học chuyên sâu.
+- Tarot 78 lá với phân tích câu hỏi, chín kiểu trải bài và nhật ký.
+- Nhân tướng AI: tải ảnh, đo đường nét, người dùng xác nhận rồi mới luận giải.
+- Bản đồ sao Equal House, hành tinh, nhà, góc hợp và transit 12 tháng.
+- Danh sách 34 tỉnh, thành Việt Nam và nhập tọa độ thủ công.
+- PWA, bộ nhớ cục bộ, in báo cáo và phiên bản chạy máy.
+- Dấu ấn “Một sản phẩm của NinhPham”.
+
+## Cập nhật GitHub Pages
+
+1. Giải nén bộ mã.
+2. Tải toàn bộ nội dung bên trong lên thư mục gốc repository.
+3. Giữ workflow GitHub Pages đang có trong repository.
+4. Commit vào nhánh `main`.
+5. Chờ Actions có dấu tích xanh.
+6. Mở trang và bấm `Ctrl + Shift + R`.
+
+File mới bắt buộc:
+
+```text
+destiny-engine.js
+```
+
+File này phải cùng cấp với `index.html`, `app.js`, `data.js` và `styles.css`.
+
+## Quyền riêng tư và giới hạn
+
+- Hồ sơ và lịch sử được lưu bằng Local Storage trên thiết bị.
+- Ảnh khuôn mặt được xử lý trên thiết bị; mã ứng dụng không tải ảnh lên máy chủ riêng.
+- Các kết quả là diễn giải biểu tượng và tự suy ngẫm.
+- Không dùng ứng dụng để chẩn đoán sức khỏe, bảo đảm đầu tư, xác định thời điểm mang thai, số con, tai nạn hoặc quyết định pháp lý.

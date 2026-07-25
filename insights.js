@@ -189,11 +189,13 @@
   ];
 
   const sourceNotes = [
-    { name: 'World Numerology — Hans Decoz', scope: 'Đỉnh cao, Thử thách, Chu kỳ giai đoạn, Năm cá nhân và các lớp dự báo số học.' },
-    { name: 'Numerology.com', scope: 'Cấu trúc các chỉ số cốt lõi như Đường đời, Biểu đạt, Linh hồn, Nhân cách và Ngày sinh.' },
-    { name: 'Astrodienst / AstroWiki', scope: 'Ngày giờ nơi sinh, 12 nhà, chủ đề Nhà 2/5/7/10, góc hợp và các chu kỳ trở về.' },
-    { name: 'Astronomy Engine', scope: 'Tính vị trí địa tâm của Mặt Trời, Mặt Trăng và các hành tinh ngay trong trình duyệt.' },
-    { name: 'Sepharial — Astrology: How to Make and Read Your Own Horoscope', scope: 'Nguồn lịch sử công khai về cách đọc bản đồ sao; nội dung LinhWinx được viết lại, không sao chép.' }
+    { name: 'World Numerology — Hans Decoz', scope: 'Đường đời, Đỉnh cao, Thử thách, Chu kỳ Giai đoạn, Năm/Tháng cá nhân và cách phân biệt chu kỳ dài hạn với nhịp dự báo.' },
+    { name: 'Numerology.com', scope: 'Cấu trúc các chỉ số cốt lõi như Đường đời, Biểu đạt, Linh hồn, Nhân cách, Ngày sinh và Trưởng thành.' },
+    { name: 'Astrodienst / AstroWiki', scope: 'Ngày giờ nơi sinh, Cung Mọc, Nhà 2/4/5/7/10, Thiên đỉnh, Điểm Lặn và vai trò của transit trong các chủ đề đang hoạt động.' },
+    { name: 'Robert Hand / Astrodienst transit texts', scope: 'Khung đọc transit như chủ đề và giai đoạn phát triển, không coi một góc hợp là sự kiện chắc chắn.' },
+    { name: 'Astronomy Engine', scope: 'Tính vị trí địa tâm của Mặt Trời, Mặt Trăng và các hành tinh ngay trong trình duyệt để tạo lớp thiên văn cho lịch năm/tháng.' },
+    { name: 'Waite · Biddy Tarot · Labyrinthos · Joan Bunning', scope: 'Cấu trúc 78 lá, câu hỏi mở, vị trí trải bài và cách tổng hợp Tarot thành hướng hành động.' },
+    { name: 'Nature — Carlson (1985)', scope: 'Nguồn đối chiếu giới hạn khoa học: bản đồ sao và bói toán không được trình bày như công cụ dự đoán chắc chắn tính cách hay tương lai.' }
   ];
 
   window.LW_INSIGHTS = {

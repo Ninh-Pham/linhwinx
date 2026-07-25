@@ -1,52 +1,42 @@
-# LinhWinx — bản GitHub Pages không cần thư mục .github
+# LinhWinx 3.0 - Bản đồ cuộc đời chuyên sâu
 
-Đây là ứng dụng web tĩnh, không cần backend, không cần cài Node.js và không cần GitHub Actions.
-Toàn bộ dữ liệu được xử lý trực tiếp trong trình duyệt.
+Website tĩnh chạy trực tiếp trên GitHub Pages, không cần máy chủ hoặc cơ sở dữ liệu.
 
-## Cách tải lên GitHub
+## Nâng cấp chính của phiên bản 3.0
 
-1. Tạo một repository mới, ví dụ: `linhwinx`.
-2. Trong repository, chọn **Add file → Upload files**.
-3. Giải nén gói ZIP này trên máy.
-4. Mở thư mục vừa giải nén, chọn toàn bộ các file và thư mục nhìn thấy, rồi kéo vào trang Upload files của GitHub.
-5. Bấm **Commit changes**.
+- Phần Hồ sơ cuộc đời nhận thêm giờ sinh, múi giờ và nơi sinh.
+- Chỉ báo độ sâu dữ liệu 5 lớp để người dùng biết kết quả đang dùng những dữ liệu nào.
+- Ba Chu kỳ Giai đoạn, bốn Đỉnh cao và bốn Thử thách.
+- Dòng thời gian cuộc đời đến 90 tuổi, kết hợp mốc chuyển chu kỳ số học và các chu kỳ chiêm tinh truyền thống.
+- Sáu nhóm nghề phù hợp được chấm điểm từ Đường đời, Biểu đạt, Trưởng thành, nguyên tố cung Mặt Trời và bản đồ sao khi có giờ sinh.
+- Phân tích riêng tình yêu, hôn nhân, gia đình, phong cách nuôi dưỡng và chủ đề con cái.
+- Không dự đoán số con, giới tính, khả năng sinh sản hoặc thời điểm mang thai.
+- Lịch 12 tháng của năm lựa chọn: cửa sáng, giai đoạn cần thận trọng, tình cảm, sự nghiệp và lớp góc hợp hành tinh.
+- Tầm nhìn 7 năm và các chỉ số tên khai sinh mở rộng.
+- Nội dung được chia thành 11 phần để đọc dễ hơn trên máy tính và điện thoại.
 
-Các file `index.html`, `app.js`, `styles.css` phải nằm ngay ngoài cùng của repository, không được nằm trong một thư mục con khác.
+## Cách chạy trên GitHub Pages
 
-## Bật GitHub Pages
+1. Giải nén gói ZIP.
+2. Tải toàn bộ file bên trong lên thư mục gốc nhánh `main`.
+3. Giữ nguyên workflow GitHub Pages đang chạy trong repository.
+4. Chờ Actions có dấu tích xanh.
+5. Mở trang và bấm `Ctrl + Shift + R` một lần để bỏ cache cũ.
 
-1. Mở repository trên GitHub.
-2. Chọn **Settings → Pages**.
-3. Trong phần **Build and deployment**:
-   - Source: **Deploy from a branch**
-   - Branch: **main**
-   - Folder: **/(root)**
-4. Bấm **Save**.
-5. Sau khi GitHub hoàn thành triển khai, địa chỉ thường có dạng:
-   `https://TEN-TAI-KHOAN.github.io/linhwinx/`
+Các file bắt buộc:
 
-## Chạy thử trên máy
+- `index.html`
+- `styles.css`
+- `data.js`
+- `insights.js`
+- `app.js`
+- `sw.js`
+- `manifest.webmanifest`
+- `.nojekyll`
+- `assets/icon.svg`
 
-Không nên mở trực tiếp `index.html` bằng `file://`, vì Service Worker cần HTTP.
+## Độ chính xác và giới hạn
 
-Với Python:
+Ngày giờ nơi sinh giúp tính vị trí hành tinh, Cung Mọc và 12 nhà. Nếu người dùng đánh dấu không biết giờ sinh, LinhWinx không dùng Cung Mọc và các nhà để tránh tạo cảm giác chính xác giả.
 
-```bash
-python -m http.server 8080
-```
-
-Sau đó mở: `http://localhost:8080`
-
-## Các phân hệ
-
-- Xem theo ngày sinh: cung hoàng đạo, Can Chi, con giáp và ngũ hành.
-- Thần số học Pythagoras.
-- Tarot 1 lá hoặc 3 lá.
-- Nhân tướng học bằng cách tự chọn đặc điểm.
-- Bản đồ sao với chế độ trực tuyến và ngoại tuyến rút gọn.
-
-## Lưu ý
-
-- Dữ liệu hồ sơ chỉ lưu trên thiết bị bằng `localStorage`.
-- Ảnh khuôn mặt không được tải lên máy chủ và không được phân tích tự động.
-- Nội dung chỉ phục vụ giải trí và tự chiêm nghiệm.
+Các lớp chiêm tinh và thần số học là hệ thống biểu tượng, không phải phương pháp khoa học để dự đoán chắc chắn sự kiện. Các nhãn “thuận lợi” và “cần thận trọng” dùng để hỗ trợ tự chiêm nghiệm và chuẩn bị thực tế, không phải cảnh báo tai nạn, bệnh tật hoặc mất mát chắc chắn.

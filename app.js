@@ -3,147 +3,38 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const STORAGE_KEY = 'linhwinx-profile-v1';
-  const NOTICE_KEY = 'linhwinx-notice-hidden';
+  const D = window.LW_DATA;
+  const X = window.LW_INSIGHTS || {};
+  const STORAGE_KEY = 'linhwinx-profile-v3';
+  const NOTICE_KEY = 'linhwinx-notice-hidden-v3';
+  const CURRENT_YEAR = new Date().getFullYear();
 
-  const zodiacSigns = [
-    { name: 'Ma Kết', symbol: '♑', start: [12, 22], end: [1, 19], element: 'Đất', mode: 'Tiên phong', ruler: 'Sao Thổ', keywords: ['kỷ luật', 'bền bỉ', 'trách nhiệm'], reflection: 'Bạn thường tìm sự vững chắc qua cấu trúc và cam kết. Bài học gợi mở là cho phép mình nghỉ ngơi mà không cảm thấy có lỗi.' },
-    { name: 'Bảo Bình', symbol: '♒', start: [1, 20], end: [2, 18], element: 'Khí', mode: 'Kiên định', ruler: 'Sao Thiên Vương', keywords: ['độc lập', 'đổi mới', 'cộng đồng'], reflection: 'Bạn dễ nhìn thấy một cách làm khác với số đông. Hãy cân bằng lý tưởng lớn với sự hiện diện trong những mối quan hệ gần gũi.' },
-    { name: 'Song Ngư', symbol: '♓', start: [2, 19], end: [3, 20], element: 'Nước', mode: 'Linh hoạt', ruler: 'Sao Hải Vương', keywords: ['trực giác', 'cảm thông', 'tưởng tượng'], reflection: 'Bạn có xu hướng cảm nhận bầu không khí tinh tế quanh mình. Ranh giới lành mạnh giúp lòng trắc ẩn trở thành sức mạnh thay vì sự quá tải.' },
-    { name: 'Bạch Dương', symbol: '♈', start: [3, 21], end: [4, 19], element: 'Lửa', mode: 'Tiên phong', ruler: 'Sao Hỏa', keywords: ['khởi đầu', 'dũng khí', 'thẳng thắn'], reflection: 'Năng lượng của bạn thường mạnh nhất khi được bắt đầu điều mới. Một nhịp dừng ngắn trước hành động có thể biến nhiệt huyết thành hiệu quả.' },
-    { name: 'Kim Ngưu', symbol: '♉', start: [4, 20], end: [5, 20], element: 'Đất', mode: 'Kiên định', ruler: 'Sao Kim', keywords: ['ổn định', 'cảm nhận', 'kiên trì'], reflection: 'Bạn trân trọng điều có thể chạm, xây và duy trì. Sự linh hoạt đúng lúc giúp bạn bảo vệ giá trị mà không bị mắc kẹt trong thói quen.' },
-    { name: 'Song Tử', symbol: '♊', start: [5, 21], end: [6, 20], element: 'Khí', mode: 'Linh hoạt', ruler: 'Sao Thủy', keywords: ['giao tiếp', 'tò mò', 'kết nối'], reflection: 'Bạn phát triển qua câu hỏi, thông tin và trao đổi. Chọn một vài điều thật sự quan trọng sẽ giúp trí óc nhanh nhạy tạo ra chiều sâu.' },
-    { name: 'Cự Giải', symbol: '♋', start: [6, 21], end: [7, 22], element: 'Nước', mode: 'Tiên phong', ruler: 'Mặt Trăng', keywords: ['nuôi dưỡng', 'ký ức', 'an toàn'], reflection: 'Bạn thường nhận ra nhu cầu cảm xúc của người khác. Hãy dành cho mình sự chăm sóc mà bạn dễ dàng trao cho mọi người.' },
-    { name: 'Sư Tử', symbol: '♌', start: [7, 23], end: [8, 22], element: 'Lửa', mode: 'Kiên định', ruler: 'Mặt Trời', keywords: ['sáng tạo', 'ấm áp', 'biểu đạt'], reflection: 'Bạn tỏa sáng khi được sống thật với niềm vui và khả năng sáng tạo. Sự tự tin bền vững đến từ giá trị nội tại, không chỉ từ sự công nhận.' },
-    { name: 'Xử Nữ', symbol: '♍', start: [8, 23], end: [9, 22], element: 'Đất', mode: 'Linh hoạt', ruler: 'Sao Thủy', keywords: ['tinh chỉnh', 'phục vụ', 'thực tế'], reflection: 'Bạn nhìn thấy chi tiết có thể được cải thiện. Hãy nhớ rằng hoàn thành với sự tử tế đôi khi giá trị hơn việc theo đuổi sự hoàn hảo.' },
-    { name: 'Thiên Bình', symbol: '♎', start: [9, 23], end: [10, 22], element: 'Khí', mode: 'Tiên phong', ruler: 'Sao Kim', keywords: ['cân bằng', 'hợp tác', 'thẩm mỹ'], reflection: 'Bạn thường tìm điểm hài hòa giữa nhiều phía. Sự cân bằng thật sự bắt đầu khi tiếng nói của chính bạn cũng được đặt lên bàn cân.' },
-    { name: 'Bọ Cạp', symbol: '♏', start: [10, 23], end: [11, 21], element: 'Nước', mode: 'Kiên định', ruler: 'Sao Diêm Vương', keywords: ['chiều sâu', 'chuyển hóa', 'tập trung'], reflection: 'Bạn có khả năng đi sâu vào điều người khác thường né tránh. Sức mạnh tăng lên khi sự kiểm soát được thay bằng niềm tin có chọn lọc.' },
-    { name: 'Nhân Mã', symbol: '♐', start: [11, 22], end: [12, 21], element: 'Lửa', mode: 'Linh hoạt', ruler: 'Sao Mộc', keywords: ['khám phá', 'ý nghĩa', 'lạc quan'], reflection: 'Bạn được tiếp thêm năng lượng bởi chân trời mới và những câu hỏi lớn. Hãy để tự do đi cùng trách nhiệm với lời hứa đã trao.' }
-  ];
-
-  const numberMeanings = {
-    1: { title: 'Người khởi xướng', text: 'Năng lượng độc lập, chủ động và dám mở đường. Điểm cân bằng là lắng nghe, hợp tác và không biến tự lực thành cô lập.' },
-    2: { title: 'Người kết nối', text: 'Tinh tế, biết phối hợp và cảm nhận sắc thái giữa người với người. Điểm cân bằng là nói rõ nhu cầu thay vì luôn nhường phần mình.' },
-    3: { title: 'Người biểu đạt', text: 'Giàu ý tưởng, ngôn ngữ và năng lực truyền cảm hứng. Điểm cân bằng là kỷ luật để tài năng không bị phân tán.' },
-    4: { title: 'Người kiến tạo', text: 'Thực tế, có hệ thống và đáng tin cậy. Điểm cân bằng là chừa khoảng trống cho thử nghiệm và thay đổi.' },
-    5: { title: 'Người khám phá', text: 'Yêu tự do, trải nghiệm và thích nghi nhanh. Điểm cân bằng là chọn một hướng đủ lâu để kinh nghiệm trở thành năng lực.' },
-    6: { title: 'Người nuôi dưỡng', text: 'Quan tâm, trách nhiệm và hướng về sự hài hòa. Điểm cân bằng là không gánh thay điều thuộc trách nhiệm của người khác.' },
-    7: { title: 'Người tìm hiểu', text: 'Suy tư, phân tích và tìm kiếm chiều sâu. Điểm cân bằng là chia sẻ thế giới nội tâm thay vì chỉ quan sát từ xa.' },
-    8: { title: 'Người điều hành', text: 'Tổ chức, định hướng kết quả và hiểu giá trị nguồn lực. Điểm cân bằng là để thành tựu phục vụ giá trị, không trở thành thước đo duy nhất.' },
-    9: { title: 'Người nhân văn', text: 'Tầm nhìn rộng, cảm thông và khả năng khép lại chu kỳ. Điểm cân bằng là giúp đỡ có giới hạn và buông điều đã hoàn thành.' },
-    11: { title: 'Người truyền cảm hứng', text: 'Trực giác mạnh, nhạy cảm và có khả năng làm sáng một ý tưởng lớn. Điểm cân bằng là biến cảm hứng thành nhịp sống ổn định.' },
-    22: { title: 'Người xây tầm nhìn', text: 'Kết hợp lý tưởng lớn với khả năng tạo hệ thống thực tế. Điểm cân bằng là chia mục tiêu lớn thành bước nhỏ, tránh gánh quá nhiều.' },
-    33: { title: 'Người phụng sự', text: 'Năng lượng chăm sóc, chữa lành bằng sự hiện diện và trách nhiệm cộng đồng. Điểm cân bằng là tự nuôi dưỡng trước khi cho đi.' }
-  };
-
-  const tarotDeck = [
-    ['0', 'Kẻ Khờ', '✦', 'khởi đầu, tự do, niềm tin', 'Một cánh cửa mới đang mở. Hãy bước đi với sự tò mò, nhưng vẫn quan sát mặt đất dưới chân.', 'Sự bốc đồng hoặc nỗi sợ bắt đầu đang che khuất cơ hội. Hãy kiểm tra điều gì thật sự giữ bạn lại.', 'Cho phép mình thử một bước nhỏ mà chưa cần biết toàn bộ hành trình.'],
-    ['I', 'Nhà Ảo Thuật', '☿', 'ý chí, kỹ năng, hiện thực hóa', 'Bạn đang có nhiều công cụ hơn mình tưởng. Sự tập trung sẽ biến ý tưởng thành hành động có hình dạng.', 'Năng lượng bị phân tán hoặc lời nói chưa đi cùng hành động. Hãy thu gọn mục tiêu và dùng nguồn lực minh bạch.', 'Chọn một việc cụ thể và thực hiện bằng những gì đang có.'],
-    ['II', 'Nữ Tư Tế', '☾', 'trực giác, im lặng, chiều sâu', 'Không phải câu trả lời nào cũng cần được ép xuất hiện. Một khoảng lặng sẽ làm rõ điều trực giác đang nhắc.', 'Bạn có thể đang bỏ qua tín hiệu bên trong hoặc giữ quá nhiều điều không nói. Hãy phân biệt trực giác với lo âu.', 'Viết xuống cảm nhận đầu tiên trước khi phân tích.'],
-    ['III', 'Hoàng Hậu', '♀', 'nuôi dưỡng, sáng tạo, phong phú', 'Điều bạn chăm sóc đều đặn có khả năng nở hoa. Hãy ưu tiên sự đủ đầy, cơ thể và sức sáng tạo.', 'Cho đi quá mức hoặc bỏ quên nhu cầu của bản thân có thể làm cạn nguồn. Hãy tái lập nhịp nghỉ và nhận.', 'Nuôi dưỡng một ý tưởng hoặc mối quan hệ bằng hành động thiết thực.'],
-    ['IV', 'Hoàng Đế', '♜', 'cấu trúc, quyền hạn, ranh giới', 'Sự rõ ràng về vai trò và nguyên tắc sẽ tạo an toàn. Đây là lúc xây khung cho điều bạn muốn duy trì.', 'Kiểm soát quá chặt hoặc thiếu cấu trúc đều tạo căng thẳng. Hãy dùng quyền hạn với trách nhiệm.', 'Đặt một ranh giới hoặc quy trình rõ ràng.'],
-    ['V', 'Giáo Hoàng', '⚜', 'truyền thống, học hỏi, giá trị', 'Một hệ thống kiến thức hoặc người cố vấn có thể giúp bạn tiến xa hơn. Hãy xem lại giá trị cốt lõi.', 'Bạn có thể đang tuân theo khuôn mẫu không còn phù hợp hoặc chống đối chỉ để khác biệt.', 'Giữ điều có giá trị, nhưng đặt câu hỏi với phần đã lỗi thời.'],
-    ['VI', 'Những Người Yêu', '♡', 'lựa chọn, hòa hợp, cam kết', 'Một lựa chọn quan trọng cần sự đồng thuận giữa trái tim, lý trí và giá trị. Kết nối sâu bắt đầu từ sự thành thật.', 'Sự lệch giá trị hoặc né tránh quyết định đang làm mối liên hệ mất cân bằng.', 'Hỏi: lựa chọn nào khiến lời nói và hành động của mình nhất quán hơn?'],
-    ['VII', 'Cỗ Xe', '✧', 'ý chí, tiến lên, điều hướng', 'Hai lực kéo khác nhau có thể cùng hướng nếu bạn cầm dây cương vững. Tiến bộ đến từ mục tiêu rõ.', 'Vội vàng, cạnh tranh hoặc mất hướng có thể làm tiêu hao năng lượng.', 'Xác định đích đến và một tiêu chí đo tiến bộ.'],
-    ['VIII', 'Sức Mạnh', '♌', 'can đảm, dịu dàng, tự chủ', 'Sức mạnh bền nhất không cần phô trương. Kiên nhẫn và lòng trắc ẩn giúp bạn làm chủ phản ứng.', 'Sự tự nghi ngờ hoặc nén cảm xúc quá mức đang làm yếu tiếng nói bên trong.', 'Đối diện điều khó bằng giọng nói bình tĩnh nhưng rõ ràng.'],
-    ['IX', 'Ẩn Sĩ', '☄', 'chiêm nghiệm, dẫn đường, cô tĩnh', 'Lùi khỏi tiếng ồn giúp bạn nghe được điều thiết yếu. Sự cô tĩnh có chủ đích có thể trở thành ngọn đèn.', 'Cô lập, suy nghĩ vòng tròn hoặc tránh kết nối có thể làm ánh sáng nhỏ lại.', 'Dành thời gian một mình, rồi chia sẻ một kết luận với người đáng tin.'],
-    ['X', 'Bánh Xe Số Phận', '◌', 'chu kỳ, thay đổi, cơ hội', 'Chu kỳ đang chuyển. Bạn không kiểm soát mọi biến số, nhưng có thể chọn cách đáp lại.', 'Sự lặp lại một mô thức cũ hoặc chống lại thay đổi đang kéo dài cảm giác mắc kẹt.', 'Nhận diện điều đang kết thúc và chuẩn bị cho bước chuyển tiếp.'],
-    ['XI', 'Công Lý', '⚖', 'sự thật, hệ quả, cân bằng', 'Quyết định sáng rõ cần dữ kiện, trách nhiệm và sự công bằng với tất cả các bên.', 'Thiên kiến, né tránh hệ quả hoặc tiêu chuẩn kép cần được nhìn lại.', 'Tách sự kiện khỏi diễn giải trước khi kết luận.'],
-    ['XII', 'Người Treo Ngược', '♢', 'tạm dừng, góc nhìn, buông', 'Một khoảng dừng tự nguyện có thể đổi toàn bộ góc nhìn. Không hành động ngay cũng có thể là lựa chọn khôn ngoan.', 'Trì hoãn không mục đích hoặc hy sinh quá mức đang giữ bạn ở trạng thái lơ lửng.', 'Đổi câu hỏi từ “làm sao ép nó xảy ra?” sang “mình chưa nhìn thấy điều gì?”.'],
-    ['XIII', 'Chuyển Hóa', '✤', 'kết thúc, thay da, tái sinh', 'Một hình thức cũ cần khép lại để năng lượng được giải phóng. Đây là lá của chuyển đổi, không phải lời báo họa.', 'Bám giữ điều đã hết vai trò hoặc sợ mất mát đang cản quá trình đổi mới.', 'Chọn một điều nhỏ để kết thúc gọn gàng trong hôm nay.'],
-    ['XIV', 'Tiết Chế', '⚗', 'điều hòa, chữa lành, phối hợp', 'Hai yếu tố tưởng như đối lập có thể tạo thành công thức mới. Tiến chậm và đều có lợi hơn cực đoan.', 'Nhịp sống mất cân bằng hoặc cố trộn những điều chưa sẵn sàng.', 'Điều chỉnh liều lượng: bớt một thứ và thêm một thứ.'],
-    ['XV', 'Bóng Tối', '♑', 'ràng buộc, ham muốn, nhận thức', 'Hãy nhìn thẳng vào điều đang trao cho bạn khoái cảm ngắn hạn nhưng lấy đi tự do dài hạn.', 'Bạn bắt đầu thấy sợi dây có thể tháo được. Nhận thức là bước đầu của tự do.', 'Gọi tên một thói quen hoặc thỏa thuận đang làm bạn nhỏ lại.'],
-    ['XVI', 'Tòa Tháp', 'ϟ', 'đột phá, sự thật, tái cấu trúc', 'Một cấu trúc thiếu nền vững có thể bị lay chuyển. Sự thật khó chịu cũng mở đường cho nền móng chân thật hơn.', 'Bạn đang tránh một thay đổi cần thiết hoặc vừa đi qua cú sốc và cần tái ổn định.', 'Ưu tiên an toàn, sự thật và việc xây lại từng phần.'],
-    ['XVII', 'Ngôi Sao', '★', 'hy vọng, trong trẻo, định hướng', 'Sau giai đoạn nặng nề, một cảm giác trong trẻo đang trở lại. Hãy nuôi hy vọng bằng hành động nhỏ.', 'Mất niềm tin hoặc so sánh khiến ánh sáng cá nhân bị che mờ.', 'Làm một việc giúp bạn nhớ lại mình đang hướng về điều gì.'],
-    ['XVIII', 'Mặt Trăng', '☽', 'mơ, bất định, tiềm thức', 'Không gian hiện tại có nhiều lớp cảm xúc và tín hiệu chưa rõ. Hãy đi chậm, kiểm chứng và tôn trọng trực giác.', 'Sương mù bắt đầu tan hoặc nỗi sợ đang được phóng đại bởi giả định.', 'Đừng quyết định chỉ dựa trên một cảm giác chưa được kiểm chứng.'],
-    ['XIX', 'Mặt Trời', '☉', 'sáng rõ, sinh lực, niềm vui', 'Sự cởi mở và chân thành giúp mọi thứ trở nên dễ hiểu hơn. Hãy cho phép mình ghi nhận tiến bộ.', 'Niềm vui bị trì hoãn, kỳ vọng quá cao hoặc nhu cầu được công nhận đang che ánh sáng.', 'Chia sẻ một thành quả và tận hưởng nó mà không tự hạ thấp.'],
-    ['XX', 'Thức Tỉnh', '♬', 'gọi tên, đánh giá, hồi đáp', 'Bạn đang được mời nhìn lại hành trình bằng sự trung thực và lựa chọn một cách sống phù hợp hơn.', 'Tự phán xét quá mức hoặc né tiếng gọi thay đổi khiến quá khứ tiếp tục chi phối.', 'Phân biệt bài học cần giữ với cảm giác tội lỗi cần buông.'],
-    ['XXI', 'Thế Giới', '⊕', 'hoàn tất, tích hợp, mở rộng', 'Một chu kỳ đã đủ đầy để được ghi nhận. Điều bạn học được có thể trở thành nền cho chương tiếp theo.', 'Thiếu một bước khép lại hoặc cảm giác “chưa đủ” khiến thành quả chưa được tích hợp.', 'Hoàn tất, tổng kết và đánh dấu cột mốc trước khi bắt đầu điều mới.']
-  ].map(([roman, name, symbol, keywords, upright, reversed, advice], index) => ({ index, roman, name, symbol, keywords, upright, reversed, advice }));
-
-  const faceTraits = {
-    shape: {
-      oval: ['Khuôn mặt trái xoan', 'Trong cách diễn giải dân gian, đường nét cân đối thường được liên hệ với khả năng dung hòa và thích ứng. Hãy tự hỏi sự linh hoạt của bạn đang phục vụ điều gì.'],
-      round: ['Khuôn mặt tròn', 'Thường được gắn với vẻ gần gũi và nhu cầu kết nối. Góc nhìn chiêm nghiệm là cân bằng sự thân thiện với ranh giới cá nhân.'],
-      square: ['Khuôn mặt vuông', 'Thường được liên tưởng tới tính trực diện và nền tảng vững. Hãy quan sát lúc nào sự kiên định hữu ích và lúc nào cần mềm hơn.'],
-      long: ['Khuôn mặt dài', 'Trong mô tả truyền thống, dáng dài hay được gắn với chiều sâu suy nghĩ. Hãy chú ý để suy tư không biến thành quá tải.'],
-      heart: ['Khuôn mặt trái tim', 'Thường được liên hệ với sự biểu đạt, nhạy cảm và sức hút. Câu hỏi gợi mở là bạn đang bảo vệ phần mềm mại của mình ra sao.']
-    },
-    forehead: {
-      broad: ['Trán rộng, thoáng', 'Dân gian thường liên hệ với khuynh hướng nhìn rộng và thích lập kế hoạch. Hãy biến ý tưởng lớn thành bước nhỏ có thể làm ngay.'],
-      balanced: ['Trán cân đối', 'Được xem như biểu tượng của sự điều hòa giữa quan sát và hành động. Hãy xem quyết định gần đây có đủ cả dữ kiện lẫn cảm nhận chưa.'],
-      low: ['Trán thấp, gọn', 'Thường được diễn giải là thiên về phản ứng thực tế và trực tiếp. Điểm gợi mở là tạo thêm khoảng dừng trước lựa chọn quan trọng.']
-    },
-    eyes: {
-      bright: ['Ánh mắt sáng, linh hoạt', 'Hay được gắn với sự tò mò và phản ứng nhanh. Hãy chọn lọc tín hiệu để năng lượng không bị phân tán.'],
-      calm: ['Ánh mắt điềm tĩnh', 'Thường biểu tượng cho khả năng giữ nhịp và quan sát. Hãy bảo đảm sự bình tĩnh không che đi nhu cầu cần được nói ra.'],
-      deep: ['Ánh mắt sâu, trầm', 'Dân gian thường liên hệ với nội tâm mạnh và khả năng nhìn dưới bề mặt. Hãy chia sẻ vừa đủ để người khác không phải đoán.']
-    },
-    nose: {
-      straight: ['Mũi thẳng, cân đối', 'Thường được gắn với tính rõ ràng và định hướng. Câu hỏi gợi mở là mục tiêu hiện tại có phản ánh giá trị thật của bạn không.'],
-      soft: ['Đầu mũi mềm, tròn', 'Hay được liên hệ với sự ấm áp và cảm nhận đời sống. Hãy cho phép mình tận hưởng nhưng vẫn giữ nguyên tắc cần thiết.'],
-      prominent: ['Sống mũi nổi bật', 'Trong biểu tượng dân gian, nét nổi bật thường gắn với ý chí và hiện diện mạnh. Hãy dùng sự quyết đoán cùng khả năng lắng nghe.']
-    },
-    mouth: {
-      up: ['Khóe miệng hơi hướng lên', 'Thường được cảm nhận là cởi mở và mang năng lượng khích lệ. Hãy để sự tích cực đi cùng tính chân thật.'],
-      balanced: ['Khóe miệng cân bằng', 'Gợi hình ảnh tiết chế trong biểu đạt. Hãy kiểm tra xem bạn có đang giữ lại điều cần nói rõ hay không.'],
-      firm: ['Nét miệng rõ, khép chắc', 'Dân gian hay gắn với sự kín đáo và quyết tâm. Điểm cân bằng là để người đáng tin nhìn thấy phần dễ tổn thương.']
-    },
-    chin: {
-      rounded: ['Cằm tròn', 'Thường được liên hệ với sự mềm mại và thiên hướng hòa hợp. Hãy giữ sự tử tế nhưng không bỏ qua giới hạn.'],
-      defined: ['Cằm rõ nét', 'Hay được xem là biểu tượng của quyết tâm và sức bền. Hãy cân nhắc khi nào nên bền bỉ, khi nào nên đổi hướng.'],
-      pointed: ['Cằm thon, nhọn', 'Trong cách đọc truyền thống, nét thon thường gắn với tinh tế và nhạy cảm. Hãy tạo nền ổn định cho những cảm nhận nhanh.']
-    }
-  };
-
-  const planetInfo = [
-    ['Sun', 'Mặt Trời', '☉', 'bản sắc và sức sống'],
-    ['Moon', 'Mặt Trăng', '☾', 'nhu cầu cảm xúc'],
-    ['Mercury', 'Sao Thủy', '☿', 'tư duy và giao tiếp'],
-    ['Venus', 'Sao Kim', '♀', 'giá trị và cách kết nối'],
-    ['Mars', 'Sao Hỏa', '♂', 'động lực và hành động'],
-    ['Jupiter', 'Sao Mộc', '♃', 'mở rộng và niềm tin'],
-    ['Saturn', 'Sao Thổ', '♄', 'kỷ luật và bài học'],
-    ['Uranus', 'Thiên Vương', '♅', 'đổi mới và tự do'],
-    ['Neptune', 'Hải Vương', '♆', 'tưởng tượng và lý tưởng'],
-    ['Pluto', 'Diêm Vương', '♇', 'chuyển hóa sâu']
-  ];
+  if (!D) throw new Error('Không tải được dữ liệu LinhWinx.');
 
   function safeStorageGet(key) {
-    try { return localStorage.getItem(key); }
-    catch { return null; }
+    try { return localStorage.getItem(key); } catch { return null; }
   }
-
   function safeStorageSet(key, value) {
-    try { localStorage.setItem(key, value); return true; }
-    catch { return false; }
+    try { localStorage.setItem(key, value); return true; } catch { return false; }
   }
-
   function safeStorageRemove(key) {
-    try { localStorage.removeItem(key); return true; }
-    catch { return false; }
+    try { localStorage.removeItem(key); return true; } catch { return false; }
   }
-
   function loadProfile() {
-    try { return JSON.parse(safeStorageGet(STORAGE_KEY)) || {}; }
-    catch { return {}; }
+    try { return JSON.parse(safeStorageGet(STORAGE_KEY)) || {}; } catch { return {}; }
   }
-
   function saveProfile(profile) {
     safeStorageSet(STORAGE_KEY, JSON.stringify(profile));
     updateProfileChip(profile);
   }
-
   function updateProfileChip(profile = loadProfile()) {
     const name = profile.name?.trim() || 'Khách ghé thăm';
     $('#profileName').textContent = name;
     $('#profileInitial').textContent = name.charAt(0).toUpperCase();
     if (profile.date) {
-      const sign = getZodiac(new Date(`${profile.date}T12:00:00`));
+      const sign = getZodiac(profile.date);
       $('#profileMeta').textContent = `${sign.symbol} ${sign.name}`;
-    } else {
-      $('#profileMeta').textContent = 'Chưa có ngày sinh';
-    }
+    } else $('#profileMeta').textContent = 'Chưa có ngày sinh';
   }
 
   function routeTo(route) {
@@ -163,26 +54,44 @@
     node.className = 'toast';
     node.textContent = message;
     document.body.appendChild(node);
-    setTimeout(() => node.remove(), 2600);
+    setTimeout(() => node.remove(), 2800);
   }
 
   function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
   }
 
+  function parseDateParts(dateValue) {
+    const [year, month, day] = dateValue.split('-').map(Number);
+    return { year, month, day };
+  }
+
+  function dateAtNoon(dateValue) {
+    return new Date(`${dateValue}T12:00:00`);
+  }
+
   function formatDate(date) {
     return new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
   }
 
-  function getZodiac(date) {
+  function formatMonthYear(date) {
+    return new Intl.DateTimeFormat('vi-VN', { month: 'long', year: 'numeric' }).format(date);
+  }
+
+  function weekdayName(date) {
+    return new Intl.DateTimeFormat('vi-VN', { weekday: 'long' }).format(date);
+  }
+
+  function getZodiac(dateValueOrDate) {
+    const date = typeof dateValueOrDate === 'string' ? dateAtNoon(dateValueOrDate) : dateValueOrDate;
     const month = date.getMonth() + 1;
     const day = date.getDate();
-    return zodiacSigns.find(sign => {
+    return D.zodiacSigns.find(sign => {
       const [sm, sd] = sign.start;
       const [em, ed] = sign.end;
       if (sm > em) return (month === sm && day >= sd) || (month === em && day <= ed);
       return (month === sm && day >= sd) || (month === em && day <= ed) || (month > sm && month < em);
-    }) || zodiacSigns[0];
+    }) || D.zodiacSigns[0];
   }
 
   function getCanChi(year) {
@@ -198,47 +107,8 @@
   function ageAt(date) {
     const today = new Date();
     let age = today.getFullYear() - date.getFullYear();
-    const beforeBirthday = today.getMonth() < date.getMonth() || (today.getMonth() === date.getMonth() && today.getDate() < date.getDate());
-    if (beforeBirthday) age -= 1;
+    if (today.getMonth() < date.getMonth() || (today.getMonth() === date.getMonth() && today.getDate() < date.getDate())) age -= 1;
     return Math.max(0, age);
-  }
-
-  function weekdayName(date) {
-    return new Intl.DateTimeFormat('vi-VN', { weekday: 'long' }).format(date);
-  }
-
-  function renderBirth(event) {
-    event.preventDefault();
-    const name = $('#birthName').value.trim();
-    const dateValue = $('#birthDate').value;
-    if (!dateValue) return;
-    const date = new Date(`${dateValue}T12:00:00`);
-    const sign = getZodiac(date);
-    const canchi = getCanChi(date.getFullYear());
-    const displayName = name || 'Bạn';
-    saveProfile({ ...loadProfile(), name, date: dateValue, time: $('#birthTime').value });
-    $('#numName').value = name;
-    $('#numDate').value = dateValue;
-    $('#chartDate').value = dateValue;
-    $('#chartTime').value = $('#birthTime').value || '12:00';
-
-    $('#birthResult').classList.remove('empty-state');
-    $('#birthResult').innerHTML = `
-      <div class="result-hero">
-        <div class="big-symbol">${sign.symbol}</div>
-        <div><span class="kicker">${escapeHtml(displayName.toUpperCase())}</span><h2>${sign.name}</h2><p>Sinh ${formatDate(date)} · ${weekdayName(date)}</p></div>
-      </div>
-      <div class="metric-grid">
-        <div class="metric"><small>NGUYÊN TỐ</small><strong>${sign.element}</strong></div>
-        <div class="metric"><small>TÍNH CHẤT</small><strong>${sign.mode}</strong></div>
-        <div class="metric"><small>HÀNH TINH CHỦ</small><strong>${sign.ruler}</strong></div>
-        <div class="metric"><small>CAN CHI</small><strong>${canchi.label}</strong></div>
-        <div class="metric"><small>CON GIÁP</small><strong>${canchi.animal}</strong></div>
-        <div class="metric"><small>NGŨ HÀNH THIÊN CAN</small><strong>${canchi.element}</strong></div>
-      </div>
-      <div class="reading-block"><h3>Góc nhìn cốt lõi</h3><p>${sign.reflection}</p><div class="tag-row">${sign.keywords.map(k => `<span class="tag">${k}</span>`).join('')}</div></div>
-      <div class="reading-block"><h3>Điểm giao giữa hai hệ biểu tượng</h3><p>Năng lượng <strong>${sign.element}</strong> của ${sign.name} gặp biểu tượng <strong>${canchi.element}</strong> từ thiên can năm sinh. Thay vì xem đây là “định mệnh”, bạn có thể dùng cặp biểu tượng này để hỏi: điều gì trong mình cần được nuôi dưỡng, và điều gì cần được điều chỉnh?</p></div>
-      <div class="reading-block"><h3>Nhịp hiện tại</h3><p>Ở tuổi ${ageAt(date)}, một câu hỏi hữu ích là: “Điều mình đang xây hôm nay có còn phù hợp với con người mình muốn trở thành trong vài năm tới không?”</p></div>`;
   }
 
   function reduceNumber(value, keepMasters = true) {
@@ -250,11 +120,433 @@
   }
 
   function normalizeName(name) {
-    return name.replace(/Đ/g, 'D').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z]/g, '');
+    return name.replace(/Đ/g, 'D').replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z ]/g, '').replace(/\s+/g, ' ').trim();
   }
 
   function letterValue(char) {
     return ((char.charCodeAt(0) - 65) % 9) + 1;
+  }
+
+  function calculateNumerology(name, dateValue) {
+    const { year, month, day } = parseDateParts(dateValue);
+    const reducedMonth = reduceNumber(month, true);
+    const reducedDay = reduceNumber(day, true);
+    const reducedYear = reduceNumber(String(year).split('').reduce((s, n) => s + Number(n), 0), true);
+    const lifeRaw = reducedMonth + reducedDay + reducedYear;
+    const lifePath = reduceNumber(lifeRaw, true);
+    const birthday = reduceNumber(day, true);
+    const attitude = reduceNumber(month + day, true);
+    const normalizedWithSpaces = normalizeName(name);
+    const normalized = normalizedWithSpaces.replace(/\s/g, '');
+    const vowels = new Set(['A', 'E', 'I', 'O', 'U', 'Y']);
+    const expressionRaw = [...normalized].reduce((sum, c) => sum + letterValue(c), 0);
+    const soulRaw = [...normalized].filter(c => vowels.has(c)).reduce((sum, c) => sum + letterValue(c), 0);
+    const personalityRaw = [...normalized].filter(c => !vowels.has(c)).reduce((sum, c) => sum + letterValue(c), 0);
+    const expression = reduceNumber(expressionRaw, true);
+    const soul = reduceNumber(soulRaw, true);
+    const personality = reduceNumber(personalityRaw, true);
+    const maturity = reduceNumber(lifePath + expression, true);
+    const initials = normalizedWithSpaces.split(' ').filter(Boolean).map(part => part[0]);
+    const balance = reduceNumber(initials.reduce((sum, c) => sum + letterValue(c), 0), false);
+    const karmicDebts = [...new Set([lifeRaw, expressionRaw, soulRaw, personalityRaw].filter(n => [13, 14, 16, 19].includes(n)))];
+    const digits = dateValue.replace(/\D/g, '').split('').map(Number).filter(n => n !== 0);
+    const digitCounts = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [i + 1, digits.filter(d => d === i + 1).length]));
+    const missingDigits = Object.entries(digitCounts).filter(([, count]) => count === 0).map(([digit]) => Number(digit));
+    const repeatedDigits = Object.entries(digitCounts).filter(([, count]) => count >= 2).map(([digit, count]) => `${digit}×${count}`);
+    const pinnacles = calculatePinnacles(dateValue, lifePath);
+    const challenges = calculateChallenges(dateValue, lifePath);
+    return { lifePath, birthday, attitude, expression, soul, personality, maturity, balance, karmicDebts, digitCounts, missingDigits, repeatedDigits, pinnacles, challenges };
+  }
+
+  function calculatePinnacles(dateValue, lifePath) {
+    const { month, day, year } = parseDateParts(dateValue);
+    const m = reduceNumber(month, true);
+    const d = reduceNumber(day, true);
+    const y = reduceNumber(String(year).split('').reduce((s, n) => s + Number(n), 0), true);
+    const numbers = [reduceNumber(m + d, true), reduceNumber(d + y, true), 0, reduceNumber(m + y, true)];
+    numbers[2] = reduceNumber(numbers[0] + numbers[1], true);
+    const firstEnd = 36 - reduceNumber(lifePath, false);
+    return [
+      { index: 1, number: numbers[0], startAge: 0, endAge: firstEnd },
+      { index: 2, number: numbers[1], startAge: firstEnd + 1, endAge: firstEnd + 9 },
+      { index: 3, number: numbers[2], startAge: firstEnd + 10, endAge: firstEnd + 18 },
+      { index: 4, number: numbers[3], startAge: firstEnd + 19, endAge: null }
+    ];
+  }
+
+  function calculateChallenges(dateValue, lifePath) {
+    const { month, day, year } = parseDateParts(dateValue);
+    const m = reduceNumber(month, false);
+    const d = reduceNumber(day, false);
+    const y = reduceNumber(String(year).split('').reduce((s, n) => s + Number(n), 0), false);
+    const numbers = [Math.abs(m - d), Math.abs(d - y), 0, Math.abs(m - y)].map(n => reduceNumber(n, false));
+    numbers[2] = reduceNumber(Math.abs(numbers[0] - numbers[1]), false);
+    const firstEnd = 36 - reduceNumber(lifePath, false);
+    return [
+      { index: 1, number: numbers[0], startAge: 0, endAge: firstEnd },
+      { index: 2, number: numbers[1], startAge: firstEnd + 1, endAge: firstEnd + 9 },
+      { index: 3, number: numbers[2], startAge: 0, endAge: null, main: true },
+      { index: 4, number: numbers[3], startAge: firstEnd + 19, endAge: null }
+    ];
+  }
+
+  function personalYearNumber(dateValue, year) {
+    const { month, day } = parseDateParts(dateValue);
+    const universal = String(year).split('').reduce((s, n) => s + Number(n), 0);
+    return reduceNumber(month + day + universal, false);
+  }
+
+  function personalMonthNumber(dateValue, year, month) {
+    return reduceNumber(personalYearNumber(dateValue, year) + month, false);
+  }
+
+  function statusLabel(tone) {
+    if (tone === 'opportunity') return ['Thuận lợi để chủ động', 'status-opportunity'];
+    if (tone === 'caution') return ['Cần thận trọng', 'status-caution'];
+    return ['Cần giữ cân bằng', 'status-balanced'];
+  }
+
+  function profileForNumber(number) {
+    return D.numberProfiles[number] || D.numberProfiles[reduceNumber(number, false)] || D.numberProfiles[1];
+  }
+
+  function renderDomainCard(icon, title, body, note = '') {
+    return `<article class="domain-card"><span>${icon}</span><div><h4>${title}</h4><p>${body}</p>${note ? `<small>${note}</small>` : ''}</div></article>`;
+  }
+
+  function calculateExtendedNumerology(name, dateValue, base) {
+    const normalized = normalizeName(name).replace(/\s/g, '');
+    const values = [...normalized].map(letterValue);
+    const counts = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [i + 1, values.filter(v => v === i + 1).length]));
+    const maxCount = Math.max(...Object.values(counts), 0);
+    const hiddenPassions = Object.entries(counts).filter(([, count]) => count === maxCount && count > 0).map(([n]) => Number(n));
+    const karmicLessons = Object.entries(counts).filter(([, count]) => count === 0).map(([n]) => Number(n));
+    const represented = Object.values(counts).filter(Boolean).length;
+    const firstLetter = normalized[0] || 'A';
+    const lastLetter = normalized.at(-1) || firstLetter;
+    const vowel = [...normalized].find(c => 'AEIOUY'.includes(c)) || firstLetter;
+    const { month, day, year } = parseDateParts(dateValue);
+    const firstEnd = base.pinnacles[0].endAge;
+    const secondEnd = firstEnd + 27;
+    const periods = [
+      { index: 1, number: reduceNumber(month, true), startAge: 0, endAge: firstEnd, label: 'Thời kỳ hình thành' },
+      { index: 2, number: reduceNumber(day, true), startAge: firstEnd + 1, endAge: secondEnd, label: 'Thời kỳ tạo dựng' },
+      { index: 3, number: reduceNumber(String(year).split('').reduce((a, b) => a + Number(b), 0), true), startAge: secondEnd + 1, endAge: null, label: 'Thời kỳ kết tinh' }
+    ];
+    return {
+      hiddenPassions,
+      karmicLessons,
+      subconsciousSelf: represented,
+      cornerstone: { letter: firstLetter, number: letterValue(firstLetter) },
+      capstone: { letter: lastLetter, number: letterValue(lastLetter) },
+      firstVowel: { letter: vowel, number: letterValue(vowel) },
+      lifeExpressionBridge: Math.abs(reduceNumber(base.lifePath, false) - reduceNumber(base.expression, false)),
+      soulPersonalityBridge: Math.abs(reduceNumber(base.soul, false) - reduceNumber(base.personality, false)),
+      periods
+    };
+  }
+
+  function resolveBirthLocation() {
+    const city = $('#birthCity');
+    let latitude;
+    let longitude;
+    if (city.value === 'manual') {
+      latitude = Number($('#birthLat').value);
+      longitude = Number($('#birthLon').value);
+    } else {
+      [latitude, longitude] = city.value.split(',').map(Number);
+    }
+    return {
+      latitude,
+      longitude,
+      label: city.options[city.selectedIndex]?.textContent || 'Tọa độ đã chọn',
+      timezone: Number($('#birthTimezone').value),
+      timeUnknown: $('#birthTimeUnknown').checked
+    };
+  }
+
+  function buildNatalSnapshot(dateValue, timeValue, location) {
+    const safeTime = location.timeUnknown ? '12:00' : (timeValue || '12:00');
+    const utcDate = utcDateFromInputs(dateValue, safeTime, location.timezone);
+    const { positions, exact } = getPlanetLongitudes(utcDate);
+    if (location.timeUnknown || !Number.isFinite(location.latitude) || !Number.isFinite(location.longitude)) {
+      return { positions, exact, advanced: false, utcDate, ascendant: null, houses: null, aspects: [], sun: signFromLongitude(positions.Sun), moon: signFromLongitude(positions.Moon) };
+    }
+    const ascendant = approximateAscendant(utcDate, location.latitude, location.longitude);
+    const houses = Object.fromEntries(Object.entries(positions).map(([key, lon]) => [key, houseFromLongitude(lon, ascendant)]));
+    return {
+      positions,
+      exact,
+      advanced: true,
+      utcDate,
+      ascendant,
+      houses,
+      aspects: findAspects(positions),
+      sun: signFromLongitude(positions.Sun),
+      moon: signFromLongitude(positions.Moon),
+      asc: signFromLongitude(ascendant),
+      venus: signFromLongitude(positions.Venus),
+      mars: signFromLongitude(positions.Mars),
+      second: signFromLongitude(ascendant + 30),
+      fourth: signFromLongitude(ascendant + 90),
+      fifth: signFromLongitude(ascendant + 120),
+      seventh: signFromLongitude(ascendant + 180),
+      tenth: signFromLongitude(ascendant + 270)
+    };
+  }
+
+  function scoreCareerOptions(num, sign, natal) {
+    const catalog = X.careerCatalog || [];
+    return catalog.map(item => {
+      let score = 20;
+      const reasons = [];
+      if (item.numbers.includes(num.lifePath)) { score += 28; reasons.push(`Đường đời ${num.lifePath}`); }
+      if (item.numbers.includes(num.expression)) { score += 20; reasons.push(`Biểu đạt ${num.expression}`); }
+      if (item.numbers.includes(num.maturity)) { score += 10; reasons.push(`Trưởng thành ${num.maturity}`); }
+      if (item.elements.includes(sign.element)) { score += 12; reasons.push(`nguyên tố ${sign.element}`); }
+      if (natal?.advanced) {
+        const careerHouses = [natal.houses.Sun, natal.houses.Jupiter, natal.houses.Saturn, natal.houses.Mars];
+        const houseHits = careerHouses.filter(house => item.houses.includes(house)).length;
+        if (houseHits) { score += houseHits * 6; reasons.push(`${houseHits} điểm hành tinh–nhà phù hợp`); }
+        if (item.elements.includes(natal.tenth.profile?.element)) { score += 10; reasons.push(`Nhà 10 ${natal.tenth.name}`); }
+      }
+      return { ...item, score: Math.min(98, score), reasons };
+    }).sort((a, b) => b.score - a.score);
+  }
+
+  function yearTheme(number) {
+    return X.personalYearActions?.[number] || X.personalYearActions?.[reduceNumber(number, false)] || {};
+  }
+
+  function buildLifeMilestones(dateValue, num, extended, currentAge) {
+    const birthYear = parseDateParts(dateValue).year;
+    const byAge = new Map();
+    const add = (age, item) => {
+      if (age < 0 || age > 90) return;
+      const key = Math.round(age);
+      if (!byAge.has(key)) byAge.set(key, []);
+      byAge.get(key).push(item);
+    };
+
+    num.pinnacles.slice(1).forEach((phase, index) => add(phase.startAge, {
+      weight: 5,
+      tone: 'transition',
+      title: `Chuyển sang Đỉnh cao ${phase.index} · số ${phase.number}`,
+      text: `${profileForNumber(phase.number).core} Đây là mốc đổi chương dài hạn trong hệ Đỉnh cao.`,
+      domain: 'đổi chương'
+    }));
+    extended.periods.slice(1).forEach(period => add(period.startAge, {
+      weight: 5,
+      tone: 'transition',
+      title: `${period.label} · chu kỳ ${period.number}`,
+      text: `Trọng tâm chuyển sang ${X.periodNames?.[period.number] || profileForNumber(period.number).title.toLowerCase()}.`,
+      domain: 'giai đoạn đời'
+    }));
+    (X.lifeCycleMilestones || []).forEach(item => add(item.age, { ...item, weight: 4, tone: item.domain === 'thay đổi' || item.domain === 'trách nhiệm' ? 'caution' : 'opportunity', title: item.label }));
+
+    for (let age = 18; age <= 84; age += 1) {
+      const year = birthYear + age;
+      const n = personalYearNumber(dateValue, year);
+      if (![1, 5, 6, 8, 9].includes(n)) continue;
+      const theme = yearTheme(n);
+      const map = {
+        1: ['Mở chu kỳ mới', 'opportunity', 3],
+        5: ['Năm thay đổi mạnh', 'transition', 3],
+        6: ['Năm tình cảm & gia đình', 'opportunity', 2],
+        8: ['Năm sự nghiệp & tài chính', 'opportunity', 3],
+        9: ['Năm hoàn tất & buông cũ', 'caution', 2]
+      };
+      const [title, tone, weight] = map[n];
+      add(age, { weight, tone, title: `${title} · nhịp ${n}`, text: `${theme.joy}. Cần tránh: ${theme.avoid}.`, domain: n === 6 ? 'tình cảm' : n === 8 ? 'sự nghiệp' : n === 9 ? 'kết thúc' : 'thay đổi' });
+    }
+
+    const rows = [...byAge.entries()].map(([age, items]) => ({
+      age,
+      year: birthYear + age,
+      items: items.sort((a, b) => b.weight - a.weight),
+      score: items.reduce((sum, item) => sum + item.weight, 0),
+      relation: age < currentAge ? 'past' : age === currentAge ? 'current' : 'future'
+    }));
+    const selected = rows.filter(row => row.score >= 4 || Math.abs(row.age - currentAge) <= 8);
+    return selected.slice(0, 40);
+  }
+
+  function bestTransitForMonth(natal, year, month) {
+    if (!natal?.positions) return null;
+    const date = new Date(Date.UTC(year, month - 1, 15, 12));
+    const { positions, exact } = getPlanetLongitudes(date);
+    const natalPoints = { Sun: natal.positions.Sun, Moon: natal.positions.Moon, Venus: natal.positions.Venus, Mars: natal.positions.Mars };
+    if (natal.advanced) natalPoints.Asc = natal.ascendant;
+    const candidates = [];
+    ['Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus'].forEach(tp => {
+      Object.entries(natalPoints).forEach(([np, natalLon]) => {
+        const distance = angularDistance(positions[tp], natalLon);
+        D.aspectTypes.forEach(type => {
+          const orb = Math.abs(distance - type.angle);
+          if (orb <= Math.min(type.orb, 5.5)) candidates.push({ tp, np, type, orb });
+        });
+      });
+    });
+    candidates.sort((a, b) => a.orb - b.orb);
+    return { event: candidates[0] || null, exact, date };
+  }
+
+  function buildMonthlyForecast(dateValue, forecastYear, natal) {
+    const baseScores = { 1: 2, 2: 1, 3: 3, 4: -1, 5: 2, 6: 2, 7: -1, 8: 3, 9: 0 };
+    return Array.from({ length: 12 }, (_, index) => {
+      const month = index + 1;
+      const n = personalMonthNumber(dateValue, forecastYear, month);
+      const action = yearTheme(n);
+      const transit = bestTransitForMonth(natal, forecastYear, month);
+      let score = baseScores[n] || 0;
+      let transitText = 'Không có góc hợp nổi bật trong mô hình rút gọn.';
+      let transitTitle = 'Nhịp nền';
+      if (transit?.event) {
+        const e = transit.event;
+        const target = e.np === 'Asc' ? 'Điểm Mọc' : D.planetInfo[e.np].vi;
+        transitTitle = `${D.planetInfo[e.tp].vi} ${e.type.glyph} ${target}`;
+        const theme = X.transitThemes?.[e.tp];
+        transitText = e.type.tone === 'challenge' ? theme?.caution : theme?.opportunity;
+        if (e.type.tone === 'support') score += ['Venus', 'Jupiter'].includes(e.tp) ? 2 : 1;
+        if (e.type.tone === 'challenge') score -= e.tp === 'Saturn' || e.tp === 'Uranus' ? 2 : 1;
+        if (e.type.name === 'Đồng vị') score += ['Venus', 'Jupiter'].includes(e.tp) ? 2 : e.tp === 'Saturn' ? -1 : 0;
+      }
+      const tone = score >= 3 ? 'opportunity' : score <= -1 ? 'caution' : 'balanced';
+      const profile = D.personalYearProfiles[n];
+      return {
+        month,
+        label: new Intl.DateTimeFormat('vi-VN', { month: 'long' }).format(new Date(forecastYear, index, 1)),
+        number: n,
+        score,
+        tone,
+        title: profile.title,
+        joy: action.joy || profile.summary,
+        avoid: action.avoid || profile.caution,
+        love: action.love || profile.love,
+        career: action.career || profile.career,
+        family: action.family || profile.wellbeing,
+        transitTitle,
+        transitText,
+        exact: transit?.exact
+      };
+    });
+  }
+
+  function renderMonthCard(item) {
+    const [label, cls] = statusLabel(item.tone);
+    return `<article class="deep-month-card ${cls}"><header><span>Tháng ${item.month}</span><b class="status-pill ${cls}">${label}</b></header><div class="month-number">${item.number}</div><h4>${item.title}</h4><p><strong>Cửa sáng:</strong> ${item.joy}</p><p><strong>Cần tránh:</strong> ${item.avoid}</p><small>${item.transitTitle}: ${item.transitText || 'nhịp biểu tượng bổ sung'}.</small></article>`;
+  }
+
+  function renderBirth(event) {
+    event.preventDefault();
+    const name = $('#birthName').value.trim();
+    const dateValue = $('#birthDate').value;
+    const timeValue = $('#birthTime').value || '12:00';
+    const forecastYear = Number($('#birthForecastYear').value) || CURRENT_YEAR;
+    if (!name || !dateValue) return;
+    const date = dateAtNoon(dateValue);
+    if (date > new Date()) return toast('Ngày sinh không thể ở tương lai.');
+
+    const location = resolveBirthLocation();
+    if (!Number.isFinite(location.latitude) || !Number.isFinite(location.longitude)) return toast('Tọa độ nơi sinh chưa hợp lệ.');
+    const sign = getZodiac(date);
+    const canchi = getCanChi(date.getFullYear());
+    const num = calculateNumerology(name, dateValue);
+    const extended = calculateExtendedNumerology(name, dateValue, num);
+    const deep = X.numberDeep?.[num.lifePath] || X.numberDeep?.[reduceNumber(num.lifePath, false)] || {};
+    const lifeProfile = profileForNumber(num.lifePath);
+    const currentAge = ageAt(date);
+    const natal = buildNatalSnapshot(dateValue, timeValue, location);
+    const careerOptions = scoreCareerOptions(num, sign, natal);
+    const milestones = buildLifeMilestones(dateValue, num, extended, currentAge);
+    const months = buildMonthlyForecast(dateValue, forecastYear, natal);
+    const topMonths = [...months].sort((a, b) => b.score - a.score).slice(0, 3);
+    const cautionMonths = [...months].sort((a, b) => a.score - b.score).slice(0, 3);
+    const yearNumber = personalYearNumber(dateValue, forecastYear);
+    const yearProfile = D.personalYearProfiles[yearNumber];
+    const yearAction = yearTheme(yearNumber);
+    const [status, statusClass] = statusLabel(yearProfile.tone);
+    const currentPinnacle = num.pinnacles.find(p => currentAge >= p.startAge && (p.endAge === null || currentAge <= p.endAge)) || num.pinnacles[3];
+    const currentChallenge = num.challenges.find(c => !c.main && currentAge >= c.startAge && (c.endAge === null || currentAge <= c.endAge)) || num.challenges[3];
+    const currentPeriod = extended.periods.find(p => currentAge >= p.startAge && (p.endAge === null || currentAge <= p.endAge)) || extended.periods[2];
+
+    saveProfile({ ...loadProfile(), name, date: dateValue, time: timeValue, timezone: location.timezone, city: $('#birthCity').value, latitude: location.latitude, longitude: location.longitude, timeUnknown: location.timeUnknown });
+    syncForms({ name, date: dateValue, time: timeValue, timezone: location.timezone, city: $('#birthCity').value, latitude: location.latitude, longitude: location.longitude, timeUnknown: location.timeUnknown });
+
+    const accuracyParts = [
+      { ok: true, label: 'Tên khai sinh' },
+      { ok: true, label: 'Ngày sinh' },
+      { ok: !location.timeUnknown, label: 'Giờ sinh chính xác' },
+      { ok: Number.isFinite(location.latitude) && Number.isFinite(location.longitude), label: 'Nơi sinh' },
+      { ok: natal.exact, label: 'Dữ liệu thiên văn' }
+    ];
+    const accuracyScore = accuracyParts.filter(item => item.ok).length;
+
+    const periodCards = extended.periods.map(period => {
+      const p = profileForNumber(period.number);
+      const deepPeriod = X.numberDeep?.[period.number] || X.numberDeep?.[reduceNumber(period.number, false)] || {};
+      const range = period.endAge === null ? `Từ ${period.startAge} tuổi` : `${period.startAge}–${period.endAge} tuổi`;
+      return `<article class="life-chapter ${currentPeriod.index === period.index ? 'current' : ''}"><header><span>${period.label}</span><b>${range}</b></header><div class="phase-number">${period.number}</div><h4>${X.periodNames?.[period.number] || p.title}</h4><p>${p.core}</p><ul><li><b>Sự nghiệp:</b> ${p.career}</li><li><b>Tình cảm:</b> ${deepPeriod.love || p.love}</li><li><b>Bài học:</b> ${deepPeriod.shadow || p.shadow}</li></ul></article>`;
+    }).join('');
+
+    const phaseCards = num.pinnacles.map((phase, idx) => {
+      const profile = profileForNumber(phase.number);
+      const challenge = idx === 2 ? num.challenges[2] : num.challenges[Math.min(idx, 3)];
+      const ageRange = phase.endAge === null ? `Từ ${phase.startAge} tuổi trở đi` : `${phase.startAge}–${phase.endAge} tuổi`;
+      return `<article class="phase-card ${currentPinnacle.index === phase.index ? 'current' : ''}"><header><span>Đỉnh cao ${phase.index}</span><b>${ageRange}</b></header><div class="phase-number">${phase.number}</div><h4>${profile.title}</h4><p>${profile.core}</p><ul><li><strong>Tình yêu:</strong> ${profile.love}</li><li><strong>Sự nghiệp:</strong> ${profile.career}</li><li><strong>Tiền bạc:</strong> ${profile.money}</li></ul><div class="challenge-note"><strong>Thử thách ${challenge.number}:</strong> ${D.challengeProfiles[challenge.number]}</div></article>`;
+    }).join('');
+
+    const milestoneCards = milestones.map(row => {
+      const strongest = row.items[0];
+      const cls = strongest.tone === 'opportunity' ? 'status-opportunity' : strongest.tone === 'caution' ? 'status-caution' : 'status-balanced';
+      return `<article class="milestone-card ${row.relation}"><header><div><strong>${row.year}</strong><small>${row.age} tuổi</small></div><span class="status-pill ${cls}">${strongest.domain}</span></header>${row.items.slice(0, 3).map(item => `<div class="milestone-event"><h4>${item.title}</h4><p>${item.text}</p></div>`).join('')}</article>`;
+    }).join('');
+
+    const careerCards = careerOptions.slice(0, 6).map((item, index) => `<article class="career-card"><header><span>#${index + 1}</span><b>${item.score}% phù hợp biểu tượng</b></header><h4>${item.title}</h4><p>${item.description}</p><div class="role-tags">${item.roles.map(role => `<span>${role}</span>`).join('')}</div><small><strong>Cơ sở:</strong> ${item.reasons.join(', ') || 'tổng hợp hồ sơ'}. <strong>Cần lưu ý:</strong> ${item.caution}</small></article>`).join('');
+
+    const fiveYears = Array.from({ length: 7 }, (_, i) => forecastYear - 1 + i).map(year => {
+      const n = personalYearNumber(dateValue, year);
+      const profile = D.personalYearProfiles[n];
+      const action = yearTheme(n);
+      const [label, cls] = statusLabel(profile.tone);
+      return `<article class="forecast-year ${year === forecastYear ? 'selected' : ''}"><header><b>${year}</b><span class="status-pill ${cls}">${label}</span></header><div>${n}</div><h4>${profile.title}</h4><p>${action.joy || profile.summary}</p><small>Cần tránh: ${action.avoid || profile.caution}</small></article>`;
+    }).join('');
+
+    const natalLove = natal.advanced ? `Sao Kim ở ${natal.venus.name}, Nhà ${natal.houses.Venus}; Nhà 7 mang sắc thái ${natal.seventh.name}.` : 'Chưa dùng Cung Mọc và Nhà 7 vì giờ sinh chưa được xác nhận.';
+    const natalFamily = natal.advanced ? `Nhà 4 ${natal.fourth.name} mô tả gốc rễ; Nhà 5 ${natal.fifth.name} mô tả sáng tạo, niềm vui và chủ đề con cái trong truyền thống chiêm tinh.` : 'Nhập giờ sinh chính xác để bổ sung Nhà 4 và Nhà 5.';
+    const natalCareer = natal.advanced ? `Nhà 10 ${natal.tenth.name}; Sao Mộc ở Nhà ${natal.houses.Jupiter}; Sao Thổ ở Nhà ${natal.houses.Saturn}.` : 'Phần nghề nghiệp đang dùng số học và cung Mặt Trời; chưa dùng Nhà 10.';
+    const natalMoney = natal.advanced ? `Nhà 2 ${natal.second.name}; Sao Kim ở Nhà ${natal.houses.Venus}; Sao Mộc ở Nhà ${natal.houses.Jupiter}.` : 'Phần tiền bạc đang dùng số học; nhập giờ sinh để bổ sung Nhà 2.';
+
+    const sourceCards = (X.sourceNotes || []).map(source => `<article><h4>${source.name}</h4><p>${source.scope}</p></article>`).join('');
+
+    $('#birthResult').classList.remove('empty-state');
+    $('#birthResult').innerHTML = `
+      <div class="result-toolbar"><span>Hồ sơ cuộc đời 3.0 · ${escapeHtml(name)}</span><button class="ghost-btn mini" type="button" onclick="window.print()">In hồ sơ</button></div>
+      <div class="result-hero"><div class="big-symbol">${sign.symbol}</div><div><span class="kicker">${escapeHtml(name.toUpperCase())}</span><h2>${sign.name} · Đường đời ${num.lifePath} · Biểu đạt ${num.expression}</h2><p>Sinh ${formatDate(date)} · ${weekdayName(date)} · ${canchi.label} · ${escapeHtml(location.label)}</p></div></div>
+      <section class="accuracy-panel"><div><span class="kicker">ĐỘ SÂU DỮ LIỆU</span><h3>${accuracyScore}/5 lớp đã kích hoạt</h3><p>${location.timeUnknown ? 'Giờ sinh chưa chắc chắn: không dùng Cung Mọc, 12 nhà và mốc theo nhà.' : natal.exact ? 'Đã dùng tên, ngày, giờ, nơi sinh và vị trí hành tinh tính trong trình duyệt.' : 'Đã có giờ và nơi sinh nhưng thư viện thiên văn đang ở chế độ dự phòng.'}</p></div><div class="accuracy-chips">${accuracyParts.map(item => `<span class="${item.ok ? 'ok' : 'off'}">${item.ok ? '✓' : '○'} ${item.label}</span>`).join('')}</div></section>
+      <div class="metric-grid"><div class="metric"><small>TUỔI HIỆN TẠI</small><strong>${currentAge}</strong></div><div class="metric"><small>CHƯƠNG HIỆN TẠI</small><strong>${currentPeriod.number}</strong></div><div class="metric"><small>ĐỈNH CAO</small><strong>${currentPinnacle.number}</strong></div><div class="metric"><small>THỬ THÁCH</small><strong>${currentChallenge.number}</strong></div><div class="metric"><small>NĂM ${forecastYear}</small><strong>${yearNumber}</strong></div><div class="metric"><small>NGŨ HÀNH CAN</small><strong>${canchi.element}</strong></div></div>
+
+      <section class="report-section"><div class="report-title"><span>01</span><div><small>TỔNG QUAN TOÀN ĐỜI</small><h3>Sứ mệnh, nguồn lực và mô thức cần vượt qua</h3></div></div><p class="lead-reading">${sign.core} Trục Đường đời ${num.lifePath} nhấn mạnh: <strong>${deep.mission || lifeProfile.core}</strong></p><div class="domain-grid">${renderDomainCard('✦', 'Năng lực nổi bật', (deep.gifts || sign.keywords).join(', '))}${renderDomainCard('↗', 'Kiểu bước ngoặt', deep.turning || sign.turning)}${renderDomainCard('◐', 'Điểm dễ vướng', `${deep.shadow || lifeProfile.shadow} ${sign.shadow}`)}${renderDomainCard('⌁', 'Chỉ dẫn phát triển', `${lifeProfile.advice} Hãy dùng các mốc như câu hỏi chuẩn bị, không như định mệnh.`)}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>02</span><div><small>BA CHƯƠNG LỚN</small><h3>Thời kỳ hình thành, tạo dựng và kết tinh</h3></div></div><div class="life-chapter-grid">${periodCards}</div><p class="method-note">Ba Chu kỳ Giai đoạn lấy tháng, ngày và năm sinh làm ba chủ đề dài hạn; tuổi chuyển được trình bày theo phương pháp đang dùng nhất quán trong LinhWinx.</p></section>
+
+      <section class="report-section"><div class="report-title"><span>03</span><div><small>BỐN ĐỈNH CAO & THỬ THÁCH</small><h3>Các chương phát triển chi tiết hơn</h3></div></div><div class="phase-grid">${phaseCards}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>04</span><div><small>MỐC ĐÁNG NHỚ</small><h3>Dòng thời gian từ tuổi trưởng thành đến hậu vận</h3></div></div><div class="milestone-timeline">${milestoneCards}</div><div class="safety-note"><strong>Cách đọc mốc:</strong> “Thận trọng” không có nghĩa chắc chắn gặp tai nạn, bệnh tật hoặc mất mát. Đó là giai đoạn có nhiều thay đổi, trách nhiệm, kết thúc hoặc áp lực biểu tượng; nên kiểm tra hợp đồng, sức khỏe đời sống, dự phòng tài chính và cách phản ứng.</div></section>
+
+      <section class="report-section"><div class="report-title"><span>05</span><div><small>SỰ NGHIỆP & NGHỀ PHÙ HỢP</small><h3>Sáu nhóm nghề được chấm điểm từ nhiều lớp</h3></div></div><div class="career-summary"><p><strong>Phong cách làm việc:</strong> ${lifeProfile.career} ${deep.money || ''}</p><p><strong>Lớp bản đồ sao:</strong> ${natalCareer}</p></div><div class="career-grid">${careerCards}</div><p class="method-note">Điểm phù hợp là điểm tổng hợp biểu tượng, không phải bài kiểm tra năng lực. Kinh nghiệm, học vấn, điều kiện thị trường và sở thích thực tế vẫn quyết định lựa chọn nghề.</p></section>
+
+      <section class="report-section"><div class="report-title"><span>06</span><div><small>TÌNH YÊU · HÔN NHÂN · GIA ĐÌNH</small><h3>Cách yêu, bài học cam kết và chủ đề con cái</h3></div></div><div class="domain-grid">${renderDomainCard('♡', 'Cách yêu', `${deep.love || lifeProfile.love} ${natalLove}`)}${renderDomainCard('⚭', 'Hôn nhân', deep.marriage || 'Sự bền vững đến từ thỏa thuận rõ và giao tiếp nhất quán.')}${renderDomainCard('⌂', 'Gia đình', `${deep.family || ''} ${natalFamily}`)}${renderDomainCard('✿', 'Con cái & vai trò nuôi dưỡng', deep.children || 'Tập trung vào phong cách nuôi dưỡng và môi trường gia đình.', 'LinhWinx không dự đoán số con, giới tính, khả năng sinh sản hay thời điểm mang thai.')}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>07</span><div><small>TIỀN BẠC & NỀN TẢNG</small><h3>Cách tạo, giữ và sử dụng nguồn lực</h3></div></div><div class="domain-grid compact-domains">${renderDomainCard('◈', 'Mô thức tiền bạc', deep.money || lifeProfile.money)}${renderDomainCard('♜', 'Lớp bản đồ sao', natalMoney)}${renderDomainCard('⚠', 'Rủi ro cần quản trị', `${lifeProfile.shadow} Không đưa quyết định đầu tư chỉ dựa trên kết quả này.`)}${renderDomainCard('✓', 'Nguyên tắc thực tế', 'Luôn có quỹ dự phòng, giới hạn nợ, tiêu chí ra quyết định và kiểm tra dữ liệu trước cam kết lớn.')}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>08</span><div><small>NĂM ${forecastYear}</small><h3>Nhịp ${yearNumber}: ${yearProfile.title}</h3></div></div><div class="forecast-banner ${statusClass}"><span>${status}</span><p>${yearAction.joy || yearProfile.summary}. Cần tránh: ${yearAction.avoid || yearProfile.caution}.</p></div><div class="quick-windows"><article><h4>Ba cửa sáng nổi bật</h4>${topMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.joy}</p>`).join('')}</article><article><h4>Ba giai đoạn cần chậm lại</h4>${cautionMonths.map(item => `<p><b>Tháng ${item.month}:</b> ${item.avoid}</p>`).join('')}</article></div><div class="deep-month-grid">${months.map(renderMonthCard).join('')}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>09</span><div><small>TẦM NHÌN 7 NĂM</small><h3>Từ ${forecastYear - 1} đến ${forecastYear + 5}</h3></div></div><div class="forecast-grid">${fiveYears}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>10</span><div><small>MẬT MÃ TÊN KHAI SINH</small><h3>Động lực ẩn và bài học bổ sung</h3></div></div><div class="name-code-grid">${renderDomainCard('★', 'Đam mê ẩn', `Số nổi trội trong tên: ${extended.hiddenPassions.join(', ') || 'không có một số duy nhất'}. Đây là năng lượng thường được dùng lặp lại.`)}${renderDomainCard('○', 'Bài học còn thiếu', extended.karmicLessons.length ? `Các giá trị chữ cái chưa xuất hiện: ${extended.karmicLessons.join(', ')}.` : 'Tên có đủ các giá trị 1–9 trong bảng quy đổi.')}${renderDomainCard('↔', 'Cầu nối Đường đời – Biểu đạt', `Độ chênh ${extended.lifeExpressionBridge}: khoảng cách giữa hướng đời và cách thể hiện tài năng.`)}${renderDomainCard('♡', 'Cầu nối Linh hồn – Nhân cách', `Độ chênh ${extended.soulPersonalityBridge}: khoảng cách giữa nhu cầu bên trong và hình ảnh bên ngoài.`)}${renderDomainCard('A', 'Chữ đầu – Cornerstone', `${extended.cornerstone.letter} · số ${extended.cornerstone.number}: cách bạn thường bắt đầu việc mới.`)}${renderDomainCard('Ω', 'Chữ cuối – Capstone', `${extended.capstone.letter} · số ${extended.capstone.number}: cách bạn có xu hướng hoàn tất và rời một chu kỳ.`)}</div></section>
+
+      <section class="report-section"><div class="report-title"><span>11</span><div><small>PHƯƠNG PHÁP & NGUỒN</small><h3>Nhiều lớp dữ liệu, không tuyên bố định mệnh</h3></div></div><div class="source-grid">${sourceCards}</div><p class="method-note">LinhWinx tổng hợp các hệ thống huyền học truyền thống và viết lại nội dung theo hướng tự chiêm nghiệm. Chiêm tinh và thần số học không phải phương pháp khoa học để dự đoán chắc chắn cuộc đời; các kết quả không thay thế tư vấn y tế, pháp lý, tài chính, tâm lý hoặc quyết định an toàn.</p></section>`;
   }
 
   function renderNumerology(event) {
@@ -262,35 +554,98 @@
     const name = $('#numName').value.trim();
     const dateValue = $('#numDate').value;
     if (!name || !dateValue) return;
-    const date = new Date(`${dateValue}T12:00:00`);
-    const digits = dateValue.replace(/\D/g, '').split('').map(Number);
-    const normalized = normalizeName(name);
-    const vowels = new Set(['A', 'E', 'I', 'O', 'U', 'Y']);
-    const lifePath = reduceNumber(digits.reduce((a, b) => a + b, 0));
-    const birthday = reduceNumber(date.getDate());
-    const attitude = reduceNumber(date.getDate() + date.getMonth() + 1);
-    const expression = reduceNumber([...normalized].reduce((sum, c) => sum + letterValue(c), 0));
-    const soul = reduceNumber([...normalized].filter(c => vowels.has(c)).reduce((sum, c) => sum + letterValue(c), 0));
-    const personality = reduceNumber([...normalized].filter(c => !vowels.has(c)).reduce((sum, c) => sum + letterValue(c), 0));
-    const currentYear = new Date().getFullYear();
-    const personalYear = reduceNumber(date.getDate() + date.getMonth() + 1 + String(currentYear).split('').reduce((s, n) => s + Number(n), 0));
+    const date = dateAtNoon(dateValue);
+    if (date > new Date()) return toast('Ngày sinh không thể ở tương lai.');
+    const num = calculateNumerology(name, dateValue);
     saveProfile({ ...loadProfile(), name, date: dateValue });
+    syncForms({ name, date: dateValue });
 
     const cards = [
-      ['Đường đời', lifePath, 'Cách bạn học và phát triển'],
-      ['Ngày sinh', birthday, 'Năng lực dễ bộc lộ'],
-      ['Thái độ', attitude, 'Ấn tượng và phản ứng ban đầu'],
-      ['Biểu đạt', expression, 'Cách năng lực được đưa ra thế giới'],
-      ['Linh hồn', soul, 'Động cơ và nhu cầu bên trong'],
-      ['Nhân cách', personality, 'Lớp người khác thường cảm nhận']
+      ['Đường đời', num.lifePath, 'Hành trình và bài học lớn'],
+      ['Ngày sinh', num.birthday, 'Năng lực tự nhiên'],
+      ['Thái độ', num.attitude, 'Phản ứng và ấn tượng ban đầu'],
+      ['Biểu đạt', num.expression, 'Tài năng và cách đóng góp'],
+      ['Linh hồn', num.soul, 'Động cơ sâu bên trong'],
+      ['Nhân cách', num.personality, 'Lớp người khác thường cảm nhận'],
+      ['Trưởng thành', num.maturity, 'Năng lượng rõ dần theo tuổi'],
+      ['Cân bằng', num.balance, 'Cách phản ứng khi áp lực']
     ];
+
+    const numberCards = cards.map(([label, number, sub]) => {
+      const p = profileForNumber(number);
+      return `<article class="number-card"><header><span class="number-badge">${number}</span><div><h3>${label}</h3><small>${sub}</small></div></header><h4>${p.title}</h4><p>${p.core}</p><div class="mini-domains"><span><b>♡</b> ${p.love}</span><span><b>♜</b> ${p.career}</span></div></article>`;
+    }).join('');
+
+    const chartOrder = [[3, 6, 9], [2, 5, 8], [1, 4, 7]];
+    const birthChart = chartOrder.map(row => row.map(digit => {
+      const count = num.digitCounts[digit];
+      return `<div class="birth-digit ${count ? 'present' : 'missing'}"><strong>${digit}</strong><span>${count ? String(digit).repeat(count) : '—'}</span><small>${count ? `${count} lần` : 'khuyết'}</small></div>`;
+    }).join('')).join('');
+
+    const phaseRows = num.pinnacles.map((phase, idx) => {
+      const p = profileForNumber(phase.number);
+      const challenge = idx === 2 ? num.challenges[2] : num.challenges[Math.min(idx, 3)];
+      const range = phase.endAge === null ? `${phase.startAge}+` : `${phase.startAge}–${phase.endAge}`;
+      return `<article class="cycle-row"><div class="cycle-age">${range}<small>tuổi</small></div><div class="cycle-main"><span>Đỉnh cao ${phase.index}</span><h4>${phase.number} · ${p.title}</h4><p>${p.core}</p></div><div class="cycle-challenge"><span>Thử thách ${challenge.number}</span><p>${D.challengeProfiles[challenge.number]}</p></div></article>`;
+    }).join('');
+
+    const nineYears = Array.from({ length: 9 }, (_, i) => CURRENT_YEAR + i).map(year => {
+      const n = personalYearNumber(dateValue, year);
+      const p = D.personalYearProfiles[n];
+      const [label, cls] = statusLabel(p.tone);
+      return `<article class="forecast-year"><header><b>${year}</b><span class="status-pill ${cls}">${label}</span></header><div>${n}</div><h4>${p.title}</h4><p>${p.summary}</p><small>${p.caution}</small></article>`;
+    }).join('');
+
+    const months = Array.from({ length: 12 }, (_, i) => {
+      const date = new Date(CURRENT_YEAR, new Date().getMonth() + i, 1);
+      const year = date.getFullYear();
+      const month = date.getMonth() + 1;
+      const n = personalMonthNumber(dateValue, year, month);
+      const p = D.personalYearProfiles[n];
+      return `<article class="month-card"><span>${formatMonthYear(date)}</span><strong>${n}</strong><h4>${p.title}</h4><p>${p.summary}</p></article>`;
+    }).join('');
 
     $('#numerologyResult').classList.remove('empty-state');
     $('#numerologyResult').innerHTML = `
-      <div class="result-hero"><div class="big-symbol">${lifePath}</div><div><span class="kicker">CHỈ SỐ TRUNG TÂM</span><h2>${numberMeanings[lifePath]?.title || 'Con số đường đời'}</h2><p>${escapeHtml(name)} · Đường đời ${lifePath}</p></div></div>
-      <div class="number-grid">${cards.map(([label, number, sub]) => `<article class="number-card"><header><span class="number-badge">${number}</span><div><h3>${label}</h3><small>${sub}</small></div></header><p>${numberMeanings[number]?.text || 'Con số này mời bạn quan sát cách mình lựa chọn, kết nối và trưởng thành.'}</p></article>`).join('')}</div>
-      <div class="reading-block"><h3>Năm cá nhân ${currentYear}: số ${personalYear}</h3><p>${numberMeanings[personalYear]?.text || ''}</p></div>
-      <div class="reading-block"><h3>Cách dùng bản đồ số</h3><p>Hãy tìm chủ đề lặp lại giữa các chỉ số, nhưng đừng ép bản thân khớp với mọi mô tả. Giá trị của bản đọc nằm ở câu hỏi mà nó giúp bạn đặt ra, không nằm ở việc gắn nhãn cố định.</p></div>`;
+      <div class="result-hero"><div class="big-symbol">${num.lifePath}</div><div><span class="kicker">BẢN ĐỒ SỐ CỦA ${escapeHtml(name.toUpperCase())}</span><h2>${profileForNumber(num.lifePath).title}</h2><p>Đường đời ${num.lifePath} · Biểu đạt ${num.expression} · Linh hồn ${num.soul}</p></div></div>
+      <section class="report-section"><div class="report-title"><span>01</span><div><small>TÁM CHỈ SỐ</small><h3>Cấu trúc tính cách và hành trình</h3></div></div><div class="number-grid">${numberCards}</div></section>
+      <section class="report-section"><div class="report-title"><span>02</span><div><small>BIỂU ĐỒ NGÀY SINH</small><h3>Mật độ các con số 1–9</h3></div></div><div class="birth-chart-layout"><div class="birth-chart-grid">${birthChart}</div><div class="chart-observations"><article><h4>Số khuyết</h4><p>${num.missingDigits.length ? num.missingDigits.join(', ') : 'Không có số khuyết.'}</p><small>Số khuyết được dùng như chủ đề cần chủ động rèn luyện, không phải khuyết điểm cố định.</small></article><article><h4>Số lặp</h4><p>${num.repeatedDigits.length ? num.repeatedDigits.join(', ') : 'Không có số lặp từ hai lần.'}</p><small>Số lặp nhấn mạnh một năng lượng, nhưng quá nhiều cũng có thể tạo mất cân bằng.</small></article><article><h4>Nợ nghiệp biểu tượng</h4><p>${num.karmicDebts.length ? num.karmicDebts.join(', ') : 'Không xuất hiện 13, 14, 16 hoặc 19 trong các tổng chính.'}</p><small>Đây là thuật ngữ truyền thống của thần số học, không phải phán xét đạo đức.</small></article></div></div></section>
+      <section class="report-section"><div class="report-title"><span>03</span><div><small>ĐỈNH CAO & THỬ THÁCH</small><h3>Bốn chương phát triển</h3></div></div><div class="cycle-list">${phaseRows}</div></section>
+      <section class="report-section"><div class="report-title"><span>04</span><div><small>CHU KỲ 9 NĂM</small><h3>Từ ${CURRENT_YEAR} đến ${CURRENT_YEAR + 8}</h3></div></div><div class="forecast-grid">${nineYears}</div></section>
+      <section class="report-section"><div class="report-title"><span>05</span><div><small>12 THÁNG SẮP TỚI</small><h3>Nhịp tháng cá nhân</h3></div></div><div class="month-timeline">${months}</div></section>
+      <div id="compatibilityResult"></div>`;
+
+    if ($('#partnerDate').value) renderCompatibility();
+  }
+
+  function compatibilityPairScore(a, b) {
+    const x = reduceNumber(a, false);
+    const y = reduceNumber(b, false);
+    if (x === y) return 82;
+    const strong = new Set(['1-3','1-5','1-7','2-4','2-6','2-8','3-5','3-6','3-9','4-6','4-8','5-7','5-9','6-9','7-9']);
+    const key = [x, y].sort((m, n) => m - n).join('-');
+    if (strong.has(key)) return 78;
+    const distance = Math.abs(x - y);
+    return Math.max(48, 72 - distance * 3 + ((x + y) % 4) * 2);
+  }
+
+  function renderCompatibility() {
+    const primaryName = $('#numName').value.trim();
+    const primaryDate = $('#numDate').value;
+    const partnerDate = $('#partnerDate').value;
+    if (!primaryName || !primaryDate || !partnerDate) return toast('Hãy tính bản đồ số chính và nhập ngày sinh người kia.');
+    const partnerName = $('#partnerName').value.trim() || 'Người kia';
+    const a = calculateNumerology(primaryName, primaryDate).lifePath;
+    const b = calculateNumerology(partnerName, partnerDate).lifePath;
+    const score = compatibilityPairScore(a, b);
+    const pa = profileForNumber(a);
+    const pb = profileForNumber(b);
+    const level = score >= 80 ? 'Hòa hợp mạnh' : score >= 68 ? 'Có nhiều điểm bổ trợ' : score >= 56 ? 'Cần học cách phối hợp' : 'Khác biệt cần nhiều chủ động';
+    const tension = a === b ? 'Hai người dễ hiểu nhịp của nhau nhưng cũng có thể khuếch đại cùng một điểm yếu.' : `Đường đời ${a} thiên về “${pa.title}”, trong khi ${b} thiên về “${pb.title}”. Khác biệt này có thể bổ trợ nếu vai trò và kỳ vọng được nói rõ.`;
+    const target = $('#compatibilityResult');
+    if (!target) return toast('Hãy bấm “Tính bản đồ số” trước khi xem tương hợp.');
+    target.innerHTML = `<section class="report-section compatibility-box"><div class="report-title"><span>♡</span><div><small>TƯƠNG HỢP BIỂU TƯỢNG</small><h3>${escapeHtml(primaryName)} & ${escapeHtml(partnerName)}</h3></div></div><div class="compatibility-score"><strong>${score}%</strong><div><h4>${level}</h4><p>${tension}</p></div></div><div class="domain-grid compact-domains">${renderDomainCard('♡', `Nhu cầu của ${escapeHtml(primaryName)}`, pa.love)}${renderDomainCard('♡', `Nhu cầu của ${escapeHtml(partnerName)}`, pb.love)}${renderDomainCard('↔', 'Điểm cần thống nhất', 'Nhịp giao tiếp, cách dùng tiền, mức độ riêng tư và cách xử lý xung đột nên được nói thành thỏa thuận cụ thể.')} ${renderDomainCard('✦', 'Cách phát triển', 'Dùng khác biệt như phân công thế mạnh thay vì bằng chứng rằng một người đúng và một người sai.')}</div><p class="method-note">Điểm phần trăm chỉ là chỉ báo vui dựa trên hai số Đường đời, không đo chất lượng thật của một mối quan hệ.</p></section>`;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function secureRandom(max) {
@@ -302,36 +657,89 @@
     return Math.floor(Math.random() * max);
   }
 
+  function buildTarotDeck() {
+    const majors = D.majorTarot.map(card => ({ ...card, arcana: 'Ẩn chính' }));
+    const minors = [];
+    Object.entries(D.tarotSuits).forEach(([suitKey, suit]) => {
+      D.tarotRanks.forEach(rank => {
+        minors.push({
+          roman: rank.roman,
+          name: `${rank.label} ${suit.name}`,
+          symbol: suit.symbol,
+          keywords: [suit.element, rank.label.toLowerCase(), suit.theme.split(',')[0]],
+          upright: `${rank.upright}, thể hiện qua lĩnh vực ${suit.theme}.`,
+          reversed: `${rank.reversed}, đặc biệt trong chủ đề ${suit.theme}.`,
+          love: `${rank.upright}; trong tình cảm, lá bài nhấn mạnh ${suit.love}.`,
+          career: `${rank.upright}; trong sự nghiệp, trọng tâm là ${suit.career}.`,
+          money: `Về nguồn lực, lá bài liên hệ với ${suit.money}.`,
+          caution: `${suit.caution}; khi ngược, xu hướng này dễ rõ hơn.`,
+          advice: rank.advice,
+          arcana: `Ẩn phụ · ${suit.element}`,
+          suit: suitKey
+        });
+      });
+    });
+    return [...majors, ...minors];
+  }
+
+  const tarotDeck = buildTarotDeck();
+
+  const spreadPositions = {
+    1: ['Trọng tâm'],
+    3: ['Nền quá khứ', 'Năng lượng hiện tại', 'Hướng phát triển'],
+    5: ['Tình huống', 'Trở ngại', 'Nguồn lực', 'Lời khuyên', 'Xu hướng nếu giữ hướng hiện tại'],
+    7: ['Bạn lúc này', 'Điều đã tạo nền', 'Điều đang hỗ trợ', 'Điều đang cản', 'Tình yêu & quan hệ', 'Sự nghiệp & nguồn lực', 'Hướng tích hợp']
+  };
+
+  function cardTopicText(card, topic, reversed) {
+    const base = reversed ? card.reversed : card.upright;
+    if (topic === 'love') return `${base} ${card.love}`;
+    if (topic === 'career') return `${base} ${card.career}`;
+    if (topic === 'money') return `${base} ${card.money || card.career}`;
+    if (topic === 'decision') return `${base} Hãy đối chiếu lựa chọn với dữ kiện, giá trị và cái giá dài hạn.`;
+    return base;
+  }
+
   function drawTarot() {
     const count = Number($('#tarotSpread').value);
-    const question = $('#tarotQuestion').value.trim() || 'Thông điệp tôi cần nhìn thấy lúc này là gì?';
+    const topic = $('#tarotTopic').value;
+    const question = $('#tarotQuestion').value.trim() || 'Thông điệp nào giúp tôi nhìn rõ giai đoạn này?';
     const pool = [...tarotDeck];
     const drawn = [];
     for (let i = 0; i < count; i += 1) {
       const index = secureRandom(pool.length);
       const card = pool.splice(index, 1)[0];
-      drawn.push({ ...card, reversed: secureRandom(2) === 1 });
+      drawn.push({ ...card, isReversed: secureRandom(2) === 1 });
     }
-    const positions = count === 1 ? ['Thông điệp chính'] : ['Điều đã tạo nền', 'Năng lượng hiện tại', 'Hướng nên quan sát'];
-    $('#tarotTable').innerHTML = `<div class="tarot-results"><div class="question-banner">“${escapeHtml(question)}”</div><div class="draw-grid" style="--draw-count:${count}">${drawn.map((card, idx) => `
+    const positions = spreadPositions[count];
+    const majors = drawn.filter(c => c.arcana === 'Ẩn chính').length;
+    const suitCounts = drawn.reduce((acc, c) => { if (c.suit) acc[c.suit] = (acc[c.suit] || 0) + 1; return acc; }, {});
+    const dominantSuit = Object.entries(suitCounts).sort((a, b) => b[1] - a[1])[0]?.[0];
+    const synthesis = majors >= Math.ceil(count / 2)
+      ? 'Nhiều lá Ẩn chính cho thấy câu hỏi đang chạm một chủ đề phát triển lớn hơn sự kiện trước mắt.'
+      : dominantSuit ? `Bộ ${D.tarotSuits[dominantSuit].name} xuất hiện nổi bật, nhấn mạnh ${D.tarotSuits[dominantSuit].theme}.` : 'Trải bài cân bằng nhiều lớp năng lượng; hãy chú ý thông điệp lặp lại giữa các vị trí.';
+
+    $('#tarotTable').innerHTML = `<div class="tarot-results"><div class="question-banner">“${escapeHtml(question)}”</div><div class="reading-summary"><strong>Tổng hợp trải bài</strong><p>${synthesis}</p></div><div class="draw-grid" style="--draw-count:${Math.min(count, 4)}">${drawn.map((card, idx) => `
       <article class="draw-item">
-        <div class="tarot-card-visual ${card.reversed ? 'reversed' : ''}" style="animation-delay:${idx * 120}ms"><span class="roman">${card.roman}</span><span class="tarot-symbol">${card.symbol}</span><span class="tarot-name">${card.name}</span></div>
-        <span class="position">${positions[idx].toUpperCase()}</span>
-        <h3>${card.name} ${card.reversed ? '· Ngược' : '· Xuôi'}</h3>
-        <div class="tag-row" style="justify-content:center">${card.keywords.split(', ').map(k => `<span class="tag">${k}</span>`).join('')}</div>
-        <p>${card.reversed ? card.reversed : card.upright}</p>
-        <p class="tarot-advice"><strong>Gợi ý:</strong> ${card.advice}</p>
-      </article>`).join('')}</div></div>`;
+        <div class="tarot-card-visual ${card.isReversed ? 'reversed' : ''}" style="animation-delay:${idx * 100}ms"><span class="roman">${card.roman}</span><span class="tarot-symbol">${card.symbol}</span><span class="tarot-name">${card.name}</span></div>
+        <span class="position">${positions[idx].toUpperCase()} · ${card.arcana.toUpperCase()}</span>
+        <h3>${card.name} ${card.isReversed ? '· Ngược' : '· Xuôi'}</h3>
+        <div class="tag-row centered">${card.keywords.map(k => `<span class="tag">${k}</span>`).join('')}</div>
+        <p class="tarot-main">${cardTopicText(card, topic, card.isReversed)}</p>
+        <div class="tarot-detail"><p><strong>♡ Tình yêu:</strong> ${card.love}</p><p><strong>♜ Sự nghiệp:</strong> ${card.career}</p><p><strong>◈ Tài chính:</strong> ${card.money || card.career}</p><p><strong>⚠ Cần lưu ý:</strong> ${card.caution}</p></div>
+        <p class="tarot-advice"><strong>Hành động:</strong> ${card.advice}</p>
+      </article>`).join('')}</div><div class="safety-note"><strong>Cách dùng kết quả:</strong> Tarot phù hợp để mở câu hỏi và nhìn mô thức. Không dùng lá bài để xác nhận chắc chắn phản bội, bệnh tật, tai nạn, mang thai, kiện tụng hoặc quyết định tài chính.</div></div>`;
   }
 
   let faceObjectUrl = null;
   function showFacePhoto(file) {
+    if (!file.type.startsWith('image/')) return toast('Vui lòng chọn một tệp ảnh.');
+    if (file.size > 8 * 1024 * 1024) return toast('Ảnh nên nhỏ hơn 8 MB.');
     if (faceObjectUrl) URL.revokeObjectURL(faceObjectUrl);
     faceObjectUrl = URL.createObjectURL(file);
     $('#facePreview').src = faceObjectUrl;
     $('#facePreviewWrap').classList.remove('hidden');
   }
-
   function clearFacePhoto() {
     if (faceObjectUrl) URL.revokeObjectURL(faceObjectUrl);
     faceObjectUrl = null;
@@ -343,37 +751,51 @@
   function renderFace(event) {
     event.preventDefault();
     const selections = [
-      faceTraits.shape[$('#faceShape').value],
-      faceTraits.forehead[$('#forehead').value],
-      faceTraits.eyes[$('#eyes').value],
-      faceTraits.nose[$('#nose').value],
-      faceTraits.mouth[$('#mouth').value],
-      faceTraits.chin[$('#chin').value]
+      D.faceTraits.shape[$('#faceShape').value],
+      D.faceTraits.forehead[$('#forehead').value],
+      D.faceTraits.brows[$('#brows').value],
+      D.faceTraits.eyes[$('#eyes').value],
+      D.faceTraits.nose[$('#nose').value],
+      D.faceTraits.mouth[$('#mouth').value],
+      D.faceTraits.chin[$('#chin').value]
     ];
+    const groups = {
+      upper: selections.filter(s => s.zone === 'upper' || s.zone === 'all'),
+      middle: selections.filter(s => s.zone === 'middle' || s.zone === 'all'),
+      lower: selections.filter(s => s.zone === 'lower' || s.zone === 'all')
+    };
+    const zoneCard = (key, title, ages, theme) => {
+      const items = groups[key];
+      return `<article class="face-zone"><header><span>${ages}</span><div><small>${theme}</small><h3>${title}</h3></div></header><div class="trait-list">${items.map(item => `<div class="trait-row"><strong>${item.title}</strong><p>${item.core}</p></div>`).join('')}</div><div class="domain-grid mini-face">${renderDomainCard('♡', 'Tình cảm', items.map(i => i.love).join(' '))}${renderDomainCard('♜', 'Sự nghiệp', items.map(i => i.career).join(' '))}${renderDomainCard('✚', 'Nhịp sống', items.map(i => i.wellbeing).join(' '), 'Không phải nhận định sức khỏe y khoa.')}${renderDomainCard('⚠', 'Điểm cần quan sát', items.map(i => i.caution).join(' '))}</div></article>`;
+    };
+
     $('#faceResult').classList.remove('empty-state');
     $('#faceResult').innerHTML = `
-      <div class="result-hero"><div class="big-symbol">◉</div><div><span class="kicker">BẢN TỰ QUAN SÁT</span><h2>Những đường nét bạn đã chọn</h2><p>Diễn giải biểu tượng dựa trên mô tả dân gian, không phải kết luận về tính cách.</p></div></div>
-      <div class="face-summary reading-block">${selections.map(([title, text]) => `<div class="trait-row"><strong>${title}</strong><p>${text}</p></div>`).join('')}</div>
-      <div class="reading-block"><h3>Câu hỏi tích hợp</h3><p>Khi nhìn toàn bộ các mô tả trên, hãy chọn một câu khiến bạn thấy đúng và một câu khiến bạn muốn phản biện. Chính sự phản biện đó thường cho thấy bạn hiểu mình rõ hơn bất kỳ khuôn mẫu nào.</p></div>
-      <div class="privacy-panel"><strong>Quyền riêng tư được giữ nguyên.</strong><p>Ảnh bạn chọn không được đọc, gửi, lưu vào hồ sơ hay đưa vào kết quả này.</p></div>`;
+      <div class="result-hero"><div class="big-symbol">◉</div><div><span class="kicker">BẢN TỰ QUAN SÁT</span><h2>Ba vùng tuổi biểu tượng</h2><p>Kết quả dựa hoàn toàn trên lựa chọn của bạn, không phân tích ảnh.</p></div></div>
+      <div class="safety-note"><strong>Giới hạn quan trọng:</strong> Nhân tướng học là truyền thống văn hóa, không có cơ sở để kết luận đạo đức, trí thông minh, bệnh tật hoặc số phận từ khuôn mặt. LinhWinx chỉ trình bày liên tưởng dân gian để tự chiêm nghiệm.</div>
+      ${zoneCard('upper', 'Thượng đình', '0–30 tuổi', 'HỌC TẬP · NỀN TẢNG · KHỞI ĐẦU')}
+      ${zoneCard('middle', 'Trung đình', '31–50 tuổi', 'CÔNG VIỆC · QUAN HỆ · NGUỒN LỰC')}
+      ${zoneCard('lower', 'Hạ đình', '51 tuổi trở đi', 'CAM KẾT · THÀNH QUẢ · HẬU VẬN')}
+      <section class="report-section"><div class="report-title"><span>✦</span><div><small>TÍCH HỢP</small><h3>Câu hỏi để tự kiểm chứng</h3></div></div><p class="lead-reading">Hãy chọn một mô tả khiến bạn thấy đúng, một mô tả khiến bạn không đồng ý và một thói quen thực tế bạn muốn thay đổi. Giá trị nằm ở phản hồi của bạn, không nằm ở việc ép bản thân khớp với khuôn mẫu.</p></section>`;
   }
 
-  function normalizeDegrees(value) {
-    return ((value % 360) + 360) % 360;
-  }
-
+  function normalizeDegrees(value) { return ((value % 360) + 360) % 360; }
   function degToRad(value) { return value * Math.PI / 180; }
   function radToDeg(value) { return value * 180 / Math.PI; }
+  function angularDistance(a, b) {
+    const d = Math.abs(normalizeDegrees(a) - normalizeDegrees(b));
+    return Math.min(d, 360 - d);
+  }
 
   function signFromLongitude(lon) {
     const index = Math.floor(normalizeDegrees(lon) / 30);
     const order = ['Bạch Dương', 'Kim Ngưu', 'Song Tử', 'Cự Giải', 'Sư Tử', 'Xử Nữ', 'Thiên Bình', 'Bọ Cạp', 'Nhân Mã', 'Ma Kết', 'Bảo Bình', 'Song Ngư'];
     const symbols = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
-    return { name: order[index], symbol: symbols[index], degree: normalizeDegrees(lon) % 30, index };
+    return { name: order[index], symbol: symbols[index], degree: normalizeDegrees(lon) % 30, index, profile: D.zodiacSigns.find(s => s.name === order[index]) };
   }
 
   function utcDateFromInputs(dateValue, timeValue, timezone) {
-    const [year, month, day] = dateValue.split('-').map(Number);
+    const { year, month, day } = parseDateParts(dateValue);
     const [hour, minute] = timeValue.split(':').map(Number);
     return new Date(Date.UTC(year, month - 1, day, hour - timezone, minute));
   }
@@ -389,8 +811,7 @@
     const moonAnomaly = degToRad(normalizeDegrees(134.963 + 13.064993 * n));
     const moon = normalizeDegrees(218.316 + 13.176396 * n + 6.289 * Math.sin(moonAnomaly));
     return {
-      Sun: sun,
-      Moon: moon,
+      Sun: sun, Moon: moon,
       Mercury: normalizeDegrees(252.251 + 4.09233445 * n),
       Venus: normalizeDegrees(181.980 + 1.60213034 * n),
       Mars: normalizeDegrees(355.433 + 0.52402068 * n),
@@ -405,23 +826,22 @@
   function astronomyPlanetLongitudes(date) {
     const A = window.Astronomy;
     if (!A?.Body || !A?.GeoVector || !A?.Ecliptic) throw new Error('Astronomy Engine chưa sẵn sàng');
-    const output = {
-      Sun: A.SunPosition(date).elon,
-      Moon: A.EclipticGeoMoon(date).lon
-    };
+    const output = { Sun: A.SunPosition(date).elon, Moon: A.EclipticGeoMoon(date).lon };
     ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'].forEach(name => {
       output[name] = A.Ecliptic(A.GeoVector(A.Body[name], date, true)).elon;
     });
     return output;
   }
 
+  function getPlanetLongitudes(date) {
+    try { return { positions: astronomyPlanetLongitudes(date), exact: true }; }
+    catch { return { positions: fallbackPlanetLongitudes(date), exact: false }; }
+  }
+
   function approximateAscendant(date, latitude, longitude) {
     let siderealDegrees;
     if (window.Astronomy?.SiderealTime) siderealDegrees = window.Astronomy.SiderealTime(date) * 15 + longitude;
-    else {
-      const n = julianDaysSinceJ2000(date);
-      siderealDegrees = 280.46061837 + 360.98564736629 * n + longitude;
-    }
+    else siderealDegrees = 280.46061837 + 360.98564736629 * julianDaysSinceJ2000(date) + longitude;
     const theta = degToRad(normalizeDegrees(siderealDegrees));
     const phi = degToRad(latitude);
     const epsilon = degToRad(23.4393);
@@ -429,44 +849,92 @@
     return normalizeDegrees(asc);
   }
 
+  function houseFromLongitude(lon, ascendant) {
+    return Math.floor(normalizeDegrees(lon - ascendant) / 30) + 1;
+  }
+
+  function findAspects(positions) {
+    const entries = Object.entries(positions);
+    const aspects = [];
+    for (let i = 0; i < entries.length; i += 1) {
+      for (let j = i + 1; j < entries.length; j += 1) {
+        const [aName, aLon] = entries[i];
+        const [bName, bLon] = entries[j];
+        const distance = angularDistance(aLon, bLon);
+        for (const type of D.aspectTypes) {
+          const orb = Math.abs(distance - type.angle);
+          if (orb <= type.orb) {
+            aspects.push({ aName, bName, ...type, orb });
+            break;
+          }
+        }
+      }
+    }
+    return aspects.sort((a, b) => a.orb - b.orb);
+  }
+
   function buildZodiacWheel(positions, ascendant) {
-    const cx = 250;
-    const cy = 250;
-    const outer = 220;
-    const inner = 154;
+    const cx = 250, cy = 250, outer = 220, inner = 154;
     const signSymbols = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
-    const lineParts = [];
-    const labelParts = [];
+    const signLines = [], houseLines = [], labels = [];
     for (let i = 0; i < 12; i += 1) {
       const angle = degToRad(i * 30 - 90);
-      const x1 = cx + inner * Math.cos(angle);
-      const y1 = cy + inner * Math.sin(angle);
-      const x2 = cx + outer * Math.cos(angle);
-      const y2 = cy + outer * Math.sin(angle);
-      lineParts.push(`<line class="wheel-line" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
+      signLines.push(`<line class="wheel-line" x1="${cx + inner * Math.cos(angle)}" y1="${cy + inner * Math.sin(angle)}" x2="${cx + outer * Math.cos(angle)}" y2="${cy + outer * Math.sin(angle)}"/>`);
       const labelAngle = degToRad(i * 30 + 15 - 90);
-      const r = 188;
-      labelParts.push(`<text class="sign-label" x="${cx + r * Math.cos(labelAngle)}" y="${cy + r * Math.sin(labelAngle)}">${signSymbols[i]}</text>`);
+      labels.push(`<text class="sign-label" x="${cx + 188 * Math.cos(labelAngle)}" y="${cy + 188 * Math.sin(labelAngle)}">${signSymbols[i]}</text>`);
+      const houseAngle = degToRad(normalizeDegrees(ascendant + i * 30) - 90);
+      houseLines.push(`<line class="house-line" x1="${cx + 72 * Math.cos(houseAngle)}" y1="${cy + 72 * Math.sin(houseAngle)}" x2="${cx + inner * Math.cos(houseAngle)}" y2="${cy + inner * Math.sin(houseAngle)}"/><text class="house-label" x="${cx + 111 * Math.cos(houseAngle + degToRad(15))}" y="${cy + 111 * Math.sin(houseAngle + degToRad(15))}">${i + 1}</text>`);
     }
-    const pointParts = planetInfo.map(([key, , glyph], idx) => {
+    const pointParts = Object.entries(D.planetInfo).map(([key, info], idx) => {
       const lon = positions[key];
       const angle = degToRad(lon - 90);
-      const r = 132 - (idx % 3) * 12;
-      const x = cx + r * Math.cos(angle);
-      const y = cy + r * Math.sin(angle);
-      return `<circle class="planet-dot" cx="${x}" cy="${y}" r="12"/><text class="planet-label" x="${x}" y="${y + 1}">${glyph}</text>`;
+      const r = 138 - (idx % 4) * 11;
+      const x = cx + r * Math.cos(angle), y = cy + r * Math.sin(angle);
+      return `<circle class="planet-dot" cx="${x}" cy="${y}" r="12"/><text class="planet-label" x="${x}" y="${y + 1}">${info.glyph}</text>`;
     }).join('');
     const ascAngle = degToRad(ascendant - 90);
-    const ax1 = cx + 145 * Math.cos(ascAngle);
-    const ay1 = cy + 145 * Math.sin(ascAngle);
-    const ax2 = cx + 220 * Math.cos(ascAngle);
-    const ay2 = cy + 220 * Math.sin(ascAngle);
-    return `<svg class="zodiac-wheel" viewBox="0 0 500 500" role="img" aria-label="Vòng hoàng đạo với vị trí các hành tinh">
-      <circle class="wheel-ring" cx="250" cy="250" r="220"/><circle class="wheel-ring" cx="250" cy="250" r="154"/><circle class="wheel-ring" cx="250" cy="250" r="72"/>
-      ${lineParts.join('')}${labelParts.join('')}
-      <line x1="${ax1}" y1="${ay1}" x2="${ax2}" y2="${ay2}" stroke="#9de2c2" stroke-width="3"/><text x="250" y="254" text-anchor="middle" fill="#e8c873" font-size="26">LW</text>
-      ${pointParts}
-    </svg>`;
+    return `<svg class="zodiac-wheel" viewBox="0 0 500 500" role="img" aria-label="Vòng hoàng đạo, 12 nhà và vị trí hành tinh"><circle class="wheel-ring" cx="250" cy="250" r="220"/><circle class="wheel-ring" cx="250" cy="250" r="154"/><circle class="wheel-ring" cx="250" cy="250" r="72"/>${signLines.join('')}${labels.join('')}${houseLines.join('')}<line x1="${cx + 72 * Math.cos(ascAngle)}" y1="${cy + 72 * Math.sin(ascAngle)}" x2="${cx + 220 * Math.cos(ascAngle)}" y2="${cy + 220 * Math.sin(ascAngle)}" stroke="#9de2c2" stroke-width="3"/><text x="250" y="254" text-anchor="middle" fill="#e8c873" font-size="26">LW</text>${pointParts}</svg>`;
+  }
+
+  function aspectNarrative(aspect) {
+    const a = D.planetInfo[aspect.aName];
+    const b = D.planetInfo[aspect.bName];
+    return `${a.vi} ${aspect.glyph} ${b.vi}: ${aspect.meaning}. Chủ đề kết hợp ${a.function} với ${b.function}.`;
+  }
+
+  function transitForecast(natalPositions, ascendant, exact) {
+    const natalPoints = { Sun: natalPositions.Sun, Moon: natalPositions.Moon, Venus: natalPositions.Venus, Mars: natalPositions.Mars, Asc: ascendant };
+    const transitPlanets = ['Venus', 'Mars', 'Jupiter', 'Saturn'];
+    const today = new Date();
+    return Array.from({ length: 12 }, (_, i) => {
+      const date = new Date(Date.UTC(today.getFullYear(), today.getMonth() + i, 15, 12));
+      const { positions } = exact ? getPlanetLongitudes(date) : { positions: fallbackPlanetLongitudes(date) };
+      const candidates = [];
+      transitPlanets.forEach(tp => {
+        Object.entries(natalPoints).forEach(([np, natalLon]) => {
+          const dist = angularDistance(positions[tp], natalLon);
+          D.aspectTypes.forEach(type => {
+            const orb = Math.abs(dist - type.angle);
+            if (orb <= Math.min(type.orb, 6)) candidates.push({ tp, np, type, orb });
+          });
+        });
+      });
+      candidates.sort((a, b) => a.orb - b.orb);
+      const best = candidates[0];
+      if (!best) return { date, tone: 'balanced', title: 'Tháng cân bằng', text: 'Không có góc hợp nổi bật trong mô hình rút gọn; phù hợp duy trì kế hoạch và quan sát nhịp thực tế.' };
+      const positivePlanet = ['Venus', 'Jupiter'].includes(best.tp);
+      let tone = best.type.tone === 'challenge' ? 'caution' : positivePlanet ? 'opportunity' : 'balanced';
+      if (best.tp === 'Saturn' && best.type.tone !== 'support') tone = 'caution';
+      const planetName = D.planetInfo[best.tp].vi;
+      const pointName = best.np === 'Asc' ? 'Điểm Mọc' : D.planetInfo[best.np].vi;
+      const messages = {
+        Venus: 'nhấn mạnh quan hệ, thẩm mỹ, khả năng kết nối và cách sử dụng nguồn lực',
+        Mars: 'tăng động lực, cạnh tranh và nhu cầu hành động; nên quản lý phản ứng nóng',
+        Jupiter: 'mở rộng cơ hội, học hỏi và niềm tin; cần tránh hứa hoặc mở rộng quá mức',
+        Saturn: 'đòi hỏi kỷ luật, ranh giới và trách nhiệm; tiến bộ có thể chậm nhưng bền'
+      };
+      return { date, tone, title: `${planetName} ${best.type.glyph} ${pointName}`, text: `${messages[best.tp]}. Độ lệch biểu tượng ${best.orb.toFixed(1)}°.` };
+    });
   }
 
   function renderChart(event) {
@@ -475,118 +943,158 @@
     const timeValue = $('#chartTime').value;
     const timezone = Number($('#chartTimezone').value);
     if (!dateValue || !timeValue) return;
-    let latitude;
-    let longitude;
+    let latitude, longitude;
     const cityValue = $('#chartCity').value;
     if (cityValue === 'manual') {
       latitude = Number($('#chartLat').value);
       longitude = Number($('#chartLon').value);
-    } else {
-      [latitude, longitude] = cityValue.split(',').map(Number);
-    }
+    } else [latitude, longitude] = cityValue.split(',').map(Number);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return toast('Tọa độ chưa hợp lệ.');
+
     const utcDate = utcDateFromInputs(dateValue, timeValue, timezone);
-    let positions;
-    let exact = false;
-    try {
-      positions = astronomyPlanetLongitudes(utcDate);
-      exact = true;
-    } catch {
-      positions = fallbackPlanetLongitudes(utcDate);
-    }
+    const { positions, exact } = getPlanetLongitudes(utcDate);
     const ascendant = approximateAscendant(utcDate, latitude, longitude);
-    const sunSign = signFromLongitude(positions.Sun);
-    const moonSign = signFromLongitude(positions.Moon);
-    const ascSign = signFromLongitude(ascendant);
-    const rows = planetInfo.map(([key, name, glyph, meaning]) => {
+    const houses = Object.fromEntries(Object.entries(positions).map(([key, lon]) => [key, houseFromLongitude(lon, ascendant)]));
+    const aspects = findAspects(positions);
+    const sun = signFromLongitude(positions.Sun);
+    const moon = signFromLongitude(positions.Moon);
+    const asc = signFromLongitude(ascendant);
+    const venus = signFromLongitude(positions.Venus);
+    const mars = signFromLongitude(positions.Mars);
+    const secondSign = signFromLongitude(ascendant + 30);
+    const sixthSign = signFromLongitude(ascendant + 150);
+    const seventhSign = signFromLongitude(ascendant + 180);
+    const tenthSign = signFromLongitude(ascendant + 270);
+    const forecast = transitForecast(positions, ascendant, exact);
+
+    const planetRows = Object.entries(D.planetInfo).map(([key, info]) => {
       const sign = signFromLongitude(positions[key]);
-      return `<div class="planet-row"><span>${glyph}</span><div><strong>${name}</strong><small>${meaning}</small></div><b>${sign.symbol} ${sign.name} ${sign.degree.toFixed(1)}°</b></div>`;
+      return `<div class="planet-row"><span>${info.glyph}</span><div><strong>${info.vi}</strong><small>${info.function}</small></div><b>${sign.symbol} ${sign.name} ${sign.degree.toFixed(1)}° · Nhà ${houses[key]}</b></div>`;
+    }).join('');
+
+    const aspectRows = aspects.slice(0, 12).map(a => `<article class="aspect-row ${a.tone}"><span>${a.glyph}</span><div><h4>${D.planetInfo[a.aName].vi} ${a.name.toLowerCase()} ${D.planetInfo[a.bName].vi}</h4><p>${aspectNarrative(a)}</p></div><b>${a.orb.toFixed(1)}°</b></article>`).join('') || '<p class="method-note">Không có góc hợp chính trong ngưỡng orb đang dùng.</p>';
+
+    const loveAspects = aspects.filter(a => ['Venus', 'Moon', 'Mars'].includes(a.aName) || ['Venus', 'Moon', 'Mars'].includes(a.bName)).slice(0, 2).map(aspectNarrative).join(' ');
+    const careerAspects = aspects.filter(a => ['Sun', 'Saturn', 'Jupiter', 'Mars'].includes(a.aName) || ['Sun', 'Saturn', 'Jupiter', 'Mars'].includes(a.bName)).slice(0, 2).map(aspectNarrative).join(' ');
+
+    const forecastCards = forecast.map(item => {
+      const [label, cls] = statusLabel(item.tone);
+      return `<article class="transit-card"><header><span>${formatMonthYear(item.date)}</span><b class="status-pill ${cls}">${label}</b></header><h4>${item.title}</h4><p>${item.text}</p></article>`;
     }).join('');
 
     $('#chartResult').innerHTML = `
-      <div class="natal-header"><div><span class="kicker">NATAL SKY · ${formatDate(new Date(`${dateValue}T12:00:00`))} · ${timeValue}</span><h2>Vòng hoàng đạo cá nhân</h2><p>Tọa độ ${latitude.toFixed(4)}, ${longitude.toFixed(4)} · múi giờ UTC${timezone >= 0 ? '+' : ''}${timezone}</p></div><span class="engine-badge ${exact ? '' : 'fallback'}">${exact ? '● Astronomy Engine' : '◐ Chế độ ngoại tuyến rút gọn'}</span></div>
-      <div class="big-three"><div><small>MẶT TRỜI</small><strong>${sunSign.symbol} ${sunSign.name}</strong></div><div><small>MẶT TRĂNG</small><strong>${moonSign.symbol} ${moonSign.name}</strong></div><div><small>ĐIỂM MỌC GẦN ĐÚNG</small><strong>${ascSign.symbol} ${ascSign.name}</strong></div></div>
-      <div class="natal-body"><div class="zodiac-wheel-wrap">${buildZodiacWheel(positions, ascendant)}</div><div class="planet-list">${rows}</div></div>
-      <div class="reading-block"><h3>Ba lớp biểu tượng nổi bật</h3><p><strong>Mặt Trời ${sunSign.name}</strong> gợi cách bạn xây bản sắc; <strong>Mặt Trăng ${moonSign.name}</strong> gợi nhu cầu cảm xúc; <strong>Điểm Mọc ${ascSign.name}</strong> là phép tính gần đúng về cách năng lượng được thể hiện ra ngoài. Một bản đồ sao đầy đủ còn cần hệ nhà, các góc hợp và quy ước diễn giải cụ thể.</p></div>
-      ${exact ? '' : '<div class="privacy-panel"><strong>Độ chính xác giới hạn.</strong><p>CDN thiên văn chưa tải được, nên các vị trí hành tinh ngoài Mặt Trời và Mặt Trăng chỉ là mô hình chuyển động trung bình để minh họa giao diện, không dùng cho bản luận giải chuyên sâu.</p></div>'}`;
+      <div class="natal-header"><div><span class="kicker">NATAL SKY · ${formatDate(dateAtNoon(dateValue))} · ${timeValue}</span><h2>Bản đồ sao Equal House</h2><p>Tọa độ ${latitude.toFixed(4)}, ${longitude.toFixed(4)} · UTC${timezone >= 0 ? '+' : ''}${timezone}</p></div><span class="engine-badge ${exact ? '' : 'fallback'}">${exact ? '● Astronomy Engine' : '◐ Chế độ minh họa ngoại tuyến'}</span></div>
+      <div class="big-three"><div><small>MẶT TRỜI · BẢN SẮC</small><strong>${sun.symbol} ${sun.name}</strong></div><div><small>MẶT TRĂNG · CẢM XÚC</small><strong>${moon.symbol} ${moon.name}</strong></div><div><small>ĐIỂM MỌC GẦN ĐÚNG</small><strong>${asc.symbol} ${asc.name}</strong></div></div>
+      <div class="natal-body"><div class="zodiac-wheel-wrap">${buildZodiacWheel(positions, ascendant)}</div><div class="planet-list">${planetRows}</div></div>
+      <section class="report-section"><div class="report-title"><span>01</span><div><small>BA LỚP CỐT LÕI</small><h3>Bản sắc, cảm xúc và cách xuất hiện</h3></div></div><div class="domain-grid compact-domains">${renderDomainCard('☉', `Mặt Trời ${sun.name}`, sun.profile.core)}${renderDomainCard('☾', `Mặt Trăng ${moon.name}`, moon.profile.wellbeing)}${renderDomainCard('↑', `Điểm Mọc ${asc.name}`, `Cách bạn bước vào tình huống mới mang sắc thái ${asc.profile.keywords.join(', ')}. ${asc.profile.core}`)}${renderDomainCard('✦', 'Tổng hợp', `Bản sắc ${sun.name} cần hòa với nhu cầu cảm xúc ${moon.name} và phong cách thể hiện ${asc.name}. Mâu thuẫn giữa ba lớp thường là nơi phát triển mạnh nhất.`)}</div></section>
+      <section class="report-section"><div class="report-title"><span>02</span><div><small>TÌNH YÊU · SỰ NGHIỆP · TIỀN BẠC · NHỊP SỐNG</small><h3>Bốn trục đời sống</h3></div></div><div class="domain-grid">
+        ${renderDomainCard('♡', `Tình yêu: Sao Kim ${venus.name} · Nhà ${houses.Venus}`, `${venus.profile.love} Cung trên Nhà 7 là ${seventhSign.name}, gợi kiểu đối tác hoặc phẩm chất quan hệ bạn học cách cân bằng. ${loveAspects}`)}
+        ${renderDomainCard('♜', `Sự nghiệp: Nhà 10 ${tenthSign.name}`, `${tenthSign.profile.career} Sao Thổ ở Nhà ${houses.Saturn} cho biết lĩnh vực cần kỷ luật; Sao Mộc ở Nhà ${houses.Jupiter} cho biết nơi dễ mở rộng. ${careerAspects}`)}
+        ${renderDomainCard('◈', `Tiền bạc: Nhà 2 ${secondSign.name}`, `${secondSign.profile.money} Nhà 8 đối diện mô tả tài chính chung, nợ, đầu tư và sự phụ thuộc nguồn lực; nên dùng kết quả như câu hỏi quản trị, không phải khuyến nghị đầu tư.`)}
+        ${renderDomainCard('✚', `Nhịp sống: Nhà 6 ${sixthSign.name}`, `${sixthSign.profile.wellbeing} Sao Hỏa ${mars.name} ở Nhà ${houses.Mars} cho biết nơi năng lượng hành động dễ tăng cao.`, 'Không phải chẩn đoán y tế.')}
+      </div></section>
+      <section class="report-section"><div class="report-title"><span>03</span><div><small>GÓC HỢP</small><h3>Các dòng hỗ trợ và ma sát nổi bật</h3></div></div><div class="aspect-list">${aspectRows}</div></section>
+      <section class="report-section"><div class="report-title"><span>04</span><div><small>12 THÁNG BIỂU TƯỢNG</small><h3>Cửa sổ thuận lợi và giai đoạn cần thận trọng</h3></div></div><div class="transit-timeline">${forecastCards}</div><p class="method-note">Dự báo dùng các góc hợp gần nhất của Sao Kim, Sao Hỏa, Sao Mộc và Sao Thổ với một số điểm cá nhân. Đây không phải lịch sự kiện chắc chắn và không dự báo tai nạn hay bệnh tật.</p></section>
+      ${exact ? '' : '<div class="safety-note"><strong>Độ chính xác giới hạn:</strong> Astronomy Engine chưa tải được. Các vị trí hành tinh đang dùng mô hình trung bình để minh họa; không nên dùng phần này làm bản luận giải chuyên sâu.</div>'}`;
   }
 
   function initDailyMessage() {
     const now = new Date();
+    const profile = loadProfile();
     const seed = Number(`${now.getFullYear()}${now.getMonth() + 1}${now.getDate()}`);
     const messages = [
       ['Ngày của sự sáng rõ', 'Chậm lại một nhịp để nhìn thấy điều vốn đã ở trước mắt.'],
       ['Ngày của lựa chọn nhỏ', 'Một quyết định nhẹ nhưng nhất quán có thể thay đổi cả nhịp tuần.'],
       ['Ngày của kết nối', 'Một cuộc trò chuyện chân thành có thể mở nút thắt lâu nay.'],
       ['Ngày của sắp xếp', 'Dọn một khoảng trống bên ngoài để tạo chỗ cho suy nghĩ bên trong.'],
-      ['Ngày của lòng can đảm', 'Hãy làm điều đúng với giá trị của bạn, dù chỉ bằng một bước nhỏ.'],
+      ['Ngày của lòng can đảm', 'Hãy làm điều đúng với giá trị của bạn bằng một bước có thể kiểm chứng.'],
       ['Ngày của sự dịu lại', 'Không phải mọi việc đều cần giải quyết bằng cách cố mạnh hơn.'],
-      ['Ngày của trí tò mò', 'Thay một phán đoán bằng một câu hỏi và quan sát điều thay đổi.']
+      ['Ngày của trí tò mò', 'Thay một phán đoán bằng một câu hỏi và quan sát điều thay đổi.'],
+      ['Ngày của hoàn tất', 'Đóng một việc nhỏ để năng lượng quay trở lại.']
     ];
     const item = messages[seed % messages.length];
     $('#dailyTitle').textContent = item[0];
     $('#dailyText').textContent = item[1];
-    $('#dailyNumber').textContent = reduceNumber(seed);
+    if (profile.date) {
+      const py = personalYearNumber(profile.date, now.getFullYear());
+      $('#dailyNumber').textContent = reduceNumber(py + now.getMonth() + 1 + now.getDate(), false);
+    } else $('#dailyNumber').textContent = reduceNumber(seed, false);
+  }
+
+  function syncForms({ name, date, time, timezone, city, latitude, longitude, timeUnknown }) {
+    if (name !== undefined) ['birthName', 'numName'].forEach(id => { $(`#${id}`).value = name; });
+    if (date !== undefined) ['birthDate', 'numDate', 'chartDate'].forEach(id => { $(`#${id}`).value = date; });
+    if (time !== undefined) ['birthTime', 'chartTime'].forEach(id => { $(`#${id}`).value = time || '12:00'; });
+    if (timezone !== undefined) ['birthTimezone', 'chartTimezone'].forEach(id => { const el = $(`#${id}`); if (el) el.value = String(timezone); });
+    if (city !== undefined) ['birthCity', 'chartCity'].forEach(id => { const el = $(`#${id}`); if (el && [...el.options].some(option => option.value === city)) el.value = city; });
+    if (latitude !== undefined) ['birthLat', 'chartLat'].forEach(id => { const el = $(`#${id}`); if (el) el.value = latitude; });
+    if (longitude !== undefined) ['birthLon', 'chartLon'].forEach(id => { const el = $(`#${id}`); if (el) el.value = longitude; });
+    if (timeUnknown !== undefined && $('#birthTimeUnknown')) $('#birthTimeUnknown').checked = Boolean(timeUnknown);
+  }
+
+  function refreshBirthInputState() {
+    const unknown = $('#birthTimeUnknown')?.checked;
+    if ($('#birthTime')) $('#birthTime').disabled = Boolean(unknown);
+    if ($('#birthManualCoords') && $('#birthCity')) $('#birthManualCoords').classList.toggle('hidden', $('#birthCity').value !== 'manual');
+    if ($('#manualCoords') && $('#chartCity')) $('#manualCoords').classList.toggle('hidden', $('#chartCity').value !== 'manual');
   }
 
   function fillSavedProfile() {
     const profile = loadProfile();
     updateProfileChip(profile);
-    if (profile.name) {
-      $('#birthName').value = profile.name;
-      $('#numName').value = profile.name;
-    }
-    if (profile.date) {
-      $('#birthDate').value = profile.date;
-      $('#numDate').value = profile.date;
-      $('#chartDate').value = profile.date;
-    }
-    if (profile.time) {
-      $('#birthTime').value = profile.time;
-      $('#chartTime').value = profile.time;
-    }
+    syncForms(profile);
+    refreshBirthInputState();
+  }
+
+  function fillForecastYears() {
+    $('#birthForecastYear').innerHTML = Array.from({ length: 15 }, (_, i) => CURRENT_YEAR - 5 + i).map(year => `<option value="${year}" ${year === CURRENT_YEAR ? 'selected' : ''}>${year}</option>`).join('');
   }
 
   function clearStoredData() {
     safeStorageRemove(STORAGE_KEY);
     updateProfileChip({});
-    ['birthName','birthDate','numName','numDate','chartDate'].forEach(id => { $(`#${id}`).value = ''; });
+    ['birthName','birthDate','numName','numDate','chartDate','partnerName','partnerDate','birthLat','birthLon'].forEach(id => { const el = $(`#${id}`); if (el) el.value = ''; });
     $('#birthResult').className = 'result-card glass-card empty-state';
-    $('#birthResult').innerHTML = '<div class="empty-orb">☼</div><h3>Chờ ngày sinh của bạn</h3><p>Kết quả sẽ xuất hiện ở đây, gồm cung hoàng đạo, Can Chi, con giáp, ngũ hành thiên can và thông điệp chiêm nghiệm.</p>';
+    $('#birthResult').innerHTML = '<div class="empty-orb">☼</div><h3>Chờ dữ liệu ngày sinh</h3><p>Kết quả sẽ gồm bản chất, tình yêu, sự nghiệp, tiền bạc, nhịp sống, bốn giai đoạn cuộc đời và lịch các năm nổi bật.</p>';
     $('#numerologyResult').className = 'result-card glass-card empty-state';
-    $('#numerologyResult').innerHTML = '<div class="empty-orb">∞</div><h3>Chưa có bản đồ số</h3><p>Điền họ tên và ngày sinh để tính 6 chỉ số cốt lõi.</p>';
+    $('#numerologyResult').innerHTML = '<div class="empty-orb">∞</div><h3>Chưa có bản đồ số</h3><p>Kết quả sẽ có chỉ số cốt lõi, biểu đồ ngày sinh, Đỉnh cao, Thử thách, các năm và tháng cá nhân.</p>';
+    if ($('#birthTimeUnknown')) $('#birthTimeUnknown').checked = false;
+    if ($('#birthTime')) $('#birthTime').disabled = false;
     clearFacePhoto();
     toast('Đã xóa dữ liệu lưu trên thiết bị.');
   }
 
   function init() {
+    if (!D) return;
     $$('[data-route]').forEach(button => button.addEventListener('click', () => routeTo(button.dataset.route)));
     $('#menuToggle').addEventListener('click', () => document.body.classList.toggle('menu-open'));
-    $('#dismissNotice').addEventListener('click', () => {
-      $('.notice').classList.add('hidden');
-      safeStorageSet(NOTICE_KEY, '1');
-    });
+    $('#dismissNotice').addEventListener('click', () => { $('.notice').classList.add('hidden'); safeStorageSet(NOTICE_KEY, '1'); });
     if (safeStorageGet(NOTICE_KEY)) $('.notice').classList.add('hidden');
 
     $('#birthForm').addEventListener('submit', renderBirth);
     $('#numerologyForm').addEventListener('submit', renderNumerology);
+    $('#calculateCompatibility').addEventListener('click', renderCompatibility);
     $('#drawTarot').addEventListener('click', drawTarot);
     $('#faceForm').addEventListener('submit', renderFace);
-    $('#facePhoto').addEventListener('change', event => {
-      const [file] = event.target.files;
-      if (file) showFacePhoto(file);
-    });
+    $('#facePhoto').addEventListener('change', event => { const [file] = event.target.files; if (file) showFacePhoto(file); });
     $('#removeFacePhoto').addEventListener('click', clearFacePhoto);
     $('#chartForm').addEventListener('submit', renderChart);
     $('#chartCity').addEventListener('change', event => $('#manualCoords').classList.toggle('hidden', event.target.value !== 'manual'));
+    $('#birthCity').addEventListener('change', refreshBirthInputState);
+    $('#birthTimeUnknown').addEventListener('change', refreshBirthInputState);
     $('#clearData').addEventListener('click', clearStoredData);
+    $('#printResult').addEventListener('click', () => window.print());
 
+    const today = new Date().toISOString().slice(0, 10);
+    ['birthDate', 'numDate', 'chartDate', 'partnerDate'].forEach(id => { $(`#${id}`).max = today; });
+    fillForecastYears();
     fillSavedProfile();
     initDailyMessage();
     const initialRoute = location.hash.replace('#', '');
     routeTo($(`#view-${initialRoute}`) ? initialRoute : 'home');
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
     }
   }
 

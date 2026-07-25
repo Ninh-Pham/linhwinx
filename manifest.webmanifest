@@ -1,8 +1,9 @@
 {
-  "name": "LinhWinx · Không gian huyền học",
+  "name": "LinhWinx 3.0 - Bản đồ cuộc đời chuyên sâu",
   "short_name": "LinhWinx",
-  "description": "Ứng dụng chiêm nghiệm qua ngày sinh, thần số học, Tarot, nhân tướng học tự chọn và bản đồ sao.",
+  "description": "Bản đồ cuộc đời chuyên sâu chi tiết qua ngày sinh, thần số học, Tarot, nhân tướng tự quan sát và bản đồ sao.",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0a0611",
   "theme_color": "#12091f",

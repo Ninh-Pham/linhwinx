@@ -1,0 +1,16 @@
+CẬP NHẬT LINHWINX 3.0 LÊN GITHUB PAGES
+
+1. Giải nén file LinhWinx-3.0-GitHub-Pages.zip.
+2. Mở repository LinhWinx trên GitHub.
+3. Chọn Add file -> Upload files.
+4. Kéo toàn bộ file và thư mục bên trong gói đã giải nén lên thư mục gốc repository.
+5. Ghi đè các file cũ.
+6. Đảm bảo file insights.js nằm cùng cấp với index.html, data.js và app.js.
+7. Không xóa thư mục .github/workflows đang có trong repository.
+8. Commit trực tiếp vào nhánh main.
+9. Chờ Actions có dấu tích xanh.
+10. Mở website và bấm Ctrl + Shift + R.
+
+Nếu giao diện cũ vẫn xuất hiện:
+- Mở Chrome DevTools -> Application -> Service Workers -> Unregister.
+- Xóa Site data rồi tải lại trang.

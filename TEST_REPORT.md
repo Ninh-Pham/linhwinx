@@ -1,26 +1,34 @@
-# LinhWinx — báo cáo kiểm tra
+# Báo cáo kiểm thử LinhWinx 3.0
 
 Ngày kiểm tra: 25/07/2026
 
-## Kiểm tra tĩnh
+## Kiểm tra kỹ thuật đã hoàn tất
 
-- JavaScript vượt qua `node --check`.
-- HTML có đầy đủ các section và id cần cho 5 module.
-- Local HTTP server trả về `200 OK` cho trang chính.
+- `data.js`, `insights.js`, `app.js` và `sw.js` vượt qua `node --check`.
+- Máy chủ local trả HTTP 200 cho `index.html`, `app.js`, `data.js`, `insights.js`, CSS, manifest và icon.
+- Smoke test bằng Node với DOM giả lập đã chạy thành công luồng Hồ sơ cuộc đời.
+- Hồ sơ thử nghiệm tạo được:
+  - Đường đời và các chỉ số tên.
+  - 3 Chu kỳ Giai đoạn.
+  - 4 Đỉnh cao và 4 Thử thách.
+  - Hơn 20 mốc cuộc đời đã chọn lọc.
+  - 12 tháng dự báo cho năm lựa chọn.
+  - Bảng xếp hạng nghề nghiệp.
+  - Kết quả HTML hơn 35.000 ký tự, có đủ phần tổng quan, nghề nghiệp, tình yêu, hôn nhân và gia đình.
+- Mọi ID mới trong form ngày sinh đều tồn tại trong `index.html`.
+- `insights.js` được tải trước `app.js`.
+- Service worker đã thêm `insights.js` vào bộ tài nguyên lõi và đổi cache sang phiên bản 3.
 
-## Smoke test bằng Chromium/Playwright
+## Kiểm tra nghiệp vụ
 
-Đã chạy các thao tác tự động sau:
+- Khi đánh dấu không biết giờ sinh, app không dùng Cung Mọc và 12 nhà.
+- Phần con cái chỉ phân tích phong cách nuôi dưỡng, không dự báo số con, giới tính hoặc khả năng sinh sản.
+- Nhãn thận trọng không được diễn đạt như tai nạn hoặc bệnh tật chắc chắn.
+- Phần nghề nghiệp ghi rõ điểm số là điểm phù hợp biểu tượng, không phải kiểm tra năng lực.
+- Phần tài chính ghi rõ không dùng kết quả làm khuyến nghị đầu tư.
 
-1. Chuyển từ trang chủ sang module Ngày sinh.
-2. Nhập `Nguyễn Minh Anh`, ngày `15/08/1998`; kết quả trả về cung Sư Tử.
-3. Tạo thần số học; hiển thị đủ 6 thẻ chỉ số.
-4. Rút trải bài Tarot 3 lá; hiển thị đủ 3 lá không trùng.
-5. Tạo bản tự quan sát nhân tướng học; hiển thị đủ 6 nhóm đặc điểm.
-6. Tạo bản đồ sao ở chế độ ngoại tuyến; hiển thị đủ 10 thiên thể và vòng hoàng đạo.
-7. Không ghi nhận JavaScript page error trong chuỗi thao tác trên.
-8. Kiểm tra responsive ở viewport 390 × 844; menu mobile và bố cục một cột hoạt động.
+## Giới hạn môi trường kiểm thử
 
-## Giới hạn kiểm tra
+Chromium headless trong môi trường đóng gói bị treo do thiếu dịch vụ DBus, nên không thể hoàn tất ảnh chụp giao diện tự động. Thay vào đó đã thực hiện kiểm tra cú pháp, khởi tạo, luồng tính toán, render HTML và tài nguyên HTTP.
 
-Môi trường kiểm tra không truy cập CDN công cộng, nên nhánh Astronomy Engine trực tuyến chưa được chạy tại đây. Nhánh ngoại tuyến và cơ chế tự chuyển chế độ đã được kiểm tra. Khi chạy trên máy có Internet, app tải Astronomy Engine 2.1.19 từ jsDelivr.
+Sau khi cập nhật GitHub Pages, nên thử nhanh trên Chrome máy tính và điện thoại, đặc biệt với hồ sơ có và không có giờ sinh.

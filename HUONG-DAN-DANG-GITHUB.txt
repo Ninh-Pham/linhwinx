@@ -1,0 +1,17 @@
+LINHWINX - HUONG DAN DANG LEN GITHUB PAGES
+
+1. Tao repository moi tren GitHub.
+2. Chon Add file > Upload files.
+3. Giai nen file ZIP.
+4. Keo TOAN BO file va thu muc nhin thay vao GitHub.
+5. Commit changes.
+6. Vao Settings > Pages.
+7. Source: Deploy from a branch.
+8. Branch: main.
+9. Folder: /(root).
+10. Bam Save.
+
+QUAN TRONG:
+index.html, app.js va styles.css phai nam ngay ngoai cung repository.
+Khong tai ca thu muc boc ngoai vao thanh mot thu muc con.
+Ban nay khong can thu muc .github.

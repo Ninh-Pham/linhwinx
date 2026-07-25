@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12091f" />
+  <meta name="description" content="LinhWinx - không gian chiêm nghiệm qua ngày sinh, thần số học, Tarot, nhân tướng học tự chọn và bản đồ sao." />
+  <title>LinhWinx · Không gian huyền học</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="star-field" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <button class="brand" data-route="home" aria-label="Về trang chủ">
+        <img src="assets/icon.svg" alt="" />
+        <span><strong>LinhWinx</strong><small>Huyền học & chiêm nghiệm</small></span>
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-route="home"><span>✦</span> Tổng quan</button>
+        <button class="nav-item" data-route="birth"><span>☀</span> Ngày sinh</button>
+        <button class="nav-item" data-route="numerology"><span>∞</span> Thần số học</button>
+        <button class="nav-item" data-route="tarot"><span>🜁</span> Bài Tarot</button>
+        <button class="nav-item" data-route="face"><span>◉</span> Nhân tướng học</button>
+        <button class="nav-item" data-route="chart"><span>☾</span> Bản đồ sao</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="lock">⌁</span>
+        <div><strong>Dữ liệu riêng tư</strong><small>Thông tin được xử lý trên thiết bị của bạn.</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+        <div>
+          <p class="eyebrow" id="pageEyebrow">LINHWINX ORACLE</p>
+          <h1 id="pageTitle">Không gian huyền học của bạn</h1>
+        </div>
+        <button class="profile-chip" data-route="birth" title="Cập nhật hồ sơ">
+          <span id="profileInitial">L</span>
+          <span><strong id="profileName">Khách ghé thăm</strong><small id="profileMeta">Chưa có ngày sinh</small></span>
+        </button>
+      </header>
+
+      <div class="notice" role="note">
+        <span>✧</span>
+        <p>Nội dung trong LinhWinx mang tính giải trí và tự chiêm nghiệm, không phải sự thật tuyệt đối và không thay thế tư vấn y tế, pháp lý hoặc tài chính.</p>
+        <button id="dismissNotice" aria-label="Ẩn thông báo">×</button>
+      </div>
+
+      <section class="view active" id="view-home" data-title="Không gian huyền học của bạn" data-eyebrow="LINHWINX ORACLE">
+        <div class="hero-grid">
+          <article class="hero-card glass-card">
+            <div class="hero-copy">
+              <span class="kicker">MỞ CÁNH CỬA NỘI TÂM</span>
+              <h2>Đừng tìm một lời phán.<br />Hãy tìm một góc nhìn mới.</h2>
+              <p>Kết hợp ngày sinh, con số, biểu tượng Tarot và các lớp bản đồ sao để tạo nên một hành trình khám phá bản thân nhẹ nhàng, riêng tư.</p>
+              <div class="hero-actions">
+                <button class="primary-btn" data-route="birth">Bắt đầu từ ngày sinh <span>→</span></button>
+                <button class="ghost-btn" data-route="tarot">Rút một lá bài</button>
+              </div>
+            </div>
+            <div class="crystal-scene" aria-hidden="true">
+              <div class="orbit orbit-a"><i>✦</i></div>
+              <div class="orbit orbit-b"><i>☾</i></div>
+              <div class="crystal-ball"><span>LW</span></div>
+              <div class="crystal-base"></div>
+            </div>
+          </article>
+
+          <article class="daily-card glass-card">
+            <span class="kicker">NĂNG LƯỢNG HÔM NAY</span>
+            <div class="daily-symbol">✺</div>
+            <h3 id="dailyTitle">Ngày của sự sáng rõ</h3>
+            <p id="dailyText">Chậm lại một nhịp để nhìn thấy điều vốn đã ở trước mắt.</p>
+            <div class="lucky-row"><span>Con số gợi ý</span><strong id="dailyNumber">7</strong></div>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="kicker">CHỌN CÁNH CỬA</span><h2>Năm cách để soi chiếu bản thân</h2></div>
+          <p>Mỗi phương pháp là một lăng kính khác nhau. Hãy dùng chúng như công cụ đặt câu hỏi, không phải để trao quyền quyết định cho vận may.</p>
+        </div>
+
+        <div class="oracle-grid">
+          <button class="oracle-card" data-route="birth"><span class="oracle-icon sun">☀</span><small>NGÀY SINH</small><h3>Cung hoàng đạo & Can Chi</h3><p>Khám phá biểu tượng theo ngày sinh, con giáp và ngũ hành thiên can.</p><b>Khám phá →</b></button>
+          <button class="oracle-card" data-route="numerology"><span class="oracle-icon infinity">∞</span><small>THẦN SỐ HỌC</small><h3>Bản đồ những con số</h3><p>Tính đường đời, biểu đạt, linh hồn, nhân cách và năm cá nhân.</p><b>Tính chỉ số →</b></button>
+          <button class="oracle-card" data-route="tarot"><span class="oracle-icon tarot">🜁</span><small>TAROT</small><h3>Thông điệp biểu tượng</h3><p>Rút 1 hoặc 3 lá Major Arcana với diễn giải xuôi và ngược.</p><b>Rút bài →</b></button>
+          <button class="oracle-card" data-route="face"><span class="oracle-icon face">◉</span><small>NHÂN TƯỚNG HỌC</small><h3>Tự quan sát đường nét</h3><p>Chọn đặc điểm bạn tự nhận thấy; ảnh chỉ hiển thị tại máy và không được phân tích.</p><b>Bắt đầu →</b></button>
+          <button class="oracle-card" data-route="chart"><span class="oracle-icon moon">☾</span><small>BẢN ĐỒ SAO</small><h3>Bầu trời lúc chào đời</h3><p>Hiển thị vị trí biểu tượng của Mặt Trời, Mặt Trăng và các hành tinh.</p><b>Lập bản đồ →</b></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-birth" data-title="Luận giải theo ngày sinh" data-eyebrow="BIRTH ORACLE">
+        <div class="workspace-grid">
+          <article class="form-card glass-card">
+            <div class="card-head"><span class="card-glyph">☀</span><div><span class="kicker">HỒ SƠ CƠ BẢN</span><h2>Ngày bạn bước vào thế giới</h2></div></div>
+            <form id="birthForm" class="stack-form">
+              <label>Họ và tên<input id="birthName" type="text" maxlength="80" placeholder="Ví dụ: Nguyễn Minh Anh" autocomplete="name" /></label>
+              <label>Ngày sinh<input id="birthDate" type="date" required /></label>
+              <label>Giờ sinh <span class="optional">không bắt buộc</span><input id="birthTime" type="time" value="12:00" /></label>
+              <button class="primary-btn full" type="submit">Mở bản luận giải <span>✦</span></button>
+            </form>
+          </article>
+          <article class="result-card glass-card empty-state" id="birthResult">
+            <div class="empty-orb">☼</div><h3>Chờ ngày sinh của bạn</h3><p>Kết quả sẽ xuất hiện ở đây, gồm cung hoàng đạo, Can Chi, con giáp, ngũ hành thiên can và thông điệp chiêm nghiệm.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-numerology" data-title="Bản đồ thần số học" data-eyebrow="NUMEROLOGY MATRIX">
+        <div class="workspace-grid">
+          <article class="form-card glass-card">
+            <div class="card-head"><span class="card-glyph">∞</span><div><span class="kicker">PYTHAGOREAN SYSTEM</span><h2>Những con số cốt lõi</h2></div></div>
+            <form id="numerologyForm" class="stack-form">
+              <label>Họ tên khai sinh<input id="numName" type="text" maxlength="100" required placeholder="Nhập đầy đủ họ tên" /></label>
+              <label>Ngày sinh<input id="numDate" type="date" required /></label>
+              <button class="primary-btn full" type="submit">Tính bản đồ số <span>→</span></button>
+            </form>
+            <p class="microcopy">Tên tiếng Việt được bỏ dấu và chuyển “Đ” thành “D” trước khi quy đổi theo bảng chữ cái Pythagoras.</p>
+          </article>
+          <article class="result-card glass-card empty-state" id="numerologyResult">
+            <div class="empty-orb">∞</div><h3>Chưa có bản đồ số</h3><p>Điền họ tên và ngày sinh để tính 6 chỉ số: Đường đời, Ngày sinh, Thái độ, Biểu đạt, Linh hồn và Nhân cách.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-tarot" data-title="Trải bài Tarot" data-eyebrow="MAJOR ARCANA">
+        <article class="tarot-intro glass-card">
+          <div><span class="kicker">22 LÁ ẨN CHÍNH</span><h2>Đặt câu hỏi, rồi để biểu tượng mở ra một hướng nhìn</h2><p>Hãy ưu tiên câu hỏi mở như “Mình cần hiểu điều gì?” thay vì câu hỏi đòi một lời khẳng định chắc chắn.</p></div>
+          <div class="tarot-controls">
+            <label>Câu hỏi của bạn<input id="tarotQuestion" type="text" maxlength="180" placeholder="Ví dụ: Tôi nên chú ý điều gì trong công việc?" /></label>
+            <label>Kiểu trải<select id="tarotSpread"><option value="1">Một lá — thông điệp chính</option><option value="3">Ba lá — quá khứ / hiện tại / hướng đi</option></select></label>
+            <button class="primary-btn" id="drawTarot">Xáo và rút bài ✦</button>
+          </div>
+        </article>
+        <div class="tarot-table" id="tarotTable">
+          <div class="tarot-placeholder"><div class="card-back"><span>LW</span></div><p>Bộ bài đang chờ câu hỏi của bạn.</p></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-face" data-title="Nhân tướng học tự quan sát" data-eyebrow="FACE REFLECTION">
+        <div class="face-grid">
+          <article class="form-card glass-card">
+            <div class="card-head"><span class="card-glyph">◉</span><div><span class="kicker">KHÔNG NHẬN DIỆN TỰ ĐỘNG</span><h2>Tự chọn đặc điểm bạn quan sát</h2></div></div>
+            <div class="privacy-panel"><strong>Ảnh chỉ để bạn đối chiếu.</strong><p>LinhWinx không tải ảnh lên, không nhận diện danh tính và không dùng ảnh để tự động suy đoán tính cách.</p></div>
+            <label class="upload-box" for="facePhoto"><input id="facePhoto" type="file" accept="image/*" /><span>＋</span><strong>Chọn ảnh tham khảo</strong><small>Ảnh nằm trong phiên làm việc trên máy</small></label>
+            <div id="facePreviewWrap" class="face-preview hidden"><img id="facePreview" alt="Ảnh người dùng chọn để tự đối chiếu" /><button id="removeFacePhoto" type="button">Xóa ảnh</button></div>
+            <form id="faceForm" class="stack-form compact">
+              <label>Dáng khuôn mặt<select id="faceShape"><option value="oval">Trái xoan</option><option value="round">Tròn</option><option value="square">Vuông</option><option value="long">Dài</option><option value="heart">Trái tim</option></select></label>
+              <label>Vầng trán<select id="forehead"><option value="broad">Rộng, thoáng</option><option value="balanced">Cân đối</option><option value="low">Thấp, gọn</option></select></label>
+              <label>Ánh mắt<select id="eyes"><option value="bright">Sáng, linh hoạt</option><option value="calm">Điềm tĩnh</option><option value="deep">Sâu, trầm</option></select></label>
+              <label>Dáng mũi<select id="nose"><option value="straight">Thẳng, cân đối</option><option value="soft">Mềm, đầu mũi tròn</option><option value="prominent">Nổi bật, sống rõ</option></select></label>
+              <label>Khóe miệng<select id="mouth"><option value="up">Hơi hướng lên</option><option value="balanced">Cân bằng</option><option value="firm">Nét rõ, khép chắc</option></select></label>
+              <label>Cằm<select id="chin"><option value="rounded">Tròn</option><option value="defined">Rõ nét</option><option value="pointed">Thon, nhọn</option></select></label>
+              <button class="primary-btn full" type="submit">Tạo bản tự quan sát</button>
+            </form>
+          </article>
+          <article class="result-card glass-card empty-state" id="faceResult">
+            <div class="empty-orb">◉</div><h3>Gương soi biểu tượng</h3><p>Phần này dựa trên mô tả dân gian và lựa chọn chủ động của bạn, không phải đánh giá khoa học hay chẩn đoán con người.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-chart" data-title="Bản đồ sao cá nhân" data-eyebrow="NATAL SKY MAP">
+        <div class="chart-layout">
+          <article class="form-card glass-card chart-form-card">
+            <div class="card-head"><span class="card-glyph">☾</span><div><span class="kicker">BẦU TRỜI KHI CHÀO ĐỜI</span><h2>Dữ liệu sinh</h2></div></div>
+            <form id="chartForm" class="stack-form compact">
+              <label>Ngày sinh<input id="chartDate" type="date" required /></label>
+              <label>Giờ sinh<input id="chartTime" type="time" value="12:00" required /></label>
+              <label>Múi giờ<select id="chartTimezone"><option value="7">UTC+7 · Việt Nam</option><option value="8">UTC+8</option><option value="9">UTC+9</option><option value="0">UTC+0</option><option value="-5">UTC-5</option><option value="-8">UTC-8</option></select></label>
+              <label>Nơi sinh<select id="chartCity"><option value="21.0285,105.8542">Hà Nội</option><option value="10.8231,106.6297">TP. Hồ Chí Minh</option><option value="16.0544,108.2022">Đà Nẵng</option><option value="20.8449,106.6881">Hải Phòng</option><option value="10.0452,105.7469">Cần Thơ</option><option value="12.2388,109.1967">Nha Trang</option><option value="11.9404,108.4583">Đà Lạt</option><option value="manual">Nhập tọa độ khác</option></select></label>
+              <div id="manualCoords" class="coord-row hidden"><label>Vĩ độ<input id="chartLat" type="number" min="-90" max="90" step="0.0001" value="21.0285" /></label><label>Kinh độ<input id="chartLon" type="number" min="-180" max="180" step="0.0001" value="105.8542" /></label></div>
+              <button class="primary-btn full" type="submit">Lập bản đồ sao ✦</button>
+            </form>
+            <p class="microcopy">Khi có kết nối mạng, app dùng Astronomy Engine từ CDN để tính vị trí thiên văn. Nếu ngoại tuyến, app chuyển sang mô hình biểu tượng rút gọn và ghi rõ trạng thái.</p>
+          </article>
+          <article class="natal-card glass-card" id="chartResult">
+            <div class="chart-empty"><div class="zodiac-placeholder">☉<span>☾</span></div><h3>Chưa có bản đồ sao</h3><p>Nhập thời gian và nơi sinh để dựng vòng hoàng đạo.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer"><span>© 2026 LinhWinx</span><span>Thiết kế cho sự tự chiêm nghiệm có trách nhiệm.</span><button id="clearData">Xóa dữ liệu đã lưu</button></footer>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Điều hướng di động">
+    <button class="active" data-route="home"><span>✦</span><small>Nhà</small></button>
+    <button data-route="birth"><span>☀</span><small>Ngày sinh</small></button>
+    <button data-route="numerology"><span>∞</span><small>Con số</small></button>
+    <button data-route="tarot"><span>🜁</span><small>Tarot</small></button>
+    <button data-route="chart"><span>☾</span><small>Bản đồ</small></button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

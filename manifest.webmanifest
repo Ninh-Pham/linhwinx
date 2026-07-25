@@ -1,0 +1,12 @@
+{
+  "name": "LinhWinx · Không gian huyền học",
+  "short_name": "LinhWinx",
+  "description": "Ứng dụng chiêm nghiệm qua ngày sinh, thần số học, Tarot, nhân tướng học tự chọn và bản đồ sao.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0611",
+  "theme_color": "#12091f",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

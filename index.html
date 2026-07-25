@@ -2,10 +2,10 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#12091f" />
   <meta name="description" content="LinhWinx - hồ sơ huyền học chi tiết qua ngày sinh, thần số học, Tarot, nhân tướng học AI có xác nhận và bản đồ sao." />
-  <title>LinhWinx 7.0 · Hỏi LinhWinx</title>
+  <title>LinhWinx 7.1 · Tối ưu cho điện thoại</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
@@ -36,10 +36,11 @@
   </section>
   <div class="star-field" aria-hidden="true"></div>
   <div class="app-shell">
-    <aside class="sidebar" aria-label="Điều hướng chính">
+    <aside class="sidebar" id="mobileSidebar" aria-label="Điều hướng chính">
+      <button class="sidebar-close" id="sidebarCloseButton" type="button" aria-label="Đóng danh mục">×</button>
       <button class="brand" data-route="home" aria-label="Về trang chủ">
         <img src="assets/icon.svg" alt="" />
-        <span><strong>LinhWinx</strong><small>Bản đồ cuộc đời 7.0</small></span>
+        <span><strong>LinhWinx</strong><small>Bản đồ cuộc đời 7.1</small></span>
       </button>
       <nav class="nav-list">
         <button class="nav-item active" data-route="home"><span>✦</span> Tổng quan</button>
@@ -74,13 +75,13 @@
         <button id="dismissNotice" aria-label="Ẩn thông báo">×</button>
       </div>
 
-      <section class="view active" id="view-home" data-title="Hồ sơ huyền học toàn diện" data-eyebrow="LINHWINX 7.0">
+      <section class="view active" id="view-home" data-title="Hồ sơ huyền học toàn diện" data-eyebrow="LINHWINX 7.1">
         <div class="hero-grid">
           <article class="hero-card glass-card">
             <div class="hero-copy">
               <span class="kicker">HỒ SƠ CUỘC ĐỜI MỚI</span>
               <h2>Không chỉ một lời phán.<br />Là cả một bản đồ giai đoạn.</h2>
-              <p>LinhWinx 7.0 kết hợp tên khai sinh, ngày giờ nơi sinh, chu kỳ thần số học và bản đồ sao để dựng một hồ sơ dài hạn: các chương cuộc đời, mốc chuyển tiếp, nghề nghiệp phù hợp, tình yêu, hôn nhân, gia đình và lịch thuận lợi – thận trọng theo năm tháng.</p>
+              <p>LinhWinx 7.1 kết hợp tên khai sinh, ngày giờ nơi sinh, chu kỳ thần số học và bản đồ sao để dựng một hồ sơ dài hạn: các chương cuộc đời, mốc chuyển tiếp, nghề nghiệp phù hợp, tình yêu, hôn nhân, gia đình và lịch thuận lợi – thận trọng theo năm tháng.</p>
               <div class="hero-actions">
                 <button class="primary-btn" data-route="birth">Tạo hồ sơ cuộc đời <span>→</span></button>
                 <button class="ghost-btn" data-route="tarot">Trải bài ngay</button>
@@ -241,7 +242,7 @@
       <section class="view" id="view-tarot" data-title="Tarot 78 lá chuyên sâu" data-eyebrow="TAROT KHÔNG GIAN TRẢI BÀI">
         <article class="tarot-studio glass-card">
           <div class="tarot-studio-head">
-            <div><span class="kicker">22 ẨN CHÍNH · 56 ẨN PHỤ · 78 Ý NGHĨA RIÊNG</span><h2>Một câu hỏi rõ. Một trải bài đúng mục đích. Một câu chuyện có thể hành động.</h2><p>LinhWinx 7.0 không còn dùng câu hỏi như phần trang trí. Hệ thống nhận diện chủ đề, kiểm tra chất lượng câu hỏi, đề xuất cách viết lại và tự chọn trải bài phù hợp trước khi ghép ý nghĩa từng lá theo đúng vị trí.</p></div>
+            <div><span class="kicker">22 ẨN CHÍNH · 56 ẨN PHỤ · 78 Ý NGHĨA RIÊNG</span><h2>Một câu hỏi rõ. Một trải bài đúng mục đích. Một câu chuyện có thể hành động.</h2><p>LinhWinx 7.1 không còn dùng câu hỏi như phần trang trí. Hệ thống nhận diện chủ đề, kiểm tra chất lượng câu hỏi, đề xuất cách viết lại và tự chọn trải bài phù hợp trước khi ghép ý nghĩa từng lá theo đúng vị trí.</p></div>
             <div class="tarot-source-badge"><span>RWS</span><div><strong>Hệ Rider–Waite–Smith</strong><small>Tham khảo Waite, Biddy Tarot, Labyrinthos và Learning the Tarot; toàn bộ lời Việt được biên soạn mới.</small></div></div>
           </div>
 
@@ -465,18 +466,18 @@
         </div>
       </section>
 
-      <footer class="footer"><span>© 2026 LinhWinx 7.0</span><span class="footer-owner">Một sản phẩm của <strong>NinhPham</strong></span><span>Nội dung biểu tượng, không phải dự đoán chắc chắn.</span><button id="printResult">In kết quả đang xem</button><button id="clearData">Xóa dữ liệu đã lưu</button></footer>
+      <footer class="footer"><span>© 2026 LinhWinx 7.1</span><span class="footer-owner">Một sản phẩm của <strong>NinhPham</strong></span><span>Nội dung biểu tượng, không phải dự đoán chắc chắn.</span><button id="printResult">In kết quả đang xem</button><button id="clearData">Xóa dữ liệu đã lưu</button></footer>
     </main>
   </div>
 
-  <nav class="mobile-nav" aria-label="Điều hướng di động">
-    <button class="active" data-route="home"><span>✦</span><small>Nhà</small></button>
-    <button data-route="ask"><span>✧</span><small>Hỏi</small></button>
-    <button data-route="birth"><span>☀</span><small>Cuộc đời</small></button>
-    <button data-route="numerology"><span>∞</span><small>Con số</small></button>
+  <div class="mobile-menu-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
+  <button class="mobile-top-button" id="mobileTopButton" type="button" aria-label="Lên đầu trang">↑</button>
+  <nav class="mobile-nav" aria-label="Điều hướng nhanh trên điện thoại">
+    <button class="active" data-route="home"><span>✦</span><small>Trang chủ</small></button>
+    <button data-route="ask"><span>✧</span><small>Hỏi đáp</small></button>
+    <button data-route="birth"><span>☀</span><small>Vận mệnh</small></button>
     <button data-route="tarot"><span>🜁</span><small>Tarot</small></button>
-    <button data-route="face"><span>◉</span><small>Tướng AI</small></button>
-    <button data-route="chart"><span>☾</span><small>Bản đồ</small></button>
+    <button id="mobileMoreButton" type="button" data-mobile-menu aria-controls="mobileSidebar" aria-expanded="false"><span>☰</span><small>Thêm</small></button>
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js" defer></script>

@@ -2007,3 +2007,331 @@ button.destiny-table-row.focused { background: rgba(255,255,255,.045); box-shado
   .ask-question-library { max-height: 360px; }
   .ask-library-group button { font-size: .92rem; }
 }
+
+
+/* ========================================================================== 
+   LinhWinx 7.1 · Mobile Experience
+   Thiết kế ưu tiên thao tác một tay, vùng an toàn màn hình và khả năng đọc.
+   ========================================================================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 84px;
+}
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button, a, input, select, textarea, summary { touch-action: manipulation; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 3px solid rgba(232, 200, 115, .38);
+  outline-offset: 2px;
+}
+.mobile-menu-backdrop,
+.mobile-top-button { display: none; }
+
+.sidebar-close { display: none; }
+
+@media (max-width: 900px) {
+  :root { --radius: 22px; }
+  body.menu-open { overflow: hidden; }
+  .main-content {
+    padding: 0 14px calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 55;
+    min-height: calc(68px + env(safe-area-inset-top, 0px));
+    margin: 0 -14px 14px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    gap: 10px;
+    border-bottom: 1px solid rgba(224, 193, 255, .11);
+    background: linear-gradient(180deg, rgba(10, 6, 17, .98), rgba(10, 6, 17, .91));
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .22);
+    backdrop-filter: blur(22px) saturate(1.15);
+  }
+  .topbar > div { min-width: 0; }
+  .topbar h1 {
+    overflow: hidden;
+    font-size: clamp(17px, 4.5vw, 23px);
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topbar .eyebrow { margin-bottom: 3px; font-size: 8px; letter-spacing: 1.35px; }
+  .menu-toggle,
+  .profile-chip,
+  .logout-btn { flex: 0 0 44px; width: 44px; min-height: 44px; height: 44px; }
+  .menu-toggle { border-radius: 14px; font-size: 19px; color: #f4df9c; }
+  .profile-chip { justify-content: center; padding: 3px; border-radius: 14px; }
+  .profile-chip > span:first-child { width: 34px; height: 34px; font-size: 13px; }
+  .profile-chip > span:last-child { display: none; }
+  .logout-btn { border-radius: 14px; }
+  .logout-btn small { display: none; }
+
+  .sidebar-close {
+    position: absolute;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(224,193,255,.15);
+    border-radius: 14px;
+    color: #eadff0;
+    background: rgba(255,255,255,.035);
+    font-size: 25px;
+  }
+  .sidebar {
+    width: min(86vw, 330px);
+    padding: calc(22px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 85;
+    border-right-color: rgba(232, 200, 115, .18);
+    background:
+      radial-gradient(circle at 15% 4%, rgba(168,106,247,.18), transparent 30%),
+      rgba(10, 6, 17, .985);
+  }
+  .brand { position: sticky; top: 0; z-index: 2; margin: -4px -3px 10px; padding: 4px 8px 18px; background: linear-gradient(rgba(10,6,17,.98) 70%, transparent); }
+  .nav-item { min-height: 50px; padding: 12px 14px; border-radius: 16px; font-size: 14px; }
+  .nav-item span { font-size: 21px; }
+  .mobile-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    background: rgba(3, 2, 7, .64);
+    backdrop-filter: blur(4px);
+    transition: opacity .22s ease;
+  }
+  body.menu-open .mobile-menu-backdrop { pointer-events: auto; opacity: 1; }
+
+  .mobile-nav {
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    min-height: 68px;
+    padding: 7px 6px;
+    border-radius: 23px;
+    border: 1px solid rgba(224, 193, 255, .18);
+    background: rgba(14, 8, 24, .94);
+    box-shadow: 0 18px 55px rgba(0,0,0,.52), inset 0 1px rgba(255,255,255,.04);
+    backdrop-filter: blur(24px) saturate(1.25);
+    overflow: visible;
+  }
+  .mobile-nav button {
+    position: relative;
+    min-width: 0;
+    min-height: 54px;
+    padding: 6px 2px 5px;
+    border-radius: 16px;
+    color: #9f90ac;
+    transition: transform .16s ease, color .16s ease, background .16s ease;
+  }
+  .mobile-nav button:active { transform: scale(.94); }
+  .mobile-nav button.active,
+  .mobile-nav button.menu-open-state {
+    color: #fff8e8;
+    background: linear-gradient(180deg, rgba(168,106,247,.24), rgba(168,106,247,.09));
+    box-shadow: inset 0 0 0 1px rgba(232,200,115,.13);
+  }
+  .mobile-nav button.active::before,
+  .mobile-nav button.menu-open-state::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 18px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--gold);
+    transform: translateX(-50%);
+    box-shadow: 0 0 12px rgba(232,200,115,.65);
+  }
+  .mobile-nav span { font-size: 20px; line-height: 1; }
+  .mobile-nav small { font-size: 9px; font-weight: 700; letter-spacing: .05px; white-space: nowrap; }
+
+  .mobile-top-button {
+    position: fixed;
+    right: 16px;
+    bottom: calc(89px + env(safe-area-inset-bottom, 0px));
+    z-index: 78;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(232,200,115,.25);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff1bd;
+    background: rgba(31, 17, 49, .94);
+    box-shadow: 0 12px 32px rgba(0,0,0,.34);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: .2s ease;
+  }
+  .mobile-top-button.visible { opacity: 1; visibility: visible; transform: none; }
+
+  .notice {
+    position: relative;
+    margin: 0 0 16px;
+    padding: 11px 40px 11px 12px;
+    align-items: flex-start;
+    border-radius: 16px;
+  }
+  .notice p { font-size: 10.5px; line-height: 1.55; }
+  .notice button { position: absolute; top: 5px; right: 7px; width: 34px; height: 34px; }
+  .toast { left: 14px; right: 14px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+}
+
+@media (max-width: 670px) {
+  .login-gate { padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .login-card { max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; }
+  body { background-attachment: fixed; }
+  .glass-card { border-radius: 20px; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+  .view { min-width: 0; }
+  .hero-grid { gap: 12px; }
+  .hero-card {
+    min-height: auto;
+    padding: 23px 18px 18px;
+    border-radius: 22px;
+  }
+  .hero-copy h2 { margin: 7px 0 12px; font-size: clamp(30px, 9vw, 39px); line-height: 1.08; }
+  .hero-copy p { margin-bottom: 18px; font-size: 12.5px; line-height: 1.62; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .hero-actions .primary-btn { grid-column: 1 / -1; }
+  .primary-btn, .ghost-btn { min-height: 48px; padding: 11px 13px; border-radius: 14px; }
+  .crystal-scene { min-height: 150px; margin-top: 8px; }
+  .crystal-ball { width: 112px; height: 112px; }
+  .crystal-ball span { font-size: 30px; }
+  .crystal-base { width: 102px; height: 29px; margin-top: -33px; }
+  .orbit-a { width: 152px; height: 152px; }
+  .orbit-b { width: 190px; height: 125px; }
+  .daily-card { min-height: auto; padding: 20px; text-align: left; }
+  .daily-symbol { margin: 6px 0 0; font-size: 42px; }
+  .daily-card h3 { font-size: 21px; }
+
+  .section-heading { margin: 26px 2px 13px; }
+  .section-heading h2 { font-size: 26px; }
+  .section-heading p { font-size: 11px; }
+  .oracle-grid {
+    display: flex;
+    gap: 12px;
+    margin-left: -14px;
+    margin-right: -14px;
+    padding: 2px 14px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .oracle-grid::-webkit-scrollbar { display: none; }
+  .oracle-card {
+    flex: 0 0 min(82vw, 320px);
+    min-height: 215px;
+    padding: 18px;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .oracle-card:hover { transform: none; }
+  .oracle-icon { width: 48px; height: 48px; margin-bottom: 14px; }
+
+  .workspace-grid, .face-grid, .chart-layout, .ask-layout { gap: 13px; }
+  .form-card, .result-card, .natal-card, .ask-side, .ask-chat { padding: 17px; }
+  .result-card { min-height: 330px; }
+  .card-head { gap: 11px; margin-bottom: 17px; }
+  .card-glyph { width: 46px; height: 46px; border-radius: 15px; font-size: 22px; }
+  .card-head h2 { font-size: 23px; }
+  .stack-form { gap: 13px; }
+  .stack-form label, .tarot-controls label { font-size: 12px; }
+  input, select, textarea {
+    min-height: 48px;
+    border-radius: 13px;
+    padding: 12px 13px;
+    font-size: 16px;
+  }
+  select { padding-right: 34px; }
+  .coord-row { grid-template-columns: 1fr; }
+  .field-hint, .microcopy { font-size: 10.5px; line-height: 1.55; }
+  .empty-orb { width: 76px; height: 76px; font-size: 34px; }
+  .empty-state h3, .chart-empty h3 { font-size: 23px; }
+  .empty-state p, .chart-empty p { font-size: 11.5px; }
+  .result-hero { gap: 14px; padding-bottom: 18px; }
+  .big-symbol { width: 88px; height: 88px; font-size: 38px; }
+  .result-hero h2 { font-size: 27px; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric { padding: 12px; }
+  .report-section { margin-top: 23px; padding-top: 20px; }
+  .report-title { align-items: flex-start; }
+  .report-title > span { width: 38px; height: 38px; }
+  .report-title h3 { font-size: 22px; }
+  .lead-reading, .reading-block p, .reading-block li { font-size: 12.5px; line-height: 1.68; }
+
+  .tarot-studio { padding: 17px; }
+  .tarot-studio-head h2 { font-size: 31px; }
+  .tarot-workbench { margin-top: 22px; gap: 14px; }
+  .tarot-question-panel, .tarot-method-panel { padding: 16px; border-radius: 19px; }
+  .tarot-v5-table { min-height: 340px; padding: 15px; border-radius: 20px; }
+  .tarot-reading-card { padding: 15px; border-radius: 18px; }
+  .tarot-card-visual.tarot-v5 { width: 128px; }
+  .tarot-after-grid { gap: 13px; }
+
+  .face-ai-intro { padding: 18px; }
+  .face-ai-intro h2 { font-size: 27px; }
+  .face-canvas-wrap { border-radius: 17px; }
+  .preview-actions { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+  .ask-chat { min-height: min(72vh, 680px); border-radius: 20px; }
+  .ask-messages { min-height: 260px; max-height: 54vh; }
+  .ask-composer {
+    position: relative;
+    z-index: 8;
+    margin: 0;
+    padding: 13px 15px 15px;
+    border-radius: 0 0 20px 20px;
+    background: rgba(8, 5, 13, .96);
+    backdrop-filter: blur(18px);
+  }
+  .ask-bubble { max-width: calc(100% - 36px); }
+
+  .footer {
+    justify-content: center;
+    gap: 8px 13px;
+    padding-bottom: 4px;
+    text-align: center;
+  }
+  .footer > span { flex: 0 0 100% !important; }
+  .footer button { min-height: 38px; padding: 7px 9px; }
+}
+
+@media (max-width: 390px) {
+  .main-content { padding-left: 10px; padding-right: 10px; }
+  .topbar { margin-left: -10px; margin-right: -10px; padding-left: 10px; padding-right: 10px; gap: 7px; }
+  .menu-toggle, .profile-chip, .logout-btn { flex-basis: 41px; width: 41px; height: 41px; min-height: 41px; }
+  .topbar h1 { font-size: 16px; }
+  .topbar .eyebrow { display: none; }
+  .mobile-nav { left: 6px; right: 6px; }
+  .mobile-nav small { font-size: 8px; }
+  .hero-actions { grid-template-columns: 1fr; }
+  .hero-actions .primary-btn { grid-column: auto; }
+  .metric-grid, .quality-metrics { grid-template-columns: 1fr; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 900px) {
+  .mobile-nav { left: auto; width: 350px; }
+  .sidebar { width: min(72vw, 330px); }
+  .main-content { padding-bottom: 86px; }
+}
+
+@media (hover: none) {
+  .primary-btn:hover, .oracle-card:hover, .nav-item:hover { transform: none; filter: none; }
+}

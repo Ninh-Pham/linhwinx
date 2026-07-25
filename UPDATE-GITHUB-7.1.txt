@@ -1,0 +1,9 @@
+LINHWINX 7.1 – CẬP NHẬT GIAO DIỆN ĐIỆN THOẠI
+
+1. Giải nén gói cập nhật.
+2. Tải các file lên thư mục gốc repository GitHub và ghi đè file cũ.
+3. Giữ nguyên thư mục .github/workflows đang có.
+4. Commit vào nhánh main và chờ Actions có dấu tích xanh.
+5. Trên điện thoại, đóng tab cũ rồi mở lại trang. Nếu vẫn hiện bản cũ, xóa dữ liệu trang hoặc gỡ service worker.
+
+Các file thay đổi chính: index.html, styles.css, app.js, sw.js, manifest.webmanifest.

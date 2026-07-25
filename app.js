@@ -45,11 +45,25 @@
     if (!target) return;
     $$('.view').forEach(view => view.classList.toggle('active', view === target));
     $$('[data-route]').forEach(button => button.classList.toggle('active', button.dataset.route === route));
+    const mobileMoreButton = $('#mobileMoreButton');
+    if (mobileMoreButton) mobileMoreButton.classList.toggle('active', ['numerology', 'face', 'chart'].includes(route));
     $('#pageTitle').textContent = target.dataset.title;
     $('#pageEyebrow').textContent = target.dataset.eyebrow;
-    document.body.classList.remove('menu-open');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    closeMobileMenu();
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     history.replaceState(null, '', `#${route}`);
+  }
+
+  function setMobileMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    $('#menuToggle')?.setAttribute('aria-expanded', String(open));
+    $('#mobileMoreButton')?.setAttribute('aria-expanded', String(open));
+    $('#mobileMoreButton')?.classList.toggle('menu-open-state', open);
+    $('#mobileMenuBackdrop')?.setAttribute('aria-hidden', String(!open));
+  }
+
+  function closeMobileMenu() {
+    setMobileMenu(false);
   }
 
   function toast(message) {
@@ -1259,7 +1273,17 @@
   function init() {
     if (!D) return;
     $$('[data-route]').forEach(button => button.addEventListener('click', () => routeTo(button.dataset.route)));
-    $('#menuToggle').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+    $('#menuToggle')?.setAttribute('aria-expanded', 'false');
+    $('#menuToggle')?.addEventListener('click', () => setMobileMenu(!document.body.classList.contains('menu-open')));
+    $('#mobileMoreButton')?.addEventListener('click', () => setMobileMenu(!document.body.classList.contains('menu-open')));
+    $('#mobileMenuBackdrop')?.addEventListener('click', closeMobileMenu);
+    $('#sidebarCloseButton')?.addEventListener('click', closeMobileMenu);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMobileMenu(); });
+    const mobileTopButton = $('#mobileTopButton');
+    const refreshTopButton = () => mobileTopButton?.classList.toggle('visible', window.scrollY > 560);
+    window.addEventListener('scroll', refreshTopButton, { passive: true });
+    refreshTopButton();
+    mobileTopButton?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
     $('#dismissNotice').addEventListener('click', () => { $('.notice').classList.add('hidden'); safeStorageSet(NOTICE_KEY, '1'); });
     if (safeStorageGet(NOTICE_KEY)) $('.notice').classList.add('hidden');
 

@@ -490,7 +490,7 @@
     const workProfile = buildWorkProfile(normalized, rows);
     const summary = buildExecutiveSummary(normalized, rows, topYears, workProfile);
     return {
-      version: '7.0',
+      version: '7.1',
       generatedAt: new Date().toISOString(),
       domains: DOMAINS,
       rows,

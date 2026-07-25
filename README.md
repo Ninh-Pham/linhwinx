@@ -1,11 +1,25 @@
-# LinhWinx 7.0 — Bản hỏi đáp nội bộ dành cho người Việt
+# LinhWinx 7.1 — Giao diện điện thoại tối ưu cho người Việt
 
-LinhWinx là ứng dụng xem và tự suy ngẫm dựa trên họ tên, ngày giờ nơi sinh, thần số học, Tarot, bản đồ sao và nhân tướng học. Bản 7.0 tập trung vào hai việc:
+LinhWinx là ứng dụng xem và tự suy ngẫm dựa trên họ tên, ngày giờ nơi sinh, thần số học, Tarot, bản đồ sao và nhân tướng học. Bản 7.1 giữ nguyên bộ hỏi đáp nội bộ của bản 7.0 và bổ sung trải nghiệm điện thoại:
 
-1. Loại bỏ hoàn toàn chức năng dùng AI bên ngoài để trả lời câu hỏi tự do.
-2. Chuẩn hóa tiếng Việt và chỉ trả lời bằng dữ liệu, công thức và quy tắc đang có trong chương trình.
+1. Thanh điều hướng dưới cùng gồm 5 thao tác chính, dễ dùng bằng một tay.
+2. Menu “Thêm” mở đầy đủ Thần số học, Nhân tướng AI và Bản đồ sao.
+3. Biểu mẫu, Tarot, hỏi đáp và báo cáo dài được sắp xếp lại cho màn hình nhỏ.
+4. Tôn trọng vùng tai thỏ, thanh home indicator và chế độ cài PWA.
 
 Ứng dụng chạy trên GitHub Pages hoặc trực tiếp trên máy. Hồ sơ, lịch sử hỏi đáp và kết quả được lưu trên thiết bị đang sử dụng.
+
+
+## Trải nghiệm trên điện thoại
+
+- Thanh tiêu đề bám trên đầu màn hình, tên trang không tràn dòng.
+- Thanh điều hướng dưới cùng có Trang chủ, Hỏi đáp, Vận mệnh, Tarot và Thêm.
+- Nút “Thêm” mở menu trượt chứa toàn bộ chức năng còn lại.
+- Các thẻ chức năng ở trang chủ có thể vuốt ngang.
+- Ô nhập có cỡ chữ 16 px để tránh trình duyệt tự phóng to.
+- Nút bấm có vùng chạm tối thiểu 44 px.
+- Nội dung dài, bảng vận trình, kết quả Tarot và Nhân tướng được tối ưu cho màn hình hẹp.
+- Có nút lên đầu trang và vùng an toàn cho iPhone/Android.
 
 ## Đăng nhập
 
